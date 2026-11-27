@@ -1,0 +1,36 @@
+{
+ "fps": 30,
+ "durationInFrames": 694,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "durationInFrames": 101,
+   "voOffset": 4
+  },
+  {
+   "id": "r1",
+   "from": 101,
+   "durationInFrames": 131,
+   "voOffset": 12
+  },
+  {
+   "id": "r2",
+   "from": 232,
+   "durationInFrames": 150,
+   "voOffset": 12
+  },
+  {
+   "id": "r3",
+   "from": 382,
+   "durationInFrames": 138,
+   "voOffset": 12
+  },
+  {
+   "id": "cta",
+   "from": 520,
+   "durationInFrames": 174,
+   "voOffset": 10
+  }
+ ]
+}

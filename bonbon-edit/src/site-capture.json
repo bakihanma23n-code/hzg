@@ -1,0 +1,12 @@
+{
+ "viewport": {
+  "width": 430,
+  "height": 932
+ },
+ "scrollSteps": 30,
+ "burstSteps": 30,
+ "button": {
+  "x": 215,
+  "y": 681.9140625
+ }
+}

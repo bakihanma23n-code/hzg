@@ -1,0 +1,180 @@
+{
+ "fps": 30,
+ "beat": 12,
+ "durationInFrames": 501,
+ "sections": {
+  "intro": {
+   "from": 0,
+   "durationInFrames": 48
+  },
+  "drop": {
+   "from": 48,
+   "durationInFrames": 72
+  },
+  "fast": {
+   "from": 120,
+   "durationInFrames": 36
+  },
+  "spin": {
+   "from": 156,
+   "durationInFrames": 72
+  },
+  "site": {
+   "from": 228,
+   "durationInFrames": 120
+  },
+  "outro": {
+   "from": 348,
+   "durationInFrames": 81
+  },
+  "logo": {
+   "from": 429,
+   "durationInFrames": 72
+  }
+ },
+ "shots": [
+  "oursons",
+  "sucettes",
+  "boules",
+  "guimauves",
+  "papillotes",
+  "acidules"
+ ],
+ "labels": [
+  "OURSONS",
+  "SUCETTES",
+  "BOULES",
+  "GUIMAUVES",
+  "PAPILLOTES",
+  "ACIDULÉS"
+ ],
+ "tap": 300,
+ "outroVo": 350,
+ "hits": [
+  {
+   "frame": 0,
+   "kind": "thump",
+   "strength": 0.5
+  },
+  {
+   "frame": 12,
+   "kind": "thump",
+   "strength": 0.62
+  },
+  {
+   "frame": 24,
+   "kind": "thump",
+   "strength": 0.74
+  },
+  {
+   "frame": 36,
+   "kind": "thump",
+   "strength": 0.86
+  },
+  {
+   "frame": 48,
+   "kind": "boom",
+   "strength": 1.0
+  },
+  {
+   "frame": 60,
+   "kind": "hit",
+   "strength": 0.8
+  },
+  {
+   "frame": 72,
+   "kind": "hit",
+   "strength": 0.8
+  },
+  {
+   "frame": 84,
+   "kind": "hit",
+   "strength": 0.8
+  },
+  {
+   "frame": 96,
+   "kind": "hit",
+   "strength": 0.8
+  },
+  {
+   "frame": 108,
+   "kind": "hit",
+   "strength": 0.8
+  },
+  {
+   "frame": 120,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 126,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 132,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 138,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 144,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 150,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
+   "frame": 156,
+   "kind": "boom",
+   "strength": 0.9
+  },
+  {
+   "frame": 192,
+   "kind": "hit",
+   "strength": 0.5
+  },
+  {
+   "frame": 228,
+   "kind": "boom",
+   "strength": 0.8
+  },
+  {
+   "frame": 300,
+   "kind": "click",
+   "strength": 0.9
+  },
+  {
+   "frame": 350,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 390,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 402,
+   "kind": "word",
+   "strength": 0.75
+  },
+  {
+   "frame": 407,
+   "kind": "word",
+   "strength": 0.75
+  },
+  {
+   "frame": 429,
+   "kind": "boom",
+   "strength": 1.0
+  }
+ ]
+}

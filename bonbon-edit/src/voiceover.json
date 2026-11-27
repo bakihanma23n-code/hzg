@@ -1,0 +1,59 @@
+[
+ {
+  "id": "outro",
+  "text": "C'est pour ça qu'il faut toujours commander chez nous !",
+  "duration": 2.415,
+  "words": [
+   {
+    "w": "C'est",
+    "start": 0,
+    "end": 0.197
+   },
+   {
+    "w": "pour",
+    "start": 0.221,
+    "end": 0.348
+   },
+   {
+    "w": "ça",
+    "start": 0.395,
+    "end": 0.499
+   },
+   {
+    "w": "qu'il",
+    "start": 0.557,
+    "end": 0.673
+   },
+   {
+    "w": "faut",
+    "start": 0.72,
+    "end": 0.848
+   },
+   {
+    "w": "toujours",
+    "start": 0.906,
+    "end": 1.312
+   },
+   {
+    "w": "commander",
+    "start": 1.335,
+    "end": 1.707
+   },
+   {
+    "w": "chez",
+    "start": 1.73,
+    "end": 1.869
+   },
+   {
+    "w": "nous",
+    "start": 1.904,
+    "end": 2.055
+   },
+   {
+    "w": "!",
+    "start": 2.113,
+    "end": 2.415
+   }
+  ]
+ }
+]

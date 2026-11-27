@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "durationInFrames": 694,
+ "durationInFrames": 853,
  "scenes": [
   {
    "id": "hook",
@@ -27,10 +27,18 @@
    "voOffset": 12
   },
   {
-   "id": "cta",
+   "id": "site",
    "from": 520,
+   "durationInFrames": 159,
+   "voOffset": 15,
+   "tap": 58
+  },
+  {
+   "id": "cta",
+   "from": 679,
    "durationInFrames": 174,
-   "voOffset": 10
+   "voOffset": 10,
+   "tap": 59
   }
  ]
 }

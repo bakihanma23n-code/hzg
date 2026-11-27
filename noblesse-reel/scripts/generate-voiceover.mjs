@@ -1,9 +1,13 @@
 // Génère la voix off ElevenLabs + horodatages mot par mot pour chaque scène.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const VOICE = process.env.VOICE_ID ?? "nPczCjzI2devNBz1zQrb"; // Brian — Deep, Resonant (premade)
 const scenes = JSON.parse(readFileSync("scripts/scenes.json", "utf8"));
+const previous = existsSync("src/voiceover.json") ? JSON.parse(readFileSync("src/voiceover.json", "utf8")) : [];
 const out = [];
 for (const s of scenes) {
+  // Réutilise une prise existante si le texte n'a pas changé (FORCE=1 pour tout régénérer)
+  const old = previous.find((p) => p.id === s.id && p.text === s.text);
+  if (old && existsSync(`public/vo/${s.id}.mp3`) && !process.env.FORCE) { out.push(old); console.log(s.id, "réutilisé"); continue; }
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
     method: "POST",
     headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY ?? "proxy", "Content-Type": "application/json" },

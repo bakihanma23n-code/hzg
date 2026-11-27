@@ -1,7 +1,26 @@
 [
-  {"id":"hook","text":"Un vrai gentleman ne fait jamais ces trois choses."},
-  {"id":"r1","text":"Un. Il ne hausse jamais la voix. Le calme, c'est le pouvoir."},
-  {"id":"r2","text":"Deux. Il ne promet rien qu'il ne peut pas tenir. Sa parole vaut de l'or."},
-  {"id":"r3","text":"Trois. Il ne réclame jamais l'attention. Il la reçoit."},
-  {"id":"cta","text":"Abonne-toi à The Noblesse. Ici, on élève le standard."}
+ {
+  "id": "hook",
+  "text": "Un vrai gentleman ne fait jamais ces trois choses."
+ },
+ {
+  "id": "r1",
+  "text": "Un. Il ne hausse jamais la voix. Le calme, c'est le pouvoir."
+ },
+ {
+  "id": "r2",
+  "text": "Deux. Il ne promet rien qu'il ne peut pas tenir. Sa parole vaut de l'or."
+ },
+ {
+  "id": "r3",
+  "text": "Trois. Il ne réclame jamais l'attention. Il la reçoit."
+ },
+ {
+  "id": "site",
+  "text": "Et c'est pour ça qu'il faut toujours commander chez nous. Le lien est en bio."
+ },
+ {
+  "id": "cta",
+  "text": "Abonne-toi à The Noblesse. Ici, on élève le standard."
+ }
 ]

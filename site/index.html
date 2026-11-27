@@ -1,0 +1,393 @@
+<title>The Noblesse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* Concept : le registre d'une maison — chaque pièce a sa référence et ses mesures, comme dans un catalogue de tailleur. */
+:root {
+  --ink: #070605;
+  --panel: #12100c;
+  --line: rgba(212, 169, 79, 0.28);
+  --ivory: #f3ece0;
+  --muted: #a89e8c;
+  --gold: #d4a94f;
+  --gold-light: #f6e3a1;
+  --gold-dark: #8a6424;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.gold {
+  background: linear-gradient(110deg, var(--gold-dark), var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, var(--gold-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+a { color: var(--gold-light); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* Barre du haut */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: rgba(7, 6, 5, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); letter-spacing: 0.32em; font-size: 15px; color: var(--gold); text-decoration: none; }
+.brand svg { width: 30px; height: 24px; }
+.cart-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: 1px solid var(--line); color: var(--ivory);
+  padding: 8px 16px; border-radius: 999px; font-size: 14px; letter-spacing: 0.08em;
+}
+.cart-btn .count {
+  min-width: 22px; height: 22px; border-radius: 11px; display: inline-grid; place-items: center;
+  background: var(--gold); color: var(--ink); font-weight: 500; font-size: 12px; padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-block: 72px 64px; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto; height: 520px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(212,169,79,0.22), rgba(138,100,36,0.06) 45%, transparent 70%);
+}
+.hero .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.eyebrow { font-family: var(--display); font-size: 13px; letter-spacing: 0.4em; color: var(--gold); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 8vw, 84px); line-height: 1.05; max-width: 14ch; }
+.hero h1 em { font-style: italic; font-weight: 700; }
+.hero p { max-width: 46ch; color: var(--muted); margin: 0; font-size: 18px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 34px; border-radius: 999px; border: 1px solid var(--gold);
+  font-family: var(--display); font-weight: 700; letter-spacing: 0.14em; font-size: 14px;
+  text-decoration: none;
+}
+.btn-gold { background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--gold-dark)); color: var(--ink); box-shadow: 0 0 40px rgba(212,169,79,0.3); }
+.btn-ghost { background: transparent; color: var(--gold-light); }
+.btn:hover { filter: brightness(1.08); }
+
+/* Promesses */
+.rules { border-block: 1px solid var(--line); }
+.rules .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.rule { padding: 34px 26px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rule + .rule { border-left: 1px solid var(--line); }
+.rule .num { font-family: var(--display); font-size: 40px; line-height: 1; }
+.rule h3 { font-family: var(--serif); font-style: italic; font-size: 24px; font-weight: 700; }
+.rule p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Collection */
+.section { padding-block: 72px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+.section-head h2 { font-family: var(--serif); font-size: clamp(32px, 5vw, 48px); font-weight: 400; }
+.section-head p { margin: 0; color: var(--muted); max-width: 40ch; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.item {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.item .art {
+  aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(212,169,79,0.16), transparent 65%);
+  border-bottom: 1px solid var(--line);
+}
+.item .art svg { width: 46%; height: auto; }
+.item .info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.ref { font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; color: var(--gold); }
+.item h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.2; }
+.spec { color: var(--muted); font-size: 14px; margin: 0; }
+.buy { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.price { font-family: var(--serif); font-size: 24px; font-variant-numeric: tabular-nums; }
+.add {
+  border: 1px solid var(--gold); background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--gold-dark));
+  color: var(--ink); padding: 10px 20px; border-radius: 999px;
+  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.12em;
+}
+.add.added { background: transparent; color: var(--gold-light); }
+
+/* Coffret */
+.coffret { border: 1px solid var(--gold); display: grid; grid-template-columns: 1fr 1.2fr; background: linear-gradient(135deg, #1a150c, var(--ink)); }
+.coffret .art { display: grid; place-items: center; padding: 40px; border-right: 1px solid var(--line); }
+.coffret .art svg { width: min(260px, 70%); height: auto; }
+.coffret .info { padding: 40px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.coffret h2 { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); font-weight: 700; font-style: italic; }
+.coffret ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); }
+.coffret li::before { content: "◆"; color: var(--gold); font-size: 10px; margin-right: 12px; vertical-align: 2px; }
+.coffret .price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.coffret .was { color: var(--muted); text-decoration: line-through; font-size: 18px; }
+
+/* Commander */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+.step { border-top: 1px solid var(--gold); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.step h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.step h3::before { counter-increment: step; content: counter(step) ". "; color: var(--gold); font-family: var(--display); }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+/* Panier */
+.drawer { position: fixed; inset: 0; z-index: 20; display: flex; justify-content: flex-end; background: rgba(0,0,0,0.6); }
+.panel {
+  width: min(440px, 100%); height: 100%; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--gold);
+  padding: calc(24px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 24px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.panel-head h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; }
+.close { background: none; border: 1px solid var(--line); color: var(--ivory); width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
+.lines { display: grid; gap: 12px; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.line .name { font-family: var(--serif); font-size: 19px; }
+.qty { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ivory); }
+.line .lp { font-variant-numeric: tabular-nums; text-align: right; }
+.total { display: flex; justify-content: space-between; font-family: var(--serif); font-size: 24px; }
+.empty { color: var(--muted); }
+label { font-size: 14px; color: var(--muted); }
+textarea {
+  width: 100%; min-height: 150px; resize: vertical; background: var(--ink); color: var(--ivory);
+  border: 1px solid var(--line); padding: 12px; font: 14px/1.5 var(--body);
+}
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 30;
+  background: var(--ivory); color: var(--ink); padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .coffret { grid-template-columns: 1fr; }
+  .coffret .art { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px; }
+  .coffret .info { padding: 28px 22px; }
+}
+@media (max-width: 620px) {
+  .rules .wrap, .how { grid-template-columns: 1fr; }
+  .rule + .rule { border-left: 0; border-top: 1px solid var(--line); }
+  .rule { padding: 24px 4px; }
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding-block: 52px 48px; }
+  .section { padding-block: 56px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .add, .btn { transition: filter 0.2s, background 0.2s; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3a1"/><stop offset="0.55" stop-color="#d4a94f"/><stop offset="1" stop-color="#8a6424"/>
+    </linearGradient>
+    <symbol id="crown" viewBox="0 0 120 90"><path d="M10 78 L4 22 L34 48 L60 8 L86 48 L116 22 L110 78 Z" fill="url(#g)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#collection"><svg aria-hidden="true"><use href="#crown"/></svg>THE NOBLESSE</a>
+    <button class="cart-btn" id="open-cart" type="button">Panier <span class="count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MAISON D'ÉLÉGANCE MASCULINE</div>
+    <h1>L'élégance n'est pas un prix. <em class="gold">C'est une règle.</em></h1>
+    <p>Montres, soieries et accessoires choisis pour l'homme qui parle peu, tient parole et n'a rien à prouver.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="btn btn-gold" href="#collection">VOIR LA COLLECTION</a>
+      <a class="btn btn-ghost" href="#coffret">LE COFFRET</a>
+    </div>
+  </div>
+</section>
+
+<section class="rules" aria-label="Nos promesses">
+  <div class="wrap">
+    <div class="rule"><span class="num gold">I</span><h3>Le calme</h3><p>Une commande simple, sans relance ni pression. Vous écrivez, on s'occupe du reste.</p></div>
+    <div class="rule"><span class="num gold">II</span><h3>La parole</h3><p>Le délai annoncé est le délai tenu. Chaque pièce est vérifiée avant l'envoi.</p></div>
+    <div class="rule"><span class="num gold">III</span><h3>La discrétion</h3><p>Un coffret noir sans logo criard. L'élégance se remarque, elle ne s'affiche pas.</p></div>
+  </div>
+</section>
+
+<section class="section" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>La collection</h2>
+      <p>Six pièces, pas une de plus. Ajoutez-les au panier, puis envoyez votre commande par message.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section" id="coffret" style="padding-top:0">
+  <div class="wrap">
+    <div class="coffret">
+      <div class="art">
+        <svg viewBox="0 0 120 120" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 52 H106 V104 H14 Z"/><path d="M10 40 H110 V52 H10 Z"/><path d="M60 40 V104"/>
+          <path d="M60 40 C48 22 30 26 38 36 C42 40 52 40 60 40 C68 40 78 40 82 36 C90 26 72 22 60 40 Z"/>
+          <path d="M44 84 L42 66 L51 74 L60 62 L69 74 L78 66 L76 84 Z" fill="url(#g)" stroke="none"/>
+        </svg>
+      </div>
+      <div class="info">
+        <span class="ref">RÉF. N-00 · ÉDITION SIGNATURE</span>
+        <h2 class="gold">Le Coffret du Gentleman</h2>
+        <ul>
+          <li>Montre « Régent »</li>
+          <li>Cravate « Parole d'or »</li>
+          <li>Boutons de manchette « Couronne »</li>
+          <li>Pochette « Calme »</li>
+        </ul>
+        <div class="price-row"><span class="price">259 €</span><span class="was">306 €</span></div>
+        <div><button class="add" type="button" data-id="N-00" id="add-N-00">COMMANDER</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="commander">
+  <div class="wrap">
+    <div class="section-head"><h2>Commander en trois gestes</h2></div>
+    <div class="how">
+      <div class="step"><h3>Choisissez</h3><p>Ajoutez vos pièces au panier. Le total se calcule tout seul.</p></div>
+      <div class="step"><h3>Copiez</h3><p>Ouvrez le panier : votre commande est déjà rédigée. Un bouton la copie.</p></div>
+      <div class="step"><h3>Envoyez</h3><p>Collez-la en message privé à @thenoblesse.official. On vous répond pour la livraison et le paiement.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="gold" style="font-family:var(--display);letter-spacing:.3em">THE NOBLESSE</span>
+    <span>Instagram : <a href="https://www.instagram.com/thenoblesse.official/" target="_blank" rel="noopener">@thenoblesse.official</a></span>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="panel-head"><h2 id="cart-title">Votre commande</h2><button class="close" id="close-cart" type="button" aria-label="Fermer le panier">✕</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="total"><span>Total</span><span id="total" style="font-variant-numeric:tabular-nums">0 €</span></div>
+    <label for="order-text">Votre message de commande</label>
+    <textarea id="order-text" readonly></textarea>
+    <button class="btn btn-gold" id="copy" type="button">COPIER MA COMMANDE</button>
+    <a class="btn btn-ghost" href="https://ig.me/m/thenoblesse.official" target="_blank" rel="noopener">OUVRIR LES MESSAGES INSTAGRAM</a>
+    <p class="note">Envoyez le message à @thenoblesse.official. Aucun paiement n'est demandé sur cette page.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const ICONS = {
+  watch: '<rect x="48" y="6" width="24" height="26" rx="3"/><rect x="48" y="88" width="24" height="26" rx="3"/><circle cx="60" cy="60" r="30"/><circle cx="60" cy="60" r="24" stroke-width="1"/><path d="M60 60 V42 M60 60 L72 66"/><rect x="90" y="56" width="6" height="8" rx="1"/>',
+  tie: '<path d="M50 14 H70 L66 30 H54 Z"/><path d="M54 30 H66 L78 92 L60 110 L42 92 Z"/><path d="M57 46 L71 60 M51 68 L74 90" stroke-width="1"/>',
+  cuff: '<circle cx="40" cy="52" r="20"/><circle cx="40" cy="52" r="12" stroke-width="1"/><circle cx="80" cy="74" r="20"/><circle cx="80" cy="74" r="12" stroke-width="1"/><path d="M35 57 L33 47 L38 51 L40 45 L42 51 L47 47 L45 57 Z M75 79 L73 69 L78 73 L80 67 L82 73 L87 69 L85 79 Z" fill="url(#g)" stroke="none"/>',
+  pochette: '<path d="M18 62 H102 V108 H18 Z"/><path d="M30 62 L42 22 L54 50 L66 16 L76 48 L90 26 L92 62"/><path d="M18 70 H102" stroke-width="1"/>',
+  parfum: '<rect x="50" y="10" width="20" height="16" rx="2"/><rect x="54" y="26" width="12" height="12"/><rect x="30" y="38" width="60" height="72" rx="8"/><rect x="42" y="62" width="36" height="26" stroke-width="1"/><path d="M50 80 L49 70 L55 74 L60 67 L65 74 L71 70 L70 80 Z" fill="url(#g)" stroke="none"/>',
+  ceinture: '<path d="M4 50 H42 M4 70 H42 M78 50 H116 M78 70 H116"/><rect x="42" y="40" width="36" height="40" rx="4"/><rect x="50" y="48" width="20" height="24" rx="2" stroke-width="1"/><path d="M60 60 H92"/><circle cx="100" cy="60" r="2.5" fill="url(#g)" stroke="none"/><circle cx="108" cy="60" r="2.5" fill="url(#g)" stroke="none"/>'
+};
+const ITEMS = [
+  { id: "N-01", name: "Montre « Régent »", spec: "Acier 316L · cadran noir · Ø 40 mm", price: 189, icon: "watch" },
+  { id: "N-02", name: "Cravate « Parole d'or »", spec: "Soie tissée · largeur 7 cm", price: 49, icon: "tie" },
+  { id: "N-03", name: "Boutons de manchette « Couronne »", spec: "Laiton doré · Ø 16 mm", price: 39, icon: "cuff" },
+  { id: "N-04", name: "Pochette « Calme »", spec: "Soie · 33 × 33 cm · roulottée main", price: 29, icon: "pochette" },
+  { id: "N-05", name: "Parfum « Noblesse »", spec: "Eau de parfum 100 ml · cuir, oud, bergamote", price: 79, icon: "parfum" },
+  { id: "N-06", name: "Ceinture « Standard »", spec: "Cuir pleine fleur · largeur 35 mm", price: 59, icon: "ceinture" },
+];
+const ALL = [...ITEMS, { id: "N-00", name: "Le Coffret du Gentleman", price: 259 }];
+const euro = (n) => n.toLocaleString("fr-FR") + " €";
+
+const grid = document.getElementById("grid");
+grid.innerHTML = ITEMS.map((it) => `
+  <article class="item">
+    <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[it.icon]}</svg></div>
+    <div class="info">
+      <span class="ref">RÉF. ${it.id}</span>
+      <h3>${it.name}</h3>
+      <p class="spec">${it.spec}</p>
+      <div class="buy"><span class="price">${euro(it.price)}</span><button class="add" type="button" data-id="${it.id}" id="add-${it.id}">COMMANDER</button></div>
+    </div>
+  </article>`).join("");
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("noblesse-cart") || "{}"); } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem("noblesse-cart", JSON.stringify(cart)); } catch (e) {} };
+
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg; toast.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (toast.hidden = true), 1800);
+}
+
+function render() {
+  const ids = Object.keys(cart).filter((id) => cart[id] > 0);
+  const count = ids.reduce((s, id) => s + cart[id], 0);
+  const total = ids.reduce((s, id) => s + cart[id] * ALL.find((i) => i.id === id).price, 0);
+  document.getElementById("cart-count").textContent = count;
+  document.querySelectorAll(".add").forEach((b) => {
+    const n = cart[b.dataset.id] || 0;
+    b.classList.toggle("added", n > 0);
+    b.textContent = n > 0 ? `AJOUTÉ ✓ ${n > 1 ? "×" + n : ""}`.trim() : "COMMANDER";
+  });
+  const lines = document.getElementById("lines");
+  lines.innerHTML = ids.length ? ids.map((id) => {
+    const it = ALL.find((i) => i.id === id);
+    return `<div class="line"><span class="name">${it.name}</span><span class="lp">${euro(it.price * cart[id])}</span>
+      <span class="qty"><button type="button" data-dec="${id}" aria-label="Retirer un">−</button>${cart[id]}<button type="button" data-inc="${id}" aria-label="Ajouter un">+</button></span></div>`;
+  }).join("") : '<p class="empty">Votre panier est vide. Choisissez une pièce dans la collection.</p>';
+  document.getElementById("total").textContent = euro(total);
+  document.getElementById("order-text").value = ids.length
+    ? "Bonjour The Noblesse, je souhaite commander :\n" +
+      ids.map((id) => { const it = ALL.find((i) => i.id === id); return `- ${cart[id]} × ${it.name} (réf. ${id}) : ${euro(it.price * cart[id])}`; }).join("\n") +
+      `\nTotal : ${euro(total)}\nMon nom :\nMa ville :`
+    : "";
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.classList.contains("add")) {
+    cart[t.dataset.id] = (cart[t.dataset.id] || 0) + 1;
+    save(); render();
+    showToast("Ajouté au panier");
+  } else if (t.dataset.inc) { cart[t.dataset.inc]++; save(); render(); }
+  else if (t.dataset.dec) { cart[t.dataset.dec]--; save(); render(); }
+});
+const drawer = document.getElementById("drawer");
+document.getElementById("open-cart").onclick = () => { drawer.hidden = false; document.getElementById("close-cart").focus(); };
+document.getElementById("close-cart").onclick = () => (drawer.hidden = true);
+drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") drawer.hidden = true; });
+document.getElementById("copy").onclick = () => {
+  const ta = document.getElementById("order-text");
+  if (!ta.value) { showToast("Ajoutez d'abord une pièce"); return; }
+  const fallback = () => { ta.focus(); ta.select(); showToast("Texte sélectionné : copiez-le"); };
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => showToast("Commande copiée"), fallback);
+  else fallback();
+};
+render();
+</script>

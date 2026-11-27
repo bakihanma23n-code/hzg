@@ -1,7 +1,8 @@
-"""Construit le minutage (src/timeline.json) et synthétise la bande-son (public/soundtrack.wav).
+"""Construit le minutage (src/timeline.json) et la piste de bruitages (public/soundtrack.wav).
 
-Aucune musique sous licence : nappe cinématique, basse, notes de piano, impacts et whooshes
-sont générés ici. Lancer après scripts/generate-voiceover.mjs :  python3 scripts/build-soundtrack.py
+Pas de musique : on ajoute le son tendance directement dans Instagram.
+On garde les impacts, les whooshes et les clics, synchronisés avec les animations.
+Lancer après scripts/generate-voiceover.mjs :  python3 scripts/build-soundtrack.py
 """
 import json
 import math
@@ -13,174 +14,156 @@ FPS = 30
 SR = 44100
 rng = np.random.default_rng(7)
 
-vo = json.load(open("src/voiceover.json"))
+vo = {s["id"]: s for s in json.load(open("src/voiceover.json"))}
+ORDER = ["hook", "r1", "r2", "r3", "site", "cta"]
 # (décalage de la voix dans la scène, silence après la voix) en secondes
-PAD = {"hook": (0.12, 0.45), "r1": (0.4, 0.55), "r2": (0.4, 0.55), "r3": (0.4, 0.55), "cta": (0.35, 2.0)}
+PAD = {"hook": (0.12, 0.45), "r1": (0.4, 0.55), "r2": (0.4, 0.55), "r3": (0.4, 0.55),
+       "site": (0.5, 0.45), "cta": (0.35, 2.0)}
+# Clic à l'écran : (index du mot, décalage en frames) — même formule que useWordFrame(i) + décalage
+TAPS = {"site": (7, -2), "cta": (4, -4)}
+
+
+def js_round(x):
+    return math.floor(x + 0.5)
+
 
 scenes, t = [], 0
-for s in vo:
-    off, after = PAD[s["id"]]
+for sid in ORDER:
+    s = vo[sid]
+    off, after = PAD[sid]
     dur = math.ceil((off + s["duration"] + after) * FPS)
-    scenes.append({"id": s["id"], "from": t, "durationInFrames": dur, "voOffset": round(off * FPS)})
+    sc = {"id": sid, "from": t, "durationInFrames": dur, "voOffset": round(off * FPS)}
+    if sid in TAPS:
+        i, d = TAPS[sid]
+        sc["tap"] = sc["voOffset"] + js_round(s["words"][i]["start"] * FPS) + d
+    scenes.append(sc)
     t += dur
 total_frames = t
 json.dump({"fps": FPS, "durationInFrames": total_frames, "scenes": scenes}, open("src/timeline.json", "w"), indent=1)
 
-N = int(total_frames / FPS * SR) + SR
+N = int(total_frames / FPS * SR) + 3 * SR
 time = np.arange(N) / SR
-mix = np.zeros(N)
-
-
-def hz(note):
-    names = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
-    n, octv = note[:-1], int(note[-1])
-    semi = names[n[0]] + (1 if "#" in n else -1 if n.endswith("b") else 0)
-    return 440 * 2 ** ((semi + (octv - 4) * 12) / 12)
 
 
 def sec(frame):
     return frame / FPS
 
 
-# --- Nappe de cordes : un accord par scène, fondu enchaîné ---
-CHORDS = {
-    "hook": ["A2", "E3", "A3", "C4", "E4"],
-    "r1": ["F2", "C3", "F3", "A3", "C4"],
-    "r2": ["D2", "A2", "D3", "F3", "A3"],
-    "r3": ["E2", "B2", "E3", "G#3", "B3"],
-    "cta": ["A2", "E3", "A3", "C4", "E4"],
-}
-pad = np.zeros(N)
-for i, sc in enumerate(scenes):
-    a, b = sec(sc["from"]), sec(sc["from"] + sc["durationInFrames"])
-    env = np.clip((time - a + 0.4) / 0.8, 0, 1) * np.clip((b + 0.4 - time) / 0.8, 0, 1)
-    if i == 0:
-        env = np.clip((time - a) / 0.25, 0, 1) * np.clip((b + 0.4 - time) / 0.8, 0, 1)
-    if i == len(scenes) - 1:
-        env = np.clip((time - a + 0.4) / 0.8, 0, 1) * np.clip((b + 0.6 - time) / 2.2, 0, 1)
-    voice = np.zeros(N)
-    for note in CHORDS[sc["id"]]:
-        f = hz(note)
-        for det in (-0.12, 0.0, 0.11):
-            ff = f * 2 ** (det / 12)
-            ph = rng.uniform(0, 2 * np.pi)
-            for h in range(1, 7):  # "saw" doux à 6 harmoniques
-                voice += np.sin(2 * np.pi * ff * h * time + ph * h) / (h ** 1.6)
-    pad += voice * env
-pad *= 1 + 0.12 * np.sin(2 * np.pi * 0.23 * time)
-
-# --- Sub-basse : fondamentale de chaque accord ---
-sub = np.zeros(N)
-for sc in scenes:
-    a, b = sec(sc["from"]), sec(sc["from"] + sc["durationInFrames"])
-    env = np.clip((time - a) / 0.3, 0, 1) * np.clip((b + 0.3 - time) / 0.6, 0, 1)
-    sub += np.sin(2 * np.pi * hz(CHORDS[sc["id"]][0]) / 2 * time) * env
-
-# --- Notes de piano/cloche : arpège lent ---
-piano = np.zeros(N)
-BEAT = 60 / 76
-for sc in scenes:
-    a, b = sec(sc["from"]), sec(sc["from"] + sc["durationInFrames"])
-    notes = CHORDS[sc["id"]][2:] + [CHORDS[sc["id"]][3]]
-    k, tt = 0, a + 0.05
-    while tt < b - 0.2:
-        f = hz(notes[k % len(notes)]) * 2
-        s0 = int(tt * SR)
-        L = min(int(2.5 * SR), N - s0)
-        lt = np.arange(L) / SR
-        tone = (np.sin(2 * np.pi * f * lt) + 0.35 * np.sin(4 * np.pi * f * lt) + 0.12 * np.sin(6 * np.pi * f * lt))
-        piano[s0:s0 + L] += tone * np.exp(-lt * 2.2) * np.minimum(lt / 0.004, 1)
-        tt += BEAT
-        k += 1
-
-# --- Battement grave (kick) à partir de la règle n°1 ---
-kick = np.zeros(N)
-start = sec(scenes[1]["from"])
-end = sec(scenes[-1]["from"] + scenes[-1]["durationInFrames"]) - 1.5
-tt = start
-while tt < end:
-    s0 = int(tt * SR)
-    L = int(0.45 * SR)
-    lt = np.arange(L) / SR
-    f = 38 + 70 * np.exp(-lt * 28)
-    kick[s0:s0 + L] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-lt * 7)
-    tt += BEAT
-
-# --- Impacts sur chaque règle et sur l'appel à l'action ---
-impact = np.zeros(N)
-for sc in scenes[1:]:
-    s0 = int(sec(sc["from"]) * SR)
-    L = min(int(2.6 * SR), N - s0)
-    lt = np.arange(L) / SR
-    f = 28 + 110 * np.exp(-lt * 9)
-    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-lt * 2.2)
-    noise = rng.standard_normal(L)
-    lp = np.zeros(L)
+def onepole(x, a):
+    out = np.zeros_like(x)
     acc = 0.0
-    for j in range(L):  # passe-bas simple
-        acc += 0.08 * (noise[j] - acc)
-        lp[j] = acc
-    shimmer = sum(np.sin(2 * np.pi * fr * lt) for fr in (1318.5, 1975.5, 2637.0)) * np.exp(-lt * 3.5) * 0.08
-    impact[s0:s0 + L] += boom + lp * np.exp(-lt * 6) * 1.6 + shimmer
-
-# --- Whoosh juste avant chaque coupe ---
-whoosh = np.zeros(N)
-for sc in scenes[1:]:
-    e = int(sec(sc["from"]) * SR)
-    L = int(0.55 * SR)
-    s0 = e - L
-    noise = rng.standard_normal(L)
-    out = np.zeros(L)
-    lo = bp = 0.0
-    for j in range(L):  # filtre d'état variable avec fréquence montante
-        p = j / L
-        fc = 300 + 5000 * p ** 2
-        g = 2 * math.sin(math.pi * fc / SR)
-        hi = noise[j] - lo - 0.6 * bp
-        bp += g * hi
-        lo += g * bp
-        out[j] = bp
-    env = (np.arange(L) / L) ** 2.5
-    whoosh[s0:e] += out * env
+    for j in range(len(x)):
+        acc += a * (x[j] - acc)
+        out[j] = acc
+    return out
 
 
 def norm(x):
     return x / (np.max(np.abs(x)) + 1e-9)
 
 
-# Ducking : on baisse la musique quand la voix parle
-duck = np.ones(N)
-for sc, s in zip(scenes, vo):
-    base = sec(sc["from"] + sc["voOffset"])
-    for w in s["words"]:
-        a, b = int((base + w["start"] - 0.05) * SR), int((base + w["end"] + 0.1) * SR)
-        duck[max(a, 0):b] = 0.55
-k = int(0.08 * SR)
-duck = np.convolve(duck, np.ones(k) / k, mode="same")
+def place(track, s0, sig, gain=1.0):
+    s0 = int(s0)
+    L = min(len(sig), N - s0)
+    track[s0:s0 + L] += sig[:L] * gain
 
-music = norm(pad) * 0.42 + norm(sub) * 0.3 + norm(piano) * 0.16 + norm(kick) * 0.38
-music *= duck
-mix = music + norm(impact) * 0.75 + norm(whoosh) * 0.28
 
-# Réverbération (convolution avec une queue de bruit décroissante)
-ir_len = int(2.0 * SR)
+# --- Impact grave + scintillement (sur chaque règle, le site et l'appel final) ---
+def impact():
+    L = int(2.6 * SR)
+    lt = np.arange(L) / SR
+    f = 28 + 110 * np.exp(-lt * 9)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-lt * 2.2)
+    lp = onepole(rng.standard_normal(L), 0.08)
+    shimmer = sum(np.sin(2 * np.pi * fr * lt) for fr in (1318.5, 1975.5, 2637.0)) * np.exp(-lt * 3.5) * 0.08
+    return boom + lp * np.exp(-lt * 6) * 1.6 + shimmer
+
+
+# --- Whoosh montant qui se termine sur la coupe ---
+def whoosh(length=0.55, top=5000):
+    L = int(length * SR)
+    noise = rng.standard_normal(L)
+    out = np.zeros(L)
+    lo = bp = 0.0
+    for j in range(L):
+        fc = 300 + top * (j / L) ** 2
+        g = 2 * math.sin(math.pi * fc / SR)
+        hi = noise[j] - lo - 0.6 * bp
+        bp += g * hi
+        lo += g * bp
+        out[j] = bp
+    return norm(out) * (np.arange(L) / L) ** 2.5
+
+
+# --- Clic de doigt sur l'écran : appui + relâchement ---
+def click():
+    L = int(0.16 * SR)
+    lt = np.arange(L) / SR
+    tick = np.sin(2 * np.pi * 2600 * lt) * np.exp(-lt * 900)
+    thock = np.sin(2 * np.pi * 190 * lt) * np.exp(-lt * 120)
+    noise = rng.standard_normal(L) * np.exp(-lt * 1500)
+    press = tick * 0.9 + thock * 0.7 + (noise - onepole(noise, 0.3)) * 0.5
+    rel = np.zeros(L)
+    r0 = int(0.075 * SR)
+    rl = L - r0
+    rt = np.arange(rl) / SR
+    rel[r0:] = np.sin(2 * np.pi * 3200 * rt) * np.exp(-rt * 1100) * 0.4
+    return press + rel
+
+
+# --- Petite cloche de confirmation (« ajouté », « abonné ») ---
+def ding():
+    L = int(1.2 * SR)
+    lt = np.arange(L) / SR
+    out = np.zeros(L)
+    for k, fr in enumerate((1760.0, 2637.0)):
+        s0 = int(k * 0.07 * SR)
+        tt = lt[: L - s0]
+        out[s0:] += (np.sin(2 * np.pi * fr * tt) + 0.3 * np.sin(4 * np.pi * fr * tt)) * np.exp(-tt * 5)
+    return out * np.minimum(lt / 0.003, 1)
+
+
+hits = np.zeros(N)
+air = np.zeros(N)
+ui = np.zeros(N)
+by_id = {s["id"]: s for s in scenes}
+
+for sc in scenes[1:]:
+    start = sec(sc["from"]) * SR
+    place(hits, start, impact(), 1.0 if sc["id"] != "site" else 0.7)
+    w = whoosh()
+    place(air, start - len(w), w)
+
+# défilement du site : souffle léger
+site = by_id["site"]
+place(air, sec(site["from"] + 8) * SR, whoosh(1.1, 2200)[::-1] * 0.5)
+
+for sid in ("site", "cta"):
+    sc = by_id[sid]
+    tap = sec(sc["from"] + sc["tap"]) * SR
+    place(ui, tap, click(), 1.0)
+    place(ui, tap + 0.09 * SR, ding(), 0.35)
+
+# Réverbération légère sur les impacts et whooshes
+ir_len = int(1.6 * SR)
 irt = np.arange(ir_len) / SR
-ir = rng.standard_normal(ir_len) * np.exp(-irt * 3.2)
+ir = rng.standard_normal(ir_len) * np.exp(-irt * 3.5)
 ir[0] = 6.0
+fx = norm(hits) * 0.8 + norm(air) * 0.3
 nfft = 1 << (N + ir_len).bit_length()
-wet = np.fft.irfft(np.fft.rfft(mix, nfft) * np.fft.rfft(ir, nfft), nfft)[:N]
-mix = 0.7 * mix + 0.3 * norm(wet) * np.max(np.abs(mix))
+wet = np.fft.irfft(np.fft.rfft(fx, nfft) * np.fft.rfft(ir, nfft), nfft)[:N]
+fx = 0.75 * fx + 0.25 * norm(wet) * np.max(np.abs(fx))
 
+mix = fx + norm(ui) * 0.55
 end_s = total_frames / FPS
-mix *= np.clip((end_s - time) / 1.2, 0, 1)
-mix = np.tanh(1.4 * norm(mix)) / np.tanh(1.4) * 0.89
+mix = np.tanh(1.3 * mix / (np.max(np.abs(mix)) + 1e-9)) / np.tanh(1.3) * 0.89
 mix = mix[: int(end_s * SR)]
 
-stereo = np.stack([mix, np.roll(mix, 160)], axis=1)
+stereo = np.stack([mix, np.roll(mix, 120)], axis=1)
 with wave.open("public/soundtrack.wav", "wb") as wf:
     wf.setnchannels(2)
     wf.setsampwidth(2)
     wf.setframerate(SR)
     wf.writeframes((stereo * 32767).astype("<i2").tobytes())
 print("frames:", total_frames, "secondes:", round(end_s, 2))
-print([(s["id"], s["from"], s["durationInFrames"]) for s in scenes])
+print([(s["id"], s["from"], s["durationInFrames"], s.get("tap")) for s in scenes])

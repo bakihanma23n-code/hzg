@@ -1,6 +1,6 @@
 """Minutage du montage (src/timeline.json) + bruitages synchronisés (public/sfx.wav).
 
-Grille rythmique : 150 BPM à 30 i/s = 12 images par temps. Tous les coups visuels
+Photos réelles (Wikimedia Commons). Grille rythmique : 150 BPM à 30 i/s = 12 images par temps. Tous les coups visuels
 (flash, zoom, tremblement) et sonores partent de la même liste `hits`.
 Pas de musique : ajoute un son phonk/trend vers 150 BPM dans Instagram.
 Usage : python3 scripts/build-edit.py
@@ -16,37 +16,39 @@ rng = np.random.default_rng(3)
 vo = {v["id"]: v for v in json.load(open("src/voiceover.json"))}
 cap = json.load(open("src/site-capture.json"))
 
-SHOTS = ["oursons", "sucettes", "boules", "guimauves", "papillotes", "acidules"]
-LABELS = ["OURSONS", "SUCETTES", "BOULES", "GUIMAUVES", "PAPILLOTES", "ACIDULÉS"]
+# Rayons : chaque produit = 2 photos (2 temps), avec son nom et son prix
+CANDY = [["oursons", "e-oursons-1", "OURSONS", "2,40 €", "/ 100 g"], ["sucettes", "e-bacs", "SUCETTES", "3,90 €", "/ 100 g"],
+         ["dragees", "e-dragees", "DRAGÉES", "2,80 €", "/ 100 g"], ["guimauves", "e-guimauves", "GUIMAUVES", "2,90 €", "/ 100 g"]]
+CAKES = [["macarons", "e-macarons-1", "MACARONS", "9,90 €", "les 6"], ["cupcakes", "e-cupcakes", "CUPCAKES", "3,50 €", "pièce"],
+         ["donuts", "e-donuts-2", "DONUTS", "2,20 €", "pièce"], ["fraisier", "e-fraisier-1", "FRAISIER", "4,50 €", "la part"]]
+FAST = ["opera", "e-oursons-2", "chocolat", "e-macarons-2", "e-donuts-1", "e-macarons-3", "e-oursons-3", "e-fraisier-2"]
 
 sec = {}
 t = 0
-sec["intro"] = (t, 4 * BEAT); t += 4 * BEAT
-sec["drop"] = (t, 6 * BEAT); t += 6 * BEAT
-sec["fast"] = (t, 6 * BEAT // 2); t += 6 * BEAT // 2
-sec["spin"] = (t, 6 * BEAT); t += 6 * BEAT
-sec["site"] = (t, 10 * BEAT); t += 10 * BEAT
+for name, beats in [("intro", 4), ("bonbons", 8), ("carton", 2), ("gateaux", 8), ("fast", 4), ("slowmo", 4), ("site", 8)]:
+    sec[name] = (t, beats * BEAT); t += beats * BEAT
 vo_len = math.ceil(vo["outro"]["duration"] * FPS)
 sec["outro"] = (t, 2 + vo_len + 6); t += sec["outro"][1]
 sec["logo"] = (t, 6 * BEAT); t += 6 * BEAT
 total = t
 
 site_from = sec["site"][0]
-tap = site_from + 6 * BEAT  # le clic tombe sur un temps
+tap = site_from + 5 * BEAT  # le clic tombe sur un temps
 outro_vo = sec["outro"][0] + 2
 
 hits = []  # {frame, kind, strength}
 for b in range(4):
     hits.append({"frame": sec["intro"][0] + b * BEAT, "kind": "thump", "strength": 0.5 + 0.12 * b})
-for i in range(6):
-    hits.append({"frame": sec["drop"][0] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 1.0 if i == 0 else 0.8})
-for i in range(6):
-    hits.append({"frame": sec["fast"][0] + i * BEAT // 2, "kind": "snap", "strength": 0.6})
-hits.append({"frame": sec["spin"][0], "kind": "boom", "strength": 0.9})
-hits.append({"frame": sec["spin"][0] + 3 * BEAT, "kind": "hit", "strength": 0.5})
+for name in ("bonbons", "gateaux"):
+    for i in range(8):
+        hits.append({"frame": sec[name][0] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 1.0 if i == 0 else (0.85 if i % 2 == 0 else 0.6)})
+hits.append({"frame": sec["carton"][0], "kind": "boom", "strength": 0.9})
+hits.append({"frame": sec["carton"][0] + BEAT, "kind": "snap", "strength": 0.7})
+for i in range(8):
+    hits.append({"frame": sec["fast"][0] + i * BEAT // 2, "kind": "snap", "strength": 0.65})
+hits.append({"frame": sec["slowmo"][0], "kind": "boom", "strength": 0.9})
 hits.append({"frame": site_from, "kind": "boom", "strength": 0.8})
 hits.append({"frame": tap, "kind": "click", "strength": 0.9})
-# mots de la voix off : un coup sur chaque mot fort
 for i in (0, 6, 7, 8):
     w = vo["outro"]["words"][i]
     hits.append({"frame": outro_vo + math.floor(w["start"] * FPS + 0.5), "kind": "word", "strength": 0.55 if i < 7 else 0.75})
@@ -56,7 +58,7 @@ hits.sort(key=lambda h: h["frame"])
 timeline = {
     "fps": FPS, "beat": BEAT, "durationInFrames": total,
     "sections": {k: {"from": a, "durationInFrames": d} for k, (a, d) in sec.items()},
-    "shots": SHOTS, "labels": LABELS, "tap": tap, "outroVo": outro_vo, "hits": hits,
+    "candy": CANDY, "cakes": CAKES, "fast": FAST, "tap": tap, "outroVo": outro_vo, "hits": hits,
 }
 json.dump(timeline, open("src/timeline.json", "w"), indent=1, ensure_ascii=False)
 
@@ -169,11 +171,15 @@ for h in hits:
         place(SYN[h["kind"]](), at, h["strength"] * (0.55 if h["kind"] == "word" else 1.0))
 
 place(riser(sec["intro"][1] / FPS), 0, 0.55)  # montée jusqu'au drop
-for a in (sec["fast"][0], sec["spin"][0], site_from, sec["outro"][0], sec["logo"][0]):
+place(riser(sec["carton"][1] / FPS), sec["carton"][0] / FPS, 0.4)  # relance avant les gâteaux
+for a in (sec["carton"][0], sec["fast"][0], sec["slowmo"][0], site_from, sec["outro"][0], sec["logo"][0]):
     w = whoosh(0.45)
     place(w, a / FPS - 0.45, 0.45)
-place(whoosh(1.2, up=False), sec["spin"][0] / FPS, 0.35)  # traînée du ralenti
-place(whoosh(1.4, up=False), (site_from + 6) / FPS, 0.25)  # défilement du site
+place(whoosh(1.6, up=False), sec["slowmo"][0] / FPS, 0.35)  # traînée du ralenti
+place(whoosh(1.0, up=False), (site_from + 6) / FPS, 0.3)  # défilement du site
+for name in ("bonbons", "gateaux"):
+    for i in range(1, 8):
+        place(whoosh(0.18), (sec[name][0] + i * BEAT) / FPS - 0.18, 0.18)
 
 # voix off
 import subprocess

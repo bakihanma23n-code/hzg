@@ -8,6 +8,7 @@ const http = require("http");
 
 (async () => {
   const dir = path.resolve(process.argv[2]);
+  const TARGET = process.argv[3] ?? "add-oursons";
   const page_html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0">' + fs.readFileSync(path.join(dir, "index.html"), "utf8") + "</body></html>";
   const server = http.createServer((req, res) => {
     const u = req.url.split("?")[0];
@@ -28,21 +29,21 @@ const http = require("http");
 
   const out = "public/site";
   fs.mkdirSync(out, { recursive: true });
-  const target = await page.evaluate((VH) => {
-    const b = document.getElementById("add-oursons").getBoundingClientRect();
+  const target = await page.evaluate(([VH, T]) => {
+    const b = document.getElementById(T).getBoundingClientRect();
     return Math.round(window.scrollY + b.top - VH * 0.7);
-  }, VH);
+  }, [VH, TARGET]);
   const STEPS = 30;
   for (let i = 0; i < STEPS; i++) {
     await page.evaluate((y) => window.scrollTo(0, y), Math.round((target * i) / (STEPS - 1)));
     await page.clock.runFor(33);
     await page.screenshot({ path: `${out}/scroll-${String(i).padStart(2, "0")}.jpg`, type: "jpeg", quality: 88 });
   }
-  const btn = await page.evaluate(() => {
-    const b = document.getElementById("add-oursons").getBoundingClientRect();
+  const btn = await page.evaluate((T) => {
+    const b = document.getElementById(T).getBoundingClientRect();
     return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
-  });
-  await page.click("#add-oursons");
+  }, TARGET);
+  await page.click("#" + TARGET);
   const BURST = 30;
   for (let i = 0; i < BURST; i++) {
     await page.clock.runFor(33);

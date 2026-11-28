@@ -1,55 +1,117 @@
 {
  "fps": 30,
  "beat": 12,
- "durationInFrames": 501,
+ "durationInFrames": 609,
  "sections": {
   "intro": {
    "from": 0,
    "durationInFrames": 48
   },
-  "drop": {
+  "bonbons": {
    "from": 48,
-   "durationInFrames": 72
+   "durationInFrames": 96
+  },
+  "carton": {
+   "from": 144,
+   "durationInFrames": 24
+  },
+  "gateaux": {
+   "from": 168,
+   "durationInFrames": 96
   },
   "fast": {
-   "from": 120,
-   "durationInFrames": 36
+   "from": 264,
+   "durationInFrames": 48
   },
-  "spin": {
-   "from": 156,
-   "durationInFrames": 72
+  "slowmo": {
+   "from": 312,
+   "durationInFrames": 48
   },
   "site": {
-   "from": 228,
-   "durationInFrames": 120
+   "from": 360,
+   "durationInFrames": 96
   },
   "outro": {
-   "from": 348,
+   "from": 456,
    "durationInFrames": 81
   },
   "logo": {
-   "from": 429,
+   "from": 537,
    "durationInFrames": 72
   }
  },
- "shots": [
-  "oursons",
-  "sucettes",
-  "boules",
-  "guimauves",
-  "papillotes",
-  "acidules"
+ "candy": [
+  [
+   "oursons",
+   "e-oursons-1",
+   "OURSONS",
+   "2,40 €",
+   "/ 100 g"
+  ],
+  [
+   "sucettes",
+   "e-bacs",
+   "SUCETTES",
+   "3,90 €",
+   "/ 100 g"
+  ],
+  [
+   "dragees",
+   "e-dragees",
+   "DRAGÉES",
+   "2,80 €",
+   "/ 100 g"
+  ],
+  [
+   "guimauves",
+   "e-guimauves",
+   "GUIMAUVES",
+   "2,90 €",
+   "/ 100 g"
+  ]
  ],
- "labels": [
-  "OURSONS",
-  "SUCETTES",
-  "BOULES",
-  "GUIMAUVES",
-  "PAPILLOTES",
-  "ACIDULÉS"
+ "cakes": [
+  [
+   "macarons",
+   "e-macarons-1",
+   "MACARONS",
+   "9,90 €",
+   "les 6"
+  ],
+  [
+   "cupcakes",
+   "e-cupcakes",
+   "CUPCAKES",
+   "3,50 €",
+   "pièce"
+  ],
+  [
+   "donuts",
+   "e-donuts-2",
+   "DONUTS",
+   "2,20 €",
+   "pièce"
+  ],
+  [
+   "fraisier",
+   "e-fraisier-1",
+   "FRAISIER",
+   "4,50 €",
+   "la part"
+  ]
  ],
- "tap": 300,
- "outroVo": 350,
+ "fast": [
+  "opera",
+  "e-oursons-2",
+  "chocolat",
+  "e-macarons-2",
+  "e-donuts-1",
+  "e-macarons-3",
+  "e-oursons-3",
+  "e-fraisier-2"
+ ],
+ "tap": 420,
+ "outroVo": 458,
  "hits": [
   {
    "frame": 0,
@@ -79,100 +141,165 @@
   {
    "frame": 60,
    "kind": "hit",
-   "strength": 0.8
+   "strength": 0.6
   },
   {
    "frame": 72,
    "kind": "hit",
-   "strength": 0.8
+   "strength": 0.85
   },
   {
    "frame": 84,
    "kind": "hit",
-   "strength": 0.8
+   "strength": 0.6
   },
   {
    "frame": 96,
    "kind": "hit",
-   "strength": 0.8
+   "strength": 0.85
   },
   {
    "frame": 108,
    "kind": "hit",
-   "strength": 0.8
+   "strength": 0.6
   },
   {
    "frame": 120,
-   "kind": "snap",
-   "strength": 0.6
-  },
-  {
-   "frame": 126,
-   "kind": "snap",
-   "strength": 0.6
+   "kind": "hit",
+   "strength": 0.85
   },
   {
    "frame": 132,
-   "kind": "snap",
-   "strength": 0.6
-  },
-  {
-   "frame": 138,
-   "kind": "snap",
+   "kind": "hit",
    "strength": 0.6
   },
   {
    "frame": 144,
-   "kind": "snap",
-   "strength": 0.6
-  },
-  {
-   "frame": 150,
-   "kind": "snap",
-   "strength": 0.6
+   "kind": "boom",
+   "strength": 0.9
   },
   {
    "frame": 156,
+   "kind": "snap",
+   "strength": 0.7
+  },
+  {
+   "frame": 168,
    "kind": "boom",
-   "strength": 0.9
+   "strength": 1.0
+  },
+  {
+   "frame": 180,
+   "kind": "hit",
+   "strength": 0.6
   },
   {
    "frame": 192,
    "kind": "hit",
-   "strength": 0.5
+   "strength": 0.85
+  },
+  {
+   "frame": 204,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 216,
+   "kind": "hit",
+   "strength": 0.85
   },
   {
    "frame": 228,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 240,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 252,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 264,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 270,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 276,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 282,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 288,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 294,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 300,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 306,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 312,
+   "kind": "boom",
+   "strength": 0.9
+  },
+  {
+   "frame": 360,
    "kind": "boom",
    "strength": 0.8
   },
   {
-   "frame": 300,
+   "frame": 420,
    "kind": "click",
    "strength": 0.9
   },
   {
-   "frame": 350,
+   "frame": 458,
    "kind": "word",
    "strength": 0.55
   },
   {
-   "frame": 390,
+   "frame": 498,
    "kind": "word",
    "strength": 0.55
   },
   {
-   "frame": 402,
+   "frame": 510,
    "kind": "word",
    "strength": 0.75
   },
   {
-   "frame": 407,
+   "frame": 515,
    "kind": "word",
    "strength": 0.75
   },
   {
-   "frame": 429,
+   "frame": 537,
    "kind": "boom",
    "strength": 1.0
   }

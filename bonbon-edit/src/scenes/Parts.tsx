@@ -3,7 +3,7 @@ import timeline from "../timeline.json";
 import capture from "../site-capture.json";
 import voiceover from "../voiceover.json";
 import { Letterbox, Slam } from "../fx";
-import { C, PRICES, body, brand, impact } from "../theme";
+import { C, body, brand, impact } from "../theme";
 
 const B = timeline.beat;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -20,7 +20,7 @@ export const Intro: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: C.ink, alignItems: "center", justifyContent: "center" }}>
-      <Shot src="shots/melange-tall.jpg" style={{ filter: `blur(${interpolate(f, [0, 48], [26, 4])}px) brightness(${interpolate(f, [0, 48], [0.35, 0.75])})`, scale: interpolate(f, [0, 48], [1.35, 1.05]) }} />
+      <Shot src="photos/hero.jpg" style={{ filter: `blur(${interpolate(f, [0, 48], [24, 3])}px) brightness(${interpolate(f, [0, 48], [0.35, 0.7])})`, scale: interpolate(f, [0, 48], [1.35, 1.05]) }} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, rotate: "-4deg" }}>
         <Slam at={0}>
           <div style={{ fontFamily: impact, fontSize: 250, lineHeight: 0.95, color: "#fff", letterSpacing: 4, ...outline(C.ink, 10), filter: "url(#rgb)" }}>PARADIS</div>
@@ -30,11 +30,10 @@ export const Intro: React.FC = () => {
         </Slam>
         <Slam at={2 * B} from={1.8}>
           <div style={{ marginTop: 40, fontFamily: body, fontWeight: 800, fontSize: 52, background: C.sun, color: C.ink, padding: "12px 34px", borderRadius: 999, border: `5px solid ${C.ink}`, rotate: "5deg" }}>
-            CONFISERIE AU POIDS
+            BONBONS &amp; GÂTEAUX
           </div>
         </Slam>
       </div>
-      {/* barre de montée */}
       <div style={{ position: "absolute", bottom: 260, width: 600, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.2)" }}>
         <div style={{ width: `${interpolate(f, [0, 47], [0, 100], clamp)}%`, height: "100%", borderRadius: 5, background: C.pink, boxShadow: `0 0 24px ${C.pink}` }} />
       </div>
@@ -42,79 +41,105 @@ export const Intro: React.FC = () => {
   );
 };
 
-// ---------- 2. Drop : un bonbon par temps, nom géant + prix ----------
-export const Drop: React.FC = () => {
+/** Une photo par temps : poussée rapide, arrivée en coup de fouet avec flou de mouvement. */
+const Beat: React.FC<{ src: string; local: number; i: number; len: number }> = ({ src, local, i, len }) => {
+  const dir = i % 2 ? 1 : -1;
+  const vertical = i % 3 === 2;
+  const whip = interpolate(local, [0, 3], [1, 0], { ...clamp, easing: ease });
+  return (
+    <Shot
+      src={src}
+      style={{
+        scale: interpolate(local, [0, len], [1.22, 1.05], { ...clamp, easing: ease }),
+        translate: vertical ? `0px ${dir * whip * 220}px` : `${dir * whip * 220}px 0px`,
+        rotate: `${dir * interpolate(local, [0, len], [2.5, 0], clamp)}deg`,
+        filter: `url(#rgb) blur(${whip * 12}px) saturate(1.2) contrast(1.06)`,
+      }}
+    />
+  );
+};
+
+// ---------- 2 et 4. Rayons : une photo par temps, nom + prix par produit ----------
+export const Rayon: React.FC<{ items: string[][]; title: string }> = ({ items, title }) => {
   const f = useCurrentFrame();
-  const i = Math.min(5, Math.floor(f / B));
+  const i = Math.min(items.length * 2 - 1, Math.floor(f / B));
   const local = f - i * B;
-  const id = timeline.shots[i];
+  const [a, b, label, price, unit] = items[Math.floor(i / 2)];
+  const first = i % 2 === 0;
+  const labelLocal = first ? local : local + B;
   return (
     <AbsoluteFill style={{ background: C.ink }}>
-      <Shot src={`shots/${id}.jpg`} style={{ scale: interpolate(local, [0, B], [1.18, 1.04], { ...clamp, easing: ease }), rotate: `${(i % 2 ? 1 : -1) * interpolate(local, [0, B], [3, 0], clamp)}deg` }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 380 }}>
-        <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", rotate: `${i % 2 ? 4 : -4}deg` }}>
-          <div style={{ fontFamily: impact, fontSize: timeline.labels[i].length > 8 ? 168 : 200, lineHeight: 1, color: "#fff", ...outline(C.ink, 12), scale: interpolate(local, [0, 4], [1.9, 1], { ...clamp, easing: Easing.bezier(0.2, 1.3, 0.4, 1) }) }}>
-            {timeline.labels[i]}
+      <Beat src={`photos/${first ? a : b}.jpg`} local={local} i={i} len={B} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(43,18,54,0.35), transparent 25%, transparent 55%, rgba(43,18,54,0.55))" }} />
+      <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: body, fontWeight: 800, fontSize: 40, letterSpacing: 10, color: "#fff", textShadow: `0 3px 12px rgba(0,0,0,0.6)` }}>
+        {title} · {String(Math.floor(i / 2) + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")}
+      </div>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 360 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", rotate: `${Math.floor(i / 2) % 2 ? 4 : -4}deg` }}>
+          <div style={{ fontFamily: impact, fontSize: label.length > 8 ? 176 : 210, lineHeight: 1, color: "#fff", ...outline(C.ink, 12), scale: interpolate(labelLocal, [0, 4], [1.9, 1], { ...clamp, easing: Easing.bezier(0.2, 1.3, 0.4, 1) }) }}>
+            {label}
           </div>
-          <div style={{ marginTop: 18, fontFamily: body, fontWeight: 800, fontSize: 50, background: C.sun, color: C.ink, border: `5px solid ${C.ink}`, borderRadius: 22, padding: "8px 26px", rotate: "-6deg", opacity: local >= 3 ? 1 : 0 }}>
-            {PRICES[id]} <span style={{ fontSize: 32, fontWeight: 500 }}>/ 100 g</span>
+          <div style={{ marginTop: 18, fontFamily: body, fontWeight: 800, fontSize: 54, background: C.sun, color: C.ink, border: `5px solid ${C.ink}`, borderRadius: 22, padding: "8px 28px", rotate: "-6deg", opacity: labelLocal >= 3 ? 1 : 0, scale: interpolate(labelLocal, [3, 7], [1.5, 1], clamp) }}>
+            {price} <span style={{ fontSize: 34, fontWeight: 500 }}>{unit}</span>
           </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
+export const Bonbons: React.FC = () => <Rayon items={timeline.candy} title="RAYON BONBONS" />;
+export const Gateaux: React.FC = () => <Rayon items={timeline.cakes} title="RAYON GÂTEAUX" />;
 
-// ---------- 3. Coupes rapides (demi-temps) avec flou de mouvement ----------
-export const Fast: React.FC = () => {
+// ---------- 3. Carton "ET LES GÂTEAUX" ----------
+export const Carton: React.FC = () => {
   const f = useCurrentFrame();
-  const half = B / 2;
-  const i = Math.min(5, Math.floor(f / half));
-  const local = f - i * half;
-  const dir = i % 2 ? 1 : -1;
   return (
-    <AbsoluteFill style={{ background: C.ink }}>
-      <Shot
-        src={`shots/${timeline.shots[(i + 2) % 6]}.jpg`}
-        style={{
-          scale: interpolate(local, [0, half], [1.45, 1.2], clamp),
-          translate: `${dir * interpolate(local, [0, 2], [140, 0], clamp)}px 0px`,
-          filter: `url(#rgb) blur(${interpolate(local, [0, 2], [10, 0], clamp)}px) saturate(1.25)`,
-          rotate: `${dir * 6}deg`,
-        }}
-      />
+    <AbsoluteFill style={{ background: C.pink, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+      {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+        <div key={k} style={{ position: "absolute", top: 120 + k * 260, whiteSpace: "nowrap", fontFamily: impact, fontSize: 200, color: "rgba(255,255,255,0.12)", translate: `${(k % 2 ? 1 : -1) * f * 30 - 700}px 0px` }}>
+          GÂTEAUX GÂTEAUX GÂTEAUX GÂTEAUX
+        </div>
+      ))}
+      <Slam at={0}>
+        <div style={{ fontFamily: brand, fontSize: 150, color: "#fff", textShadow: `6px 6px 0 ${C.ink}`, rotate: "-6deg" }}>et les</div>
+      </Slam>
+      <Slam at={B / 2} from={2.6}>
+        <div style={{ fontFamily: impact, fontSize: 240, lineHeight: 1, color: C.sun, ...outline(C.ink, 14), rotate: "-4deg", filter: "url(#rgb)" }}>GÂTEAUX</div>
+      </Slam>
     </AbsoluteFill>
   );
 };
 
-// ---------- 4. Rotation 3D au ralenti (speed ramp) + bandes cinéma ----------
-export const Spin: React.FC = () => {
+// ---------- 5. Coupes en demi-temps ----------
+export const Fast: React.FC = () => {
   const f = useCurrentFrame();
-  const n = 36;
-  const p = f / (6 * B);
-  const ramp = Math.min(1, Math.max(0, p + 0.14 * Math.sin(2 * Math.PI * p)));
-  const idx = Math.round(ramp * (n - 1));
-  const words = [
-    { at: 0, t: "TOUT", c: "#fff" },
-    { at: B, t: "AU", c: "#fff" },
-    { at: 2 * B, t: "POIDS", c: C.sun },
-  ];
+  const half = B / 2;
+  const i = Math.min(timeline.fast.length - 1, Math.floor(f / half));
   return (
     <AbsoluteFill style={{ background: C.ink }}>
-      <Shot src={`spin/spin-${String(idx).padStart(2, "0")}.jpg`} style={{ scale: interpolate(f, [0, 6 * B], [1.25, 1.05], clamp) }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 0, flexDirection: "column" }}>
-        {words.map((w) => (
-          <Slam key={w.t} at={w.at}>
-            <div style={{ fontFamily: impact, fontSize: 230, lineHeight: 0.92, color: w.c, ...outline(C.ink, 12), rotate: "-3deg" }}>{w.t}</div>
-          </Slam>
-        ))}
-        <Slam at={3 * B} from={1.6}>
-          <div style={{ marginTop: 30, fontFamily: body, fontWeight: 800, fontSize: 54, color: "#fff", background: C.pink, padding: "10px 30px", borderRadius: 999, border: `5px solid ${C.ink}` }}>
-            100 G · 250 G · 500 G
-          </div>
+      <Beat src={`photos/${timeline.fast[i]}.jpg`} local={f - i * half} i={i} len={half} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- 6. Ralenti : bandes cinéma, poussée lente, texte posé ----------
+export const SlowMo: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: C.ink, alignItems: "center", justifyContent: "center" }}>
+      <Shot src="photos/e-oursons-1.jpg" style={{ scale: interpolate(f, [0, 4 * B], [1.05, 1.28], { ...clamp, easing: Easing.bezier(0.3, 0, 0.2, 1) }), filter: "url(#rgb) saturate(1.25) contrast(1.1)" }} />
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
+        <Slam at={B}>
+          <div style={{ fontFamily: impact, fontSize: 170, lineHeight: 1, color: "#fff", ...outline(C.ink, 10) }}>AU POIDS</div>
+        </Slam>
+        <Slam at={2 * B}>
+          <div style={{ fontFamily: brand, fontSize: 110, color: C.pink, textShadow: `5px 5px 0 ${C.ink}`, margin: "6px 0" }}>&amp;</div>
+        </Slam>
+        <Slam at={3 * B}>
+          <div style={{ fontFamily: impact, fontSize: 170, lineHeight: 1, color: C.sun, ...outline(C.ink, 10) }}>À LA PART</div>
         </Slam>
       </AbsoluteFill>
-      <Letterbox from={0} to={6 * B} />
+      <Letterbox from={0} to={4 * B} />
     </AbsoluteFill>
   );
 };
@@ -249,7 +274,7 @@ export const Outro: React.FC = () => {
   ];
   return (
     <AbsoluteFill style={{ background: C.ink, alignItems: "center", justifyContent: "center" }}>
-      <Shot src="shots/boules.jpg" style={{ filter: "url(#rgb) blur(14px) brightness(0.55) saturate(1.3)", scale: interpolate(f, [0, 80], [1.1, 1.35]) }} />
+      <Shot src="photos/e-dragees.jpg" style={{ filter: "url(#rgb) blur(14px) brightness(0.55) saturate(1.3)", scale: interpolate(f, [0, 80], [1.1, 1.35]) }} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", rotate: "-4deg" }}>
         {lines.map((l) => (
           <Slam key={l.text} at={l.from} from={2}>
@@ -266,7 +291,7 @@ export const Logo: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: C.pink, alignItems: "center", justifyContent: "center" }}>
-      <Shot src="shots/melange-tall.jpg" rgb={false} style={{ scale: interpolate(f, [0, 72], [1.3, 1.08], { ...clamp, easing: ease }), filter: "brightness(0.85)" }} />
+      <Shot src="photos/macarons.jpg" rgb={false} style={{ scale: interpolate(f, [0, 72], [1.3, 1.08], { ...clamp, easing: ease }), filter: "brightness(0.85)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(43,18,54,0.1), rgba(43,18,54,0.55))" }} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
         <Slam at={0} from={0.4}>

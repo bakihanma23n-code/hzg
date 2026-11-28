@@ -67,7 +67,7 @@ SITES = {
   <div class="grid" data-grid="main"></div>
 </div></section>
 <section class="section" id="sacs" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Les sacs</h2><p>Sélection Gucci, livrés avec boîte, housse et carte. Chaque sac est contrôlé avant l'envoi.</p></div>
+  <div class="head"><h2>Les sacs</h2><p>Gucci et Louis Vuitton, livrés avec boîte, housse et carte. Chaque sac est contrôlé avant l'envoi.</p></div>
   <div class="grid" data-grid="sacs"></div>
 </div></section>
 <section class="section craft" id="atelier"><div class="wrap">
@@ -90,6 +90,9 @@ SITES = {
             {"id": "an-gucci-tophandle", "group": "sacs", "name": "Gucci Top Handle GG", "desc": "Toile GG Supreme, bande Web, fermoir GG doré, chaîne amovible.", "price": 2450, "badge": "NOUVEAU"},
             {"id": "an-gucci-ophidia", "group": "sacs", "name": "Gucci Ophidia mini", "desc": "Toile GG beige et ivoire, chaîne dorée, livré en boîte.", "price": 890},
             {"id": "an-gucci-chaine", "group": "sacs", "name": "Gucci GG à chaîne noir", "desc": "Toile GG noire, cuir noir, chaîne dorée, nœud et perles.", "price": 2190, "was": 2390, "badge": "-8 %"},
+            {"id": "an-lv-alma", "group": "sacs", "name": "Louis Vuitton Alma BB", "desc": "Monogram, Damier ou Monogram blanc. Cuir naturel, cadenas.", "price": 1990, "options": ["Monogram", "Damier", "Blanc"], "def": 0, "optLabel": "Coloris", "badge": "3 COLORIS"},
+            {"id": "an-lv-capucines", "group": "sacs", "name": "Louis Vuitton Capucines mini", "desc": "Cuir Taurillon noir, Monogram brodé, LV doré.", "price": 5900, "badge": "RARE"},
+            {"id": "an-lv-cabas", "group": "sacs", "name": "Cabas Monogram à cadenas", "desc": "Toile Monogram, anses en cuir naturel, bandoulière.", "price": 2350},
         ],
     },
     # ------------------------------------------------------------------ chaussures

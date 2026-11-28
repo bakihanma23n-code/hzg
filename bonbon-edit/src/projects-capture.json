@@ -1,0 +1,50 @@
+{
+ "paradis-sucre": {
+  "scrollSteps": 20,
+  "afterSteps": 16,
+  "button": {
+   "x": 215,
+   "y": 663.1015625
+  },
+  "viewport": {
+   "width": 430,
+   "height": 932
+  }
+ },
+ "atelier-nord": {
+  "scrollSteps": 20,
+  "afterSteps": 16,
+  "button": {
+   "x": 215,
+   "y": 657.3359375
+  },
+  "viewport": {
+   "width": 430,
+   "height": 932
+  }
+ },
+ "pas-de-cote": {
+  "scrollSteps": 20,
+  "afterSteps": 16,
+  "button": {
+   "x": 215,
+   "y": 659.1484375
+  },
+  "viewport": {
+   "width": 430,
+   "height": 932
+  }
+ },
+ "grill-dor": {
+  "scrollSteps": 20,
+  "afterSteps": 16,
+  "button": {
+   "x": 215,
+   "y": 658.8828125
+  },
+  "viewport": {
+   "width": 430,
+   "height": 932
+  }
+ }
+}

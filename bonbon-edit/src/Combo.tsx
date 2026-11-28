@@ -3,8 +3,8 @@ import { Audio } from "@remotion/media";
 import timeline from "./combo-timeline.json";
 import voiceover from "./combo-voiceover.json";
 import { Camera, Flash, Grain, Hit, HitsContext, RgbFilter, Slam } from "./fx";
-import { Fast, Site } from "./scenes/Parts";
-import { Desktop, NoblesseDrop, NoblesseEnd, Projet } from "./scenes/Showcase";
+import { NoblesseDrop, NoblesseEnd } from "./scenes/Showcase";
+import { Count, Finale, ProjectPart } from "./scenes/Projects";
 import { Background } from "./gentleman/Background";
 import { Frame } from "./gentleman/Frame";
 import { Hook } from "./gentleman/Hook";
@@ -24,10 +24,14 @@ const GENTLEMAN: { id: "hook" | "r1" | "r2" | "r3"; photo: string; node: React.R
   { id: "r3", photo: "photos/g-r3.jpg", node: <Rule n={3} statement={[1, 7]} punch={[8, 12]} /> },
 ];
 
-// Partie 2 : vitrine du site Paradis Sucré réalisé par The Noblesse
-const MobileSite: React.FC = () => <Site top="100 % MOBILE" bottom="COMMANDE EN 1 CLIC" />;
+// Partie 2 : vitrine de 4 sites réalisés par The Noblesse
+const part = (id: string, index: number): React.FC => () => <ProjectPart id={id} index={index} />;
 const CANDY: [keyof typeof S, React.FC][] = [
-  ["drop", NoblesseDrop], ["projet", Projet], ["desktop", Desktop], ["fast", Fast], ["site", MobileSite], ["logo", NoblesseEnd],
+  ["drop", NoblesseDrop],
+  ["count", Count],
+  ...timeline.projects.map((id, k) => [id as keyof typeof S, part(id, k)] as [keyof typeof S, React.FC]),
+  ["finale", Finale],
+  ["logo", NoblesseEnd],
 ];
 
 const outline = (color: string, w = 11): React.CSSProperties => ({ WebkitTextStroke: `${w}px ${color}`, paintOrder: "stroke fill" });

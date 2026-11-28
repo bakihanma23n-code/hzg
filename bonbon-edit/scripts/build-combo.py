@@ -1,5 +1,5 @@
 """Vidéo combinée : « Les 3 règles du gentleman » → la règle 3 (« ailleurs que chez The Noblesse »)
-lance la vitrine du site Paradis Sucré réalisé par The Noblesse.
+lance la vitrine de 4 sites réalisés par The Noblesse (luxe, sneakers, kebab, confiserie).
 Écrit src/combo-timeline.json et public/combo/mix.wav (voix + bruitages, sans musique).
 Grille de l'edit : 150 BPM = 12 images par temps.  Usage : python3 scripts/build-combo.py
 """
@@ -19,7 +19,9 @@ for sid in ("hook", "r1", "r2", "r3"):
     d = math.ceil((off + vo[sid]["duration"] + after) * FPS)
     sec[sid] = {"from": t, "durationInFrames": d, "voOffset": round(off * FPS)}; t += d
 # ---- partie bonbons
-for name, beats in [("drop", 4), ("projet", 2), ("desktop", 8), ("fast", 4), ("site", 8)]:
+PROJECTS = ["atelier-nord", "pas-de-cote", "grill-dor", "paradis-sucre"]
+PTAP = 7 * BEAT  # dans chaque projet, le clic sur le téléphone tombe sur le 8e temps
+for name, beats in [("drop", 4), ("count", 2)] + [(p, 8) for p in PROJECTS] + [("finale", 4)]:
     sec[name] = {"from": t, "durationInFrames": beats * BEAT}; t += beats * BEAT
 ow = vo["outro"]["words"]
 lien = 2 + math.floor(ow[10]["start"] * FPS + 0.5)  # "Le lien est en bio" -> écran logo
@@ -27,7 +29,7 @@ sec["outro"] = {"from": t, "durationInFrames": lien, "voOffset": 2}; t += lien
 logo_len = max(5 * BEAT, math.ceil((vo["outro"]["duration"] - ow[10]["start"]) * FPS) + 30)
 sec["logo"] = {"from": t, "durationInFrames": logo_len}; t += logo_len
 total = t
-tap = sec["site"]["from"] + 5 * BEAT
+taps = [sec[p]["from"] + PTAP for p in PROJECTS]
 
 def wf(sid, i):  # image (absolue) où le mot i de la voix sid est prononcé
     return sec[sid]["from"] + sec[sid]["voOffset"] + math.floor(vo[sid]["words"][i]["start"] * FPS + 0.5)
@@ -38,20 +40,23 @@ drop = sec["drop"]["from"]
 hits.append({"frame": drop, "kind": "boom", "strength": 1.0})
 for b in range(1, 4):
     hits.append({"frame": drop + b * BEAT, "kind": "hit", "strength": 0.6 + 0.1 * b})
-hits.append({"frame": sec["projet"]["from"], "kind": "boom", "strength": 0.9})
-hits.append({"frame": sec["projet"]["from"] + BEAT, "kind": "snap", "strength": 0.7})
-for i in range(8):
-    hits.append({"frame": sec["desktop"]["from"] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 1.0 if i == 0 else (0.85 if i % 2 == 0 else 0.6)})
-for i in range(8):
-    hits.append({"frame": sec["fast"]["from"] + i * BEAT // 2, "kind": "snap", "strength": 0.65})
-hits.append({"frame": sec["site"]["from"], "kind": "boom", "strength": 0.8})
-hits.append({"frame": tap, "kind": "click", "strength": 0.9})
+hits.append({"frame": sec["count"]["from"], "kind": "boom", "strength": 0.9})
+hits.append({"frame": sec["count"]["from"] + BEAT // 2, "kind": "snap", "strength": 0.6})
+hits.append({"frame": sec["count"]["from"] + BEAT, "kind": "snap", "strength": 0.7})
+for p in PROJECTS:
+    f0 = sec[p]["from"]
+    hits.append({"frame": f0, "kind": "boom", "strength": 1.0})
+    for i in range(1, 6):
+        hits.append({"frame": f0 + i * BEAT, "kind": "hit", "strength": 0.85 if i % 2 else 0.65})
+    hits.append({"frame": f0 + PTAP, "kind": "click", "strength": 0.9})
+for i in range(4):
+    hits.append({"frame": sec["finale"]["from"] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 0.9 if i == 0 else 0.75})
 for i in (1, 6, 7, 8):
     hits.append({"frame": wf("outro", i), "kind": "word", "strength": 0.55 if i < 7 else 0.75})
 hits.append({"frame": sec["logo"]["from"], "kind": "boom", "strength": 1.0})
 hits.sort(key=lambda h: h["frame"])
 
-timeline = {"fps": FPS, "beat": BEAT, "durationInFrames": total, "sections": sec, "tap": tap, "hits": hits}
+timeline = {"fps": FPS, "beat": BEAT, "durationInFrames": total, "sections": sec, "projects": PROJECTS, "ptap": PTAP, "hits": hits}
 json.dump(timeline, open("src/combo-timeline.json", "w"), indent=1, ensure_ascii=False)
 
 N = int(total / FPS * SR) + 3 * SR
@@ -177,12 +182,13 @@ for h in hits:
         place(click(), at, 1.0); place(sparkle(), at + 0.03, 0.8); place(hit(), at, 0.5)
     else:
         place(SYN[h["kind"]](), at, h["strength"] * (0.55 if h["kind"] == "word" else 1.0))
-place(riser(sec["projet"]["durationInFrames"] / FPS), sec["projet"]["from"] / FPS, 0.4)
-for k in ("projet", "desktop", "fast", "site", "outro", "logo"):
+place(riser(sec["count"]["durationInFrames"] / FPS), sec["count"]["from"] / FPS, 0.4)
+for k in ["count"] + PROJECTS + ["finale", "outro", "logo"]:
     place(whoosh(0.45), sec[k]["from"] / FPS - 0.45, 0.45)
-place(whoosh(1.0, up=False), (sec["site"]["from"] + 6) / FPS, 0.3)
-for name in ("desktop",):
-    for i in range(1, 8):
+for p in PROJECTS:
+    place(whoosh(0.6, up=False), (sec[p]["from"] + 5 * BEAT) / FPS, 0.3)  # défilement du téléphone
+for name in PROJECTS:
+    for i in range(1, 6):
         place(whoosh(0.18), (sec[name]["from"] + i * BEAT) / FPS - 0.18, 0.18)
 
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.75
@@ -199,5 +205,5 @@ st = np.stack([mix, np.roll(mix, 90)], axis=1)
 with wave.open("public/combo/mix.wav", "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(st, -1, 1) * 32767).astype("<i2").tobytes())
-print("total", total, "=", round(total / FPS, 2), "s ; tap", tap)
+print("total", total, "=", round(total / FPS, 2), "s ; clics", taps)
 print({k: (v["from"], v["durationInFrames"]) for k, v in sec.items()})

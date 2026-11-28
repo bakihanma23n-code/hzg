@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "beat": 12,
- "durationInFrames": 997,
+ "durationInFrames": 1189,
  "sections": {
   "hook": {
    "from": 0,
@@ -27,33 +27,47 @@
    "from": 523,
    "durationInFrames": 48
   },
-  "projet": {
+  "count": {
    "from": 571,
    "durationInFrames": 24
   },
-  "desktop": {
+  "atelier-nord": {
    "from": 595,
    "durationInFrames": 96
   },
-  "fast": {
+  "pas-de-cote": {
    "from": 691,
-   "durationInFrames": 48
-  },
-  "site": {
-   "from": 739,
    "durationInFrames": 96
   },
+  "grill-dor": {
+   "from": 787,
+   "durationInFrames": 96
+  },
+  "paradis-sucre": {
+   "from": 883,
+   "durationInFrames": 96
+  },
+  "finale": {
+   "from": 979,
+   "durationInFrames": 48
+  },
   "outro": {
-   "from": 835,
+   "from": 1027,
    "durationInFrames": 87,
    "voOffset": 2
   },
   "logo": {
-   "from": 922,
+   "from": 1114,
    "durationInFrames": 75
   }
  },
- "tap": 799,
+ "projects": [
+  "atelier-nord",
+  "pas-de-cote",
+  "grill-dor",
+  "paradis-sucre"
+ ],
+ "ptap": 84,
  "hits": [
   {
    "frame": 523,
@@ -81,6 +95,11 @@
    "strength": 0.9
   },
   {
+   "frame": 577,
+   "kind": "snap",
+   "strength": 0.6
+  },
+  {
    "frame": 583,
    "kind": "snap",
    "strength": 0.7
@@ -93,110 +112,180 @@
   {
    "frame": 607,
    "kind": "hit",
-   "strength": 0.6
+   "strength": 0.85
   },
   {
    "frame": 619,
    "kind": "hit",
-   "strength": 0.85
+   "strength": 0.65
   },
   {
    "frame": 631,
    "kind": "hit",
-   "strength": 0.6
+   "strength": 0.85
   },
   {
    "frame": 643,
    "kind": "hit",
-   "strength": 0.85
+   "strength": 0.65
   },
   {
    "frame": 655,
-   "kind": "hit",
-   "strength": 0.6
-  },
-  {
-   "frame": 667,
    "kind": "hit",
    "strength": 0.85
   },
   {
    "frame": 679,
-   "kind": "hit",
-   "strength": 0.6
-  },
-  {
-   "frame": 691,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 697,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 703,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 709,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 715,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 721,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 727,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 733,
-   "kind": "snap",
-   "strength": 0.65
-  },
-  {
-   "frame": 739,
-   "kind": "boom",
-   "strength": 0.8
-  },
-  {
-   "frame": 799,
    "kind": "click",
    "strength": 0.9
   },
   {
-   "frame": 842,
-   "kind": "word",
-   "strength": 0.55
+   "frame": 691,
+   "kind": "boom",
+   "strength": 1.0
   },
   {
-   "frame": 870,
-   "kind": "word",
-   "strength": 0.55
+   "frame": 703,
+   "kind": "hit",
+   "strength": 0.85
   },
   {
-   "frame": 882,
-   "kind": "word",
-   "strength": 0.75
+   "frame": 715,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 727,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 739,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 751,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 775,
+   "kind": "click",
+   "strength": 0.9
+  },
+  {
+   "frame": 787,
+   "kind": "boom",
+   "strength": 1.0
+  },
+  {
+   "frame": 799,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 811,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 823,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 835,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 847,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 871,
+   "kind": "click",
+   "strength": 0.9
+  },
+  {
+   "frame": 883,
+   "kind": "boom",
+   "strength": 1.0
   },
   {
    "frame": 895,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 907,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 919,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 931,
+   "kind": "hit",
+   "strength": 0.65
+  },
+  {
+   "frame": 943,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 967,
+   "kind": "click",
+   "strength": 0.9
+  },
+  {
+   "frame": 979,
+   "kind": "boom",
+   "strength": 0.9
+  },
+  {
+   "frame": 991,
+   "kind": "hit",
+   "strength": 0.75
+  },
+  {
+   "frame": 1003,
+   "kind": "hit",
+   "strength": 0.75
+  },
+  {
+   "frame": 1015,
+   "kind": "hit",
+   "strength": 0.75
+  },
+  {
+   "frame": 1034,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 1062,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 1074,
    "kind": "word",
    "strength": 0.75
   },
   {
-   "frame": 922,
+   "frame": 1087,
+   "kind": "word",
+   "strength": 0.75
+  },
+  {
+   "frame": 1114,
    "kind": "boom",
    "strength": 1.0
   }

@@ -67,7 +67,7 @@ SITES = {
   <div class="grid" data-grid="main"></div>
 </div></section>
 <section class="section" id="sacs" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Les sacs</h2><p>Neufs ou vintage, chaque sac est contrôlé avant d'être mis en vente.</p></div>
+  <div class="head"><h2>Les sacs</h2><p>Sélection Gucci, livrés avec boîte, housse et carte. Chaque sac est contrôlé avant l'envoi.</p></div>
   <div class="grid" data-grid="sacs"></div>
 </div></section>
 <section class="section craft" id="atelier"><div class="wrap">
@@ -87,9 +87,9 @@ SITES = {
             {"id": "an-lv-denim", "group": "main", "name": "LV Trainer Denim", "desc": "Louis Vuitton. Denim Monogram bleu, cuir grainé blanc.", "price": 1250, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"},
             {"id": "an-gucci-ace", "group": "main", "name": "Gucci Ace GG Supreme", "desc": "Toile GG beige, bande Web verte et rouge.", "price": 690, "options": EU, "def": 3, "optLabel": "Pointure"},
             {"id": "an-lv-rose", "group": "main", "name": "LV Trainer Rose", "desc": "Louis Vuitton. Denim Monogram rose, semelle blanche.", "price": 1250, "options": EU, "def": 1, "optLabel": "Pointure"},
-            {"id": "an-lv-keepall", "group": "sacs", "name": "Keepall Monogram", "desc": "Louis Vuitton. Le sac de voyage iconique, cuir naturel.", "price": 1990},
-            {"id": "an-lv-noe", "group": "sacs", "name": "Noé Monogram vintage", "desc": "Louis Vuitton. Sac seau des années 90, très bon état.", "price": 890, "was": 1050, "badge": "VINTAGE"},
-            {"id": "an-gucci-bamboo", "group": "sacs", "name": "Gucci Bamboo brodé", "desc": "Anse en bambou, broderie perlée. Pièce de collection.", "price": 3400, "badge": "RARE"},
+            {"id": "an-gucci-tophandle", "group": "sacs", "name": "Gucci Top Handle GG", "desc": "Toile GG Supreme, bande Web, fermoir GG doré, chaîne amovible.", "price": 2450, "badge": "NOUVEAU"},
+            {"id": "an-gucci-ophidia", "group": "sacs", "name": "Gucci Ophidia mini", "desc": "Toile GG beige et ivoire, chaîne dorée, livré en boîte.", "price": 890},
+            {"id": "an-gucci-chaine", "group": "sacs", "name": "Gucci GG à chaîne noir", "desc": "Toile GG noire, cuir noir, chaîne dorée, nœud et perles.", "price": 2190, "was": 2390, "badge": "-8 %"},
         ],
     },
     # ------------------------------------------------------------------ chaussures

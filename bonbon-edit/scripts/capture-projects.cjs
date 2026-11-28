@@ -8,7 +8,7 @@ const http = require("http");
 
 const PROJECTS = {
   "paradis-sucre": { dir: "../bonbon-site", grids: ["#grid-bonbons", "#grid-gateaux"], adds: ["add-oursons", "add-macarons", "add-fraisier"], cart: "#open-bag", mobile: "add-macarons" },
-  "atelier-nord": { dir: "../demos/atelier-nord", grids: ['[data-grid="main"]', '[data-grid="sacs"]'], adds: ["add-an-lv-denim", "add-an-lv-keepall"], cart: "#open-cart", mobile: "add-an-lv-denim" },
+  "atelier-nord": { dir: "../demos/atelier-nord", grids: ['[data-grid="main"]', '[data-grid="sacs"]'], adds: ["add-an-lv-denim", "add-an-gucci-tophandle"], cart: "#open-cart", mobile: "add-an-lv-denim" },
   "pas-de-cote": { dir: "../demos/pas-de-cote", grids: ['[data-grid="sneakers"]', '[data-grid="luxe"]'], adds: ["add-pdc-jordan4", "add-pdc-airmax"], cart: "#open-cart", mobile: "add-pdc-jordan4" },
   "grill-dor": { dir: "../demos/grill-dor", grids: ['[data-grid="menu"]', ".hours"], adds: ["add-gd-kebab", "add-gd-frites", "add-gd-durum"], cart: "#open-cart", mobile: "add-gd-kebab" },
 };
@@ -34,7 +34,11 @@ async function ready(page) {
 (async () => {
   const browser = await chromium.launch();
   const meta = {};
+  const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
+  const prev = fs.existsSync("src/projects-capture.json") ? JSON.parse(fs.readFileSync("src/projects-capture.json", "utf8")) : {};
+  Object.assign(meta, prev);
   for (const [id, p] of Object.entries(PROJECTS)) {
+    if (only && !only.includes(id)) continue;
     const dir = path.resolve(p.dir);
     const server = serve(dir);
     const url = `http://localhost:${server.address().port}/`;

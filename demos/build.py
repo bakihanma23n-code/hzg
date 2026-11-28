@@ -86,6 +86,7 @@ document.getElementById("copy").onclick = () => {
   const fb = () => { ta.focus(); ta.select(); say("Texte sélectionné : copie-le"); };
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => say("Commande copiée"), fb); else fb();
 };
+if (!Object.keys(CREDITS).length) document.getElementById("credit-list").closest("section").hidden = true;
 document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
   `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
 renderGrids(); renderCart();

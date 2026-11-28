@@ -124,7 +124,7 @@ textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--b
   <div class="grid" data-grid="main"></div>
 </div></section>
 <section class="section" id="sacs" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Les sacs</h2><p>Neufs ou vintage, chaque sac est contrôlé avant d'être mis en vente.</p></div>
+  <div class="head"><h2>Les sacs</h2><p>Sélection Gucci, livrés avec boîte, housse et carte. Chaque sac est contrôlé avant l'envoi.</p></div>
   <div class="grid" data-grid="sacs"></div>
 </div></section>
 <section class="section craft" id="atelier"><div class="wrap">
@@ -157,8 +157,8 @@ const ADD_LABEL = "Ajouter au panier";
 const DONE_LABEL = "Ajout\u00e9 \u2713";
 const EMPTY = "Ton panier est vide.";
 const LAST_LINE = "Mon adresse de livraison :";
-const PRODUCTS = [{"id": "an-lv-denim", "group": "main", "name": "LV Trainer Denim", "desc": "Louis Vuitton. Denim Monogram bleu, cuir grainé blanc.", "price": 1250, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"}, {"id": "an-gucci-ace", "group": "main", "name": "Gucci Ace GG Supreme", "desc": "Toile GG beige, bande Web verte et rouge.", "price": 690, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 3, "optLabel": "Pointure"}, {"id": "an-lv-rose", "group": "main", "name": "LV Trainer Rose", "desc": "Louis Vuitton. Denim Monogram rose, semelle blanche.", "price": 1250, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 1, "optLabel": "Pointure"}, {"id": "an-lv-keepall", "group": "sacs", "name": "Keepall Monogram", "desc": "Louis Vuitton. Le sac de voyage iconique, cuir naturel.", "price": 1990}, {"id": "an-lv-noe", "group": "sacs", "name": "Noé Monogram vintage", "desc": "Louis Vuitton. Sac seau des années 90, très bon état.", "price": 890, "was": 1050, "badge": "VINTAGE"}, {"id": "an-gucci-bamboo", "group": "sacs", "name": "Gucci Bamboo brodé", "desc": "Anse en bambou, broderie perlée. Pièce de collection.", "price": 3400, "badge": "RARE"}];
-const CREDITS = {"an-gucci-bamboo": {"title": "Gucci, bamboo bag, 1960-65 ca. (firenze, archivio storico gucci).jpg", "author": "Sailko", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gucci,_bamboo_bag,_1960-65_ca._(firenze,_archivio_storico_gucci).jpg"}, "an-lv-noe": {"title": "Hacking bandouliere sac Louis Vuitton noe Toile monogram avant apres.jpg", "author": "Copyleft", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Hacking_bandouliere_sac_Louis_Vuitton_noe_Toile_monogram_avant_apres.jpg"}, "an-lv-keepall": {"title": "Woman Shopping LV.jpg", "author": "Blake Bronstad", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Woman_Shopping_LV.jpg"}, "an-lv-blanc": {"title": "Op Gemini - Louis Vuitton bag (12517670914).jpg", "author": "HM Revenue &amp; Customs", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Op_Gemini_-_Louis_Vuitton_bag_(12517670914).jpg"}};
+const PRODUCTS = [{"id": "an-lv-denim", "group": "main", "name": "LV Trainer Denim", "desc": "Louis Vuitton. Denim Monogram bleu, cuir grainé blanc.", "price": 1250, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"}, {"id": "an-gucci-ace", "group": "main", "name": "Gucci Ace GG Supreme", "desc": "Toile GG beige, bande Web verte et rouge.", "price": 690, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 3, "optLabel": "Pointure"}, {"id": "an-lv-rose", "group": "main", "name": "LV Trainer Rose", "desc": "Louis Vuitton. Denim Monogram rose, semelle blanche.", "price": 1250, "options": ["39", "40", "41", "42", "43", "44", "45"], "def": 1, "optLabel": "Pointure"}, {"id": "an-gucci-tophandle", "group": "sacs", "name": "Gucci Top Handle GG", "desc": "Toile GG Supreme, bande Web, fermoir GG doré, chaîne amovible.", "price": 2450, "badge": "NOUVEAU"}, {"id": "an-gucci-ophidia", "group": "sacs", "name": "Gucci Ophidia mini", "desc": "Toile GG beige et ivoire, chaîne dorée, livré en boîte.", "price": 890}, {"id": "an-gucci-chaine", "group": "sacs", "name": "Gucci GG à chaîne noir", "desc": "Toile GG noire, cuir noir, chaîne dorée, nœud et perles.", "price": 2190, "was": 2390, "badge": "-8 %"}];
+const CREDITS = {};
 
 const euro = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
@@ -235,6 +235,7 @@ document.getElementById("copy").onclick = () => {
   const fb = () => { ta.focus(); ta.select(); say("Texte sélectionné : copie-le"); };
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => say("Commande copiée"), fb); else fb();
 };
+if (!Object.keys(CREDITS).length) document.getElementById("credit-list").closest("section").hidden = true;
 document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
   `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
 renderGrids(); renderCart();

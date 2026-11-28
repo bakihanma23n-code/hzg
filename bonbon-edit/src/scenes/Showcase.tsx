@@ -18,7 +18,7 @@ export const NoblesseDrop: React.FC = () => {
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <Background />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
         <Crown size={200} progress={interpolate(f, [0, 14], [0, 1], { ...clamp, easing: ease })} />
         <Slam at={0} from={1.8}>
           <div style={{ fontFamily: display, fontSize: 70, letterSpacing: 30, paddingLeft: 30, color: G.gold }}>THE</div>
@@ -128,7 +128,7 @@ export const NoblesseEnd: React.FC = () => {
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <Background />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         <Slam at={0} from={0.5}>
           <Crown size={240} progress={interpolate(f, [0, 16], [0.2, 1], { ...clamp, easing: ease })} />
         </Slam>

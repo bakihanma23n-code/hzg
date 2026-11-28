@@ -153,7 +153,7 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
           </div>
         </div>
         <div style={{ position: "absolute", top: 1260, width: "100%", display: "flex", justifyContent: "center", rotate: `${dir * 3}deg` }}>
-          <div style={{ fontFamily: impact, fontSize: t.labels[i].length > 14 ? 118 : 140, lineHeight: 1, color: "#fff", textAlign: "center", ...stroke(t.ink, 11), scale: interpolate(local, [0, 4], [1.9, 1], { ...clamp, easing: Easing.bezier(0.2, 1.3, 0.4, 1) }) }}>
+          <div style={{ fontFamily: impact, fontSize: Math.min(140, Math.floor(1500 / t.labels[i].length)), maxWidth: 1000, lineHeight: 1, color: "#fff", textAlign: "center", ...stroke(t.ink, 11), scale: interpolate(local, [0, 4], [1.9, 1], { ...clamp, easing: Easing.bezier(0.2, 1.3, 0.4, 1) }) }}>
             {t.labels[i]}
           </div>
         </div>

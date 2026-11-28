@@ -1,4 +1,5 @@
-"""Vidéo combinée : « Les 3 règles du gentleman » → la règle 3 lance l'edit Paradis Sucré.
+"""Vidéo combinée : « Les 3 règles du gentleman » → la règle 3 (« ailleurs que chez The Noblesse »)
+lance la vitrine du site Paradis Sucré réalisé par The Noblesse.
 Écrit src/combo-timeline.json et public/combo/mix.wav (voix + bruitages, sans musique).
 Grille de l'edit : 150 BPM = 12 images par temps.  Usage : python3 scripts/build-combo.py
 """
@@ -18,7 +19,7 @@ for sid in ("hook", "r1", "r2", "r3"):
     d = math.ceil((off + vo[sid]["duration"] + after) * FPS)
     sec[sid] = {"from": t, "durationInFrames": d, "voOffset": round(off * FPS)}; t += d
 # ---- partie bonbons
-for name, beats in [("intro", 4), ("bonbons", 8), ("carton", 2), ("gateaux", 8), ("fast", 4), ("site", 8)]:
+for name, beats in [("drop", 4), ("projet", 2), ("desktop", 8), ("fast", 4), ("site", 8)]:
     sec[name] = {"from": t, "durationInFrames": beats * BEAT}; t += beats * BEAT
 ow = vo["outro"]["words"]
 lien = 2 + math.floor(ow[10]["start"] * FPS + 0.5)  # "Le lien est en bio" -> écran logo
@@ -33,15 +34,14 @@ def wf(sid, i):  # image (absolue) où le mot i de la voix sid est prononcé
 
 # coups visuels + sonores (partie bonbons) ; sons seuls (partie gentleman)
 hits = []
-drop = sec["intro"]["from"]
+drop = sec["drop"]["from"]
 hits.append({"frame": drop, "kind": "boom", "strength": 1.0})
 for b in range(1, 4):
-    hits.append({"frame": drop + b * BEAT, "kind": "thump", "strength": 0.55 + 0.1 * b})
-for name in ("bonbons", "gateaux"):
-    for i in range(8):
-        hits.append({"frame": sec[name]["from"] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 1.0 if i == 0 else (0.85 if i % 2 == 0 else 0.6)})
-hits.append({"frame": sec["carton"]["from"], "kind": "boom", "strength": 0.9})
-hits.append({"frame": sec["carton"]["from"] + BEAT, "kind": "snap", "strength": 0.7})
+    hits.append({"frame": drop + b * BEAT, "kind": "hit", "strength": 0.6 + 0.1 * b})
+hits.append({"frame": sec["projet"]["from"], "kind": "boom", "strength": 0.9})
+hits.append({"frame": sec["projet"]["from"] + BEAT, "kind": "snap", "strength": 0.7})
+for i in range(8):
+    hits.append({"frame": sec["desktop"]["from"] + i * BEAT, "kind": "boom" if i == 0 else "hit", "strength": 1.0 if i == 0 else (0.85 if i % 2 == 0 else 0.6)})
 for i in range(8):
     hits.append({"frame": sec["fast"]["from"] + i * BEAT // 2, "kind": "snap", "strength": 0.65})
 hits.append({"frame": sec["site"]["from"], "kind": "boom", "strength": 0.8})
@@ -177,11 +177,11 @@ for h in hits:
         place(click(), at, 1.0); place(sparkle(), at + 0.03, 0.8); place(hit(), at, 0.5)
     else:
         place(SYN[h["kind"]](), at, h["strength"] * (0.55 if h["kind"] == "word" else 1.0))
-place(riser(sec["carton"]["durationInFrames"] / FPS), sec["carton"]["from"] / FPS, 0.4)
-for k in ("carton", "fast", "site", "outro", "logo"):
+place(riser(sec["projet"]["durationInFrames"] / FPS), sec["projet"]["from"] / FPS, 0.4)
+for k in ("projet", "desktop", "fast", "site", "outro", "logo"):
     place(whoosh(0.45), sec[k]["from"] / FPS - 0.45, 0.45)
 place(whoosh(1.0, up=False), (sec["site"]["from"] + 6) / FPS, 0.3)
-for name in ("bonbons", "gateaux"):
+for name in ("desktop",):
     for i in range(1, 8):
         place(whoosh(0.18), (sec[name]["from"] + i * BEAT) / FPS - 0.18, 0.18)
 

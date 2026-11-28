@@ -159,7 +159,7 @@ const CONFETTI = new Array(90).fill(0).map((_, i) => ({
   spin: (random(`s${i}`) - 0.5) * 0.6,
 }));
 
-export const Site: React.FC = () => {
+export const Site: React.FC<{ top?: string; bottom?: string }> = ({ top = "COMMANDE", bottom = "EN 1 CLIC" }) => {
   const f = useCurrentFrame();
   const tap = timeline.tap - timeline.sections.site.from;
   const scroll = interpolate(f, [6, tap - 16], [0, 1], { ...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1) });
@@ -185,10 +185,10 @@ export const Site: React.FC = () => {
       ))}
       <div style={{ position: "absolute", top: 120, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <Slam at={B}>
-          <div style={{ fontFamily: impact, fontSize: 150, lineHeight: 1, color: "#fff", ...outline(C.ink, 10) }}>COMMANDE</div>
+          <div style={{ fontFamily: impact, fontSize: 150, lineHeight: 1, color: "#fff", ...outline(C.ink, 10) }}>{top}</div>
         </Slam>
         <Slam at={tap}>
-          <div style={{ fontFamily: impact, fontSize: 120, lineHeight: 1, marginTop: 14, color: C.sun, ...outline(C.ink, 10), rotate: "-4deg" }}>EN 1 CLIC</div>
+          <div style={{ fontFamily: impact, fontSize: 120, lineHeight: 1, marginTop: 14, color: C.sun, ...outline(C.ink, 10), rotate: "-4deg" }}>{bottom}</div>
         </Slam>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, perspective: 1600 }}>

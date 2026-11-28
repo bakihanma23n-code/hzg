@@ -1,7 +1,7 @@
 // Voix off de la règle 3 du combo (même voix que la vidéo gentleman : Brian).
 import { writeFileSync } from "node:fs";
 const VOICE = "nPczCjzI2devNBz1zQrb";
-const text = "Trois. Il ne commande jamais ses douceurs ailleurs que chez nous.";
+const text = "Trois. Il ne fait jamais créer son site ailleurs que chez The Noblesse.";
 const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
   method: "POST",
   headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY ?? "proxy", "Content-Type": "application/json" },

@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "beat": 12,
- "durationInFrames": 1085,
+ "durationInFrames": 997,
  "sections": {
   "hook": {
    "from": 0,
@@ -20,227 +20,183 @@
   },
   "r3": {
    "from": 382,
-   "durationInFrames": 133,
+   "durationInFrames": 141,
    "voOffset": 12
   },
-  "intro": {
-   "from": 515,
+  "drop": {
+   "from": 523,
    "durationInFrames": 48
   },
-  "bonbons": {
-   "from": 563,
-   "durationInFrames": 96
-  },
-  "carton": {
-   "from": 659,
+  "projet": {
+   "from": 571,
    "durationInFrames": 24
   },
-  "gateaux": {
-   "from": 683,
+  "desktop": {
+   "from": 595,
    "durationInFrames": 96
   },
   "fast": {
-   "from": 779,
+   "from": 691,
    "durationInFrames": 48
   },
   "site": {
-   "from": 827,
+   "from": 739,
    "durationInFrames": 96
   },
   "outro": {
-   "from": 923,
+   "from": 835,
    "durationInFrames": 87,
    "voOffset": 2
   },
   "logo": {
-   "from": 1010,
+   "from": 922,
    "durationInFrames": 75
   }
  },
- "tap": 887,
+ "tap": 799,
  "hits": [
   {
-   "frame": 515,
+   "frame": 523,
    "kind": "boom",
    "strength": 1.0
   },
   {
-   "frame": 527,
-   "kind": "thump",
-   "strength": 0.65
-  },
-  {
-   "frame": 539,
-   "kind": "thump",
-   "strength": 0.75
-  },
-  {
-   "frame": 551,
-   "kind": "thump",
-   "strength": 0.8500000000000001
-  },
-  {
-   "frame": 563,
-   "kind": "boom",
-   "strength": 1.0
-  },
-  {
-   "frame": 575,
+   "frame": 535,
    "kind": "hit",
-   "strength": 0.6
+   "strength": 0.7
   },
   {
-   "frame": 587,
+   "frame": 547,
    "kind": "hit",
-   "strength": 0.85
+   "strength": 0.8
   },
   {
-   "frame": 599,
+   "frame": 559,
    "kind": "hit",
-   "strength": 0.6
+   "strength": 0.9
   },
   {
-   "frame": 611,
-   "kind": "hit",
-   "strength": 0.85
-  },
-  {
-   "frame": 623,
-   "kind": "hit",
-   "strength": 0.6
-  },
-  {
-   "frame": 635,
-   "kind": "hit",
-   "strength": 0.85
-  },
-  {
-   "frame": 647,
-   "kind": "hit",
-   "strength": 0.6
-  },
-  {
-   "frame": 659,
+   "frame": 571,
    "kind": "boom",
    "strength": 0.9
   },
   {
-   "frame": 671,
+   "frame": 583,
    "kind": "snap",
    "strength": 0.7
   },
   {
-   "frame": 683,
+   "frame": 595,
    "kind": "boom",
    "strength": 1.0
   },
   {
-   "frame": 695,
+   "frame": 607,
    "kind": "hit",
    "strength": 0.6
   },
   {
-   "frame": 707,
+   "frame": 619,
    "kind": "hit",
    "strength": 0.85
   },
   {
-   "frame": 719,
+   "frame": 631,
    "kind": "hit",
    "strength": 0.6
   },
   {
-   "frame": 731,
+   "frame": 643,
    "kind": "hit",
    "strength": 0.85
   },
   {
-   "frame": 743,
+   "frame": 655,
    "kind": "hit",
    "strength": 0.6
   },
   {
-   "frame": 755,
+   "frame": 667,
    "kind": "hit",
    "strength": 0.85
   },
   {
-   "frame": 767,
+   "frame": 679,
    "kind": "hit",
    "strength": 0.6
   },
   {
-   "frame": 779,
+   "frame": 691,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 785,
+   "frame": 697,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 791,
+   "frame": 703,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 797,
+   "frame": 709,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 803,
+   "frame": 715,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 809,
+   "frame": 721,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 815,
+   "frame": 727,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 821,
+   "frame": 733,
    "kind": "snap",
    "strength": 0.65
   },
   {
-   "frame": 827,
+   "frame": 739,
    "kind": "boom",
    "strength": 0.8
   },
   {
-   "frame": 887,
+   "frame": 799,
    "kind": "click",
    "strength": 0.9
   },
   {
-   "frame": 930,
+   "frame": 842,
    "kind": "word",
    "strength": 0.55
   },
   {
-   "frame": 958,
+   "frame": 870,
    "kind": "word",
    "strength": 0.55
   },
   {
-   "frame": 970,
+   "frame": 882,
    "kind": "word",
    "strength": 0.75
   },
   {
-   "frame": 983,
+   "frame": 895,
    "kind": "word",
    "strength": 0.75
   },
   {
-   "frame": 1010,
+   "frame": 922,
    "kind": "boom",
    "strength": 1.0
   }

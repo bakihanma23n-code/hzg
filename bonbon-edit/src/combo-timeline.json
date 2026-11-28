@@ -1,0 +1,248 @@
+{
+ "fps": 30,
+ "beat": 12,
+ "durationInFrames": 1085,
+ "sections": {
+  "hook": {
+   "from": 0,
+   "durationInFrames": 101,
+   "voOffset": 4
+  },
+  "r1": {
+   "from": 101,
+   "durationInFrames": 131,
+   "voOffset": 12
+  },
+  "r2": {
+   "from": 232,
+   "durationInFrames": 150,
+   "voOffset": 12
+  },
+  "r3": {
+   "from": 382,
+   "durationInFrames": 133,
+   "voOffset": 12
+  },
+  "intro": {
+   "from": 515,
+   "durationInFrames": 48
+  },
+  "bonbons": {
+   "from": 563,
+   "durationInFrames": 96
+  },
+  "carton": {
+   "from": 659,
+   "durationInFrames": 24
+  },
+  "gateaux": {
+   "from": 683,
+   "durationInFrames": 96
+  },
+  "fast": {
+   "from": 779,
+   "durationInFrames": 48
+  },
+  "site": {
+   "from": 827,
+   "durationInFrames": 96
+  },
+  "outro": {
+   "from": 923,
+   "durationInFrames": 87,
+   "voOffset": 2
+  },
+  "logo": {
+   "from": 1010,
+   "durationInFrames": 75
+  }
+ },
+ "tap": 887,
+ "hits": [
+  {
+   "frame": 515,
+   "kind": "boom",
+   "strength": 1.0
+  },
+  {
+   "frame": 527,
+   "kind": "thump",
+   "strength": 0.65
+  },
+  {
+   "frame": 539,
+   "kind": "thump",
+   "strength": 0.75
+  },
+  {
+   "frame": 551,
+   "kind": "thump",
+   "strength": 0.8500000000000001
+  },
+  {
+   "frame": 563,
+   "kind": "boom",
+   "strength": 1.0
+  },
+  {
+   "frame": 575,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 587,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 599,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 611,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 623,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 635,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 647,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 659,
+   "kind": "boom",
+   "strength": 0.9
+  },
+  {
+   "frame": 671,
+   "kind": "snap",
+   "strength": 0.7
+  },
+  {
+   "frame": 683,
+   "kind": "boom",
+   "strength": 1.0
+  },
+  {
+   "frame": 695,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 707,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 719,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 731,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 743,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 755,
+   "kind": "hit",
+   "strength": 0.85
+  },
+  {
+   "frame": 767,
+   "kind": "hit",
+   "strength": 0.6
+  },
+  {
+   "frame": 779,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 785,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 791,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 797,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 803,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 809,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 815,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 821,
+   "kind": "snap",
+   "strength": 0.65
+  },
+  {
+   "frame": 827,
+   "kind": "boom",
+   "strength": 0.8
+  },
+  {
+   "frame": 887,
+   "kind": "click",
+   "strength": 0.9
+  },
+  {
+   "frame": 930,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 958,
+   "kind": "word",
+   "strength": 0.55
+  },
+  {
+   "frame": 970,
+   "kind": "word",
+   "strength": 0.75
+  },
+  {
+   "frame": 983,
+   "kind": "word",
+   "strength": 0.75
+  },
+  {
+   "frame": 1010,
+   "kind": "boom",
+   "strength": 1.0
+  }
+ ]
+}

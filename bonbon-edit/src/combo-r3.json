@@ -1,0 +1,62 @@
+{
+ "id": "r3",
+ "text": "Trois. Il ne commande jamais ses douceurs ailleurs que chez nous.",
+ "duration": 3.808,
+ "words": [
+  {
+   "w": "Trois.",
+   "start": 0,
+   "end": 0.43
+  },
+  {
+   "w": "Il",
+   "start": 0.94,
+   "end": 1.068
+  },
+  {
+   "w": "ne",
+   "start": 1.103,
+   "end": 1.184
+  },
+  {
+   "w": "commande",
+   "start": 1.254,
+   "end": 1.637
+  },
+  {
+   "w": "jamais",
+   "start": 1.672,
+   "end": 2.02
+  },
+  {
+   "w": "ses",
+   "start": 2.043,
+   "end": 2.159
+  },
+  {
+   "w": "douceurs",
+   "start": 2.183,
+   "end": 2.589
+  },
+  {
+   "w": "ailleurs",
+   "start": 2.635,
+   "end": 2.984
+  },
+  {
+   "w": "que",
+   "start": 3.007,
+   "end": 3.1
+  },
+  {
+   "w": "chez",
+   "start": 3.135,
+   "end": 3.262
+  },
+  {
+   "w": "nous.",
+   "start": 3.297,
+   "end": 3.808
+  }
+ ]
+}

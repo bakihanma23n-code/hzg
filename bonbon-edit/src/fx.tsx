@@ -1,14 +1,17 @@
+import { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
 import timeline from "./timeline.json";
 
-type Hit = { frame: number; kind: string; strength: number };
-const HITS = timeline.hits as Hit[];
+export type Hit = { frame: number; kind: string; strength: number };
+/** Liste des coups de la composition en cours (fournie par la composition). */
+export const HitsContext = createContext<Hit[]>(timeline.hits as Hit[]);
 
 /** Énergie des coups : chaque coup du minutage décroît en quelques images. */
 export const useHitEnergy = (decay = 5, kinds?: string[]) => {
   const frame = useCurrentFrame();
+  const hits = useContext(HitsContext);
   let e = 0;
-  for (const h of HITS) {
+  for (const h of hits) {
     if (h.frame > frame) break;
     if (kinds && !kinds.includes(h.kind)) continue;
     e = Math.max(e, h.strength * Math.exp(-(frame - h.frame) / decay));

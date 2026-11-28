@@ -1,0 +1,347 @@
+[
+ {
+  "id": "hook",
+  "text": "Un vrai gentleman ne fait jamais ces trois choses.",
+  "duration": 2.786,
+  "words": [
+   {
+    "w": "Un",
+    "start": 0,
+    "end": 0.151
+   },
+   {
+    "w": "vrai",
+    "start": 0.197,
+    "end": 0.383
+   },
+   {
+    "w": "gentleman",
+    "start": 0.43,
+    "end": 0.975
+   },
+   {
+    "w": "ne",
+    "start": 1.045,
+    "end": 1.115
+   },
+   {
+    "w": "fait",
+    "start": 1.173,
+    "end": 1.312
+   },
+   {
+    "w": "jamais",
+    "start": 1.428,
+    "end": 1.765
+   },
+   {
+    "w": "ces",
+    "start": 1.788,
+    "end": 1.892
+   },
+   {
+    "w": "trois",
+    "start": 1.916,
+    "end": 2.101
+   },
+   {
+    "w": "choses.",
+    "start": 2.125,
+    "end": 2.786
+   }
+  ]
+ },
+ {
+  "id": "r1",
+  "text": "Un. Il ne hausse jamais la voix. Le calme, c'est le pouvoir.",
+  "duration": 3.39,
+  "words": [
+   {
+    "w": "Un.",
+    "start": 0,
+    "end": 0.186
+   },
+   {
+    "w": "Il",
+    "start": 0.221,
+    "end": 0.313
+   },
+   {
+    "w": "ne",
+    "start": 0.36,
+    "end": 0.476
+   },
+   {
+    "w": "hausse",
+    "start": 0.557,
+    "end": 0.755
+   },
+   {
+    "w": "jamais",
+    "start": 0.789,
+    "end": 1.091
+   },
+   {
+    "w": "la",
+    "start": 1.115,
+    "end": 1.173
+   },
+   {
+    "w": "voix.",
+    "start": 1.219,
+    "end": 1.544
+   },
+   {
+    "w": "Le",
+    "start": 1.823,
+    "end": 1.95
+   },
+   {
+    "w": "calme,",
+    "start": 1.997,
+    "end": 2.322
+   },
+   {
+    "w": "c'est",
+    "start": 2.345,
+    "end": 2.473
+   },
+   {
+    "w": "le",
+    "start": 2.496,
+    "end": 2.554
+   },
+   {
+    "w": "pouvoir.",
+    "start": 2.601,
+    "end": 3.39
+   }
+  ]
+ },
+ {
+  "id": "r2",
+  "text": "Deux. Il ne promet rien qu'il ne peut pas tenir. Sa parole vaut de l'or.",
+  "duration": 4.04,
+  "words": [
+   {
+    "w": "Deux.",
+    "start": 0,
+    "end": 0.372
+   },
+   {
+    "w": "Il",
+    "start": 0.58,
+    "end": 0.697
+   },
+   {
+    "w": "ne",
+    "start": 0.743,
+    "end": 0.824
+   },
+   {
+    "w": "promet",
+    "start": 0.882,
+    "end": 1.149
+   },
+   {
+    "w": "rien",
+    "start": 1.173,
+    "end": 1.37
+   },
+   {
+    "w": "qu'il",
+    "start": 1.416,
+    "end": 1.533
+   },
+   {
+    "w": "ne",
+    "start": 1.567,
+    "end": 1.637
+   },
+   {
+    "w": "peut",
+    "start": 1.683,
+    "end": 1.811
+   },
+   {
+    "w": "pas",
+    "start": 1.834,
+    "end": 1.962
+   },
+   {
+    "w": "tenir.",
+    "start": 1.985,
+    "end": 2.426
+   },
+   {
+    "w": "Sa",
+    "start": 2.635,
+    "end": 2.786
+   },
+   {
+    "w": "parole",
+    "start": 2.844,
+    "end": 3.17
+   },
+   {
+    "w": "vaut",
+    "start": 3.204,
+    "end": 3.332
+   },
+   {
+    "w": "de",
+    "start": 3.355,
+    "end": 3.425
+   },
+   {
+    "w": "l'or.",
+    "start": 3.471,
+    "end": 4.04
+   }
+  ]
+ },
+ {
+  "id": "r3",
+  "text": "Trois. Il ne commande jamais ses douceurs ailleurs que chez nous.",
+  "duration": 3.808,
+  "words": [
+   {
+    "w": "Trois.",
+    "start": 0,
+    "end": 0.43
+   },
+   {
+    "w": "Il",
+    "start": 0.94,
+    "end": 1.068
+   },
+   {
+    "w": "ne",
+    "start": 1.103,
+    "end": 1.184
+   },
+   {
+    "w": "commande",
+    "start": 1.254,
+    "end": 1.637
+   },
+   {
+    "w": "jamais",
+    "start": 1.672,
+    "end": 2.02
+   },
+   {
+    "w": "ses",
+    "start": 2.043,
+    "end": 2.159
+   },
+   {
+    "w": "douceurs",
+    "start": 2.183,
+    "end": 2.589
+   },
+   {
+    "w": "ailleurs",
+    "start": 2.635,
+    "end": 2.984
+   },
+   {
+    "w": "que",
+    "start": 3.007,
+    "end": 3.1
+   },
+   {
+    "w": "chez",
+    "start": 3.135,
+    "end": 3.262
+   },
+   {
+    "w": "nous.",
+    "start": 3.297,
+    "end": 3.808
+   }
+  ]
+ },
+ {
+  "id": "outro",
+  "text": "Et c'est pour ça qu'il faut toujours commander chez nous. Le lien est en bio.",
+  "duration": 4.319,
+  "words": [
+   {
+    "w": "Et",
+    "start": 0,
+    "end": 0.139
+   },
+   {
+    "w": "c'est",
+    "start": 0.163,
+    "end": 0.313
+   },
+   {
+    "w": "pour",
+    "start": 0.348,
+    "end": 0.499
+   },
+   {
+    "w": "ça",
+    "start": 0.569,
+    "end": 0.708
+   },
+   {
+    "w": "qu'il",
+    "start": 0.766,
+    "end": 0.882
+   },
+   {
+    "w": "faut",
+    "start": 0.917,
+    "end": 1.068
+   },
+   {
+    "w": "toujours",
+    "start": 1.103,
+    "end": 1.474
+   },
+   {
+    "w": "commander",
+    "start": 1.498,
+    "end": 1.904
+   },
+   {
+    "w": "chez",
+    "start": 1.927,
+    "end": 2.078
+   },
+   {
+    "w": "nous.",
+    "start": 2.125,
+    "end": 2.403
+   },
+   {
+    "w": "Le",
+    "start": 2.844,
+    "end": 2.984
+   },
+   {
+    "w": "lien",
+    "start": 3.03,
+    "end": 3.355
+   },
+   {
+    "w": "est",
+    "start": 3.437,
+    "end": 3.553
+   },
+   {
+    "w": "en",
+    "start": 3.622,
+    "end": 3.68
+   },
+   {
+    "w": "bio.",
+    "start": 3.727,
+    "end": 4.319
+   }
+  ]
+ }
+]

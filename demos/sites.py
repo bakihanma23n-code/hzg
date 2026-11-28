@@ -92,7 +92,7 @@ SITES = {
     "pas-de-cote": {
         "title": "Pas de Côté",
         "fonts": "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap",
-        "concept": "Concept : un mur de drop sneakers — fond noir, typo massive, un seul néon citron, des étiquettes de pointure.",
+        "concept": "Concept : un mur de drop sneakers (photos produits : images de démonstration) — fond noir, typo massive, un seul néon citron, des étiquettes de pointure.",
         "tokens": '--bg: #0c0c0e; --fg: #f2f2ee; --bar: #0c0c0e; --panel: #151518; --accent: #c8ff2e; --muted: #9a9a92; --line: #2c2c31; '
                   '--display: "Archivo Black", "Arial Black", sans-serif; --body: "Archivo", "Helvetica Neue", Arial, sans-serif; color-scheme: dark;',
         "css": """
@@ -102,12 +102,14 @@ SITES = {
 .nav a { font-weight: 700; text-transform: uppercase; font-size: 14px; }
 .cart-btn { background: var(--accent); color: #0c0c0e; padding: 10px 18px; font-weight: 700; text-transform: uppercase; font-size: 14px; border-radius: 999px; }
 .cart-btn .n { background: #0c0c0e; color: var(--accent); }
-.hero { border-bottom: 1px solid var(--line); }
-.hero img { height: clamp(440px, 62vw, 700px); filter: saturate(1.1) contrast(1.05); }
-.hero .over { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,14,.85), rgba(12,12,14,.15) 70%); display: flex; align-items: center; }
-.hero .over .wrap { width: 100%; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.hero { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1.1fr 1fr; min-height: 640px; }
+.hero img { height: 100%; min-height: 520px; }
+.hero .over { display: flex; align-items: center; background: radial-gradient(circle at 20% 60%, rgba(200,255,46,.12), transparent 60%); }
+.hero .over .wrap { width: 100%; max-width: 620px; margin-left: auto; margin-right: 0; padding-block: 60px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.hero .over p { margin: 0; color: var(--muted); max-width: 36ch; font-size: 18px; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .hero img { min-height: 0; height: 520px; order: -1; } }
 .drop { background: var(--accent); color: #0c0c0e; font-weight: 700; font-size: 13px; padding: 6px 12px; text-transform: uppercase; letter-spacing: .1em; }
-.hero h1 { font-family: var(--display); font-size: clamp(54px, 10vw, 132px); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
+.hero h1 { font-family: var(--display); font-size: clamp(54px, 7.4vw, 112px); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
 .hero h1 span { color: transparent; -webkit-text-stroke: 2px var(--fg); }
 .btn { display: inline-block; background: var(--accent); color: #0c0c0e; padding: 15px 30px; border-radius: 999px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
 .ticker { overflow: hidden; background: var(--accent); color: #0c0c0e; }
@@ -138,28 +140,29 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
         "body": """
 <header class="top"><div class="wrap">
   <a class="logo" href="#drop">Pas de <i>Côté</i></a>
-  <nav class="nav" aria-label="Rubriques"><a href="#drop">Le drop</a><a href="#ville">Ville</a></nav>
+  <nav class="nav" aria-label="Rubriques"><a href="#drop">Le drop</a><a href="#luxe">Rares &amp; luxe</a></nav>
   <button class="cart-btn" id="open-cart" type="button">Panier <span class="n" id="cart-n">0</span></button>
 </div></header>
 <section class="hero">
-  <img src="images/hero.jpg" alt="Paires de sneakers">
   <div class="over"><div class="wrap">
     <span class="drop">Drop n°12 · disponible</span>
     <h1>Marche<br><span>à part.</span></h1>
+    <p>Jordan, Nike, Louis Vuitton. Des paires vérifiées une par une, livrées en 48 h.</p>
     <a class="btn" href="#drop">Voir le drop</a>
   </div></div>
+  <img src="images/hero.jpg" alt="Nike blanche et bleu glacier en lévitation au-dessus d'un bloc de béton">
 </section>
 <div class="ticker" aria-hidden="true"><div class="t">
-  <span>Livraison 48 h<i>●</i>Retour 30 jours<i>●</i>Pointures 39 → 45<i>●</i>Paiement en 3 fois<i>●</i></span>
-  <span>Livraison 48 h<i>●</i>Retour 30 jours<i>●</i>Pointures 39 → 45<i>●</i>Paiement en 3 fois<i>●</i></span>
+  <span>Jordan<i>●</i>Nike<i>●</i>Louis Vuitton<i>●</i>Livraison 48 h<i>●</i>Pointures 39 → 45<i>●</i></span>
+  <span>Jordan<i>●</i>Nike<i>●</i>Louis Vuitton<i>●</i>Livraison 48 h<i>●</i>Pointures 39 → 45<i>●</i></span>
 </div></div>
 <section class="section" id="drop"><div class="wrap">
   <div class="head"><h2>Le drop</h2><p>Les sneakers de la saison. Choisis ta pointure EU, elle part vite.</p></div>
   <div class="grid" data-grid="sneakers"></div>
 </div></section>
-<section class="section" id="ville" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>En ville</h2><p>Cuir, semelles cousues, pour les jours où les sneakers restent au placard.</p></div>
-  <div class="grid" data-grid="ville"></div>
+<section class="section" id="luxe" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Rares &amp; luxe</h2><p>Les pièces recherchées. Authentifiées, avec boîte et facture.</p></div>
+  <div class="grid" data-grid="luxe"></div>
 </div></section>
 <section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
 """,
@@ -167,12 +170,12 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
         "empty": "Ton panier est vide.", "last_line": "Mon adresse de livraison :",
         "note": "Envoie la commande en message privé : on confirme le stock et on t'envoie le lien de paiement.",
         "products": [
-            {"id": "pdc-runner", "group": "sneakers", "name": "Runner 01", "desc": "Mesh respirant, semelle mousse, 290 g la chaussure.", "price": 129, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"},
-            {"id": "pdc-high", "group": "sneakers", "name": "High Court", "desc": "Montante en cuir, col rembourré, semelle cupsole.", "price": 149, "options": EU, "def": 3, "optLabel": "Pointure"},
-            {"id": "pdc-classic", "group": "sneakers", "name": "Classic Low", "desc": "Toile épaisse, semelle vulcanisée, la paire de tous les jours.", "price": 79, "was": 99, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "-20 %"},
-            {"id": "pdc-derby", "group": "ville", "name": "Derby cuir", "desc": "Cuir pleine fleur, semelle cuir cousue Goodyear.", "price": 189, "options": EU, "def": 3, "optLabel": "Pointure"},
-            {"id": "pdc-richelieu", "group": "ville", "name": "Richelieu", "desc": "Bout fleuri, cuir patiné à la main.", "price": 209, "options": EU, "def": 3, "optLabel": "Pointure"},
-            {"id": "pdc-boot", "group": "ville", "name": "Boot Chelsea", "desc": "Daim, élastiques latéraux, semelle crantée.", "price": 169, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "pdc-jordan4", "group": "sneakers", "name": "Air Jordan 4 Military Black", "desc": "Cuir blanc, daim gris, grille noire. La paire de l'année.", "price": 289, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "HYPE"},
+            {"id": "pdc-airmax", "group": "sneakers", "name": "Nike Air Max Plus Rose", "desc": "Le TN dans un coloris blanc et rose bonbon.", "price": 189, "options": EU, "def": 1, "optLabel": "Pointure", "badge": "NOUVEAU"},
+            {"id": "pdc-bleu", "group": "sneakers", "name": "Nike Runner Bleu glacier", "desc": "Mesh, cuir métallisé, bulle d'air au talon.", "price": 159, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "pdc-jordan1", "group": "luxe", "name": "Air Jordan 1 Mid Bred", "desc": "Le noir et rouge historique, cuir lisse.", "price": 169, "was": 199, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "-15 %"},
+            {"id": "pdc-lv", "group": "luxe", "name": "Louis Vuitton Skate", "desc": "Cuir et mesh beige, fleurs Monogram, lacets cordes.", "price": 1290, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "LUXE"},
+            {"id": "pdc-black", "group": "luxe", "name": "Runner Triple Black", "desc": "Tout noir, semelle à bulles, coque sculptée.", "price": 139, "options": EU, "def": 3, "optLabel": "Pointure"},
         ],
     },
     # ------------------------------------------------------------------ kebab

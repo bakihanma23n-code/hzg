@@ -1,0 +1,246 @@
+<title>Le Grill d'Or</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Concept : le panneau-menu lumineux au-dessus du comptoir — gros chiffres, rouge braise, jaune moutarde. */
+:root { --bg: #fff6e6; --fg: #2a1a10; --bar: #d6281f; --panel: #fffaf1; --accent: #d6281f; --mustard: #f7b32b; --muted: #7b6250; --line: #ead8bd; --display: "Bebas Neue", Impact, sans-serif; --body: "Rubik", "Helvetica Neue", Arial, sans-serif; color-scheme: light; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.55; overflow-x: hidden; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bar); }
+.top .wrap { height: 68px; display: flex; align-items: center; gap: 18px; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: inherit; text-decoration: none; }
+.cart-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; }
+.cart-btn .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font-size: 12px; padding: 0 6px; font-variant-numeric: tabular-nums; }
+.cart-btn.bump { animation: bump .45s; }
+@keyframes bump { 30% { transform: scale(1.15) rotate(-3deg); } 60% { transform: scale(.97); } }
+.hero { position: relative; overflow: hidden; }
+.hero img { display: block; width: 100%; max-width: 100%; object-fit: cover; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.card { display: flex; flex-direction: column; min-width: 0; }
+.card .ph { position: relative; overflow: hidden; max-width: 100%; }
+.card .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.card:hover .ph img { transform: scale(1.06); }
+.badge { position: absolute; top: 14px; left: 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 5px 10px; }
+.info { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price s { opacity: .55; font-size: .85em; }
+.desc { margin: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts button { min-width: 44px; padding: 7px 10px; font-size: 14px; }
+.extra { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.add { margin-top: auto; padding: 13px 16px; font-weight: 700; }
+.section { padding-block: 80px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; }
+.head p { margin: 0; max-width: 44ch; }
+.credits { padding-block: 40px; font-size: 13px; }
+.credits h2 { font-size: 18px; margin-bottom: 10px; }
+.credits ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 22px; }
+.credits li { min-width: 0; overflow-wrap: anywhere; }
+.credits a { color: inherit; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-block: 28px; font-size: 14px; }
+.drawer { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.5); display: flex; justify-content: flex-end; }
+.panel { width: min(440px, 100%); height: 100%; overflow-y: auto; background: var(--panel); color: var(--fg); display: flex; flex-direction: column; gap: 16px;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) 22px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.x { width: 42px; height: 42px; border-radius: 50%; background: transparent; color: inherit; border: 1px solid currentColor; font-size: 18px; }
+.lines { display: grid; gap: 10px; }
+.line { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.line img { width: 58px; height: 58px; object-fit: cover; }
+.line .nm { font-weight: 700; line-height: 1.2; }
+.line .lb { font-size: 13px; opacity: .7; }
+.line .rm { border: 0; background: none; color: inherit; opacity: .7; text-decoration: underline; padding: 0; font-size: 13px; }
+.line .lp { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tot { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); resize: vertical; }
+.empty, .note { opacity: .75; margin: 0; font-size: 14px; }
+.toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 30; padding: 12px 22px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .nav { display: none; } .section { padding-block: 56px; } }
+@media (prefers-reduced-motion: reduce) { .card .ph img { transition: none; } .cart-btn.bump { animation: none; } }
+
+
+.top { color: #fff; }
+.logo { font-family: var(--display); font-size: 34px; letter-spacing: .04em; color: #fff; text-decoration: none; }
+.logo i { color: var(--mustard); font-style: normal; }
+.nav a { font-weight: 700; }
+.cart-btn { background: var(--mustard); color: var(--fg); padding: 10px 18px; border-radius: 12px; font-weight: 700; }
+.cart-btn .n { background: var(--fg); color: #fff; }
+.hero img { height: clamp(420px, 58vw, 640px); }
+.hero .over { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,16,.1) 30%, rgba(42,26,16,.8)); display: flex; align-items: flex-end; color: #fff; }
+.hero .over .wrap { width: 100%; padding-block: 0 46px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.open { background: var(--mustard); color: var(--fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 11vw, 140px); line-height: .88; letter-spacing: .01em; }
+.hero h1 span { color: var(--mustard); }
+.btn { display: inline-block; background: var(--accent); color: #fff; padding: 15px 30px; border-radius: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 #8f1711; }
+.head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .9; color: var(--accent); }
+.head p { color: var(--muted); }
+.card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(120,60,20,.12); }
+.card .ph { aspect-ratio: 4 / 3; }
+.badge { background: var(--mustard); color: var(--fg); border-radius: 8px; }
+.info { padding: 18px 18px 20px; }
+.card h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .02em; }
+.price { font-family: var(--display); font-size: 34px; color: var(--accent); }
+.desc { color: var(--muted); font-size: 14px; }
+.opts button { background: var(--bg); color: var(--fg); border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; }
+.opts button[aria-pressed="true"] { background: var(--fg); color: #fff; border-color: var(--fg); }
+.extra { background: #fff3d6; padding: 8px 12px; border-radius: 12px; }
+.extra b { color: var(--accent); }
+.add { background: var(--accent); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 5px 0 #8f1711; }
+.add:active { translate: 0 3px; box-shadow: 0 2px 0 #8f1711; }
+.add.done { background: #1f8a4c; box-shadow: 0 5px 0 #145c32; }
+#copy { background: var(--accent); color: #fff; }
+.hours { background: var(--fg); color: #fff6e6; }
+.hours .head h2 { color: var(--mustard); }
+.hours .head p { color: #d8c3ad; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.slot { background: rgba(255,255,255,.06); border-radius: 18px; padding: 22px; min-width: 0; }
+.slot b { display: block; font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--mustard); line-height: 1; }
+.slot span { color: #d8c3ad; font-size: 15px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--accent); }
+.toast { background: var(--fg); color: #fff; border-radius: 999px; }
+.credits { color: var(--muted); }
+footer { background: var(--accent); color: #fff; }
+@media (max-width: 620px) { .slots { grid-template-columns: 1fr; } }
+
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#menu">Le Grill <i>d'Or</i></a>
+  <nav class="nav" aria-label="Rubriques"><a href="#menu">Menu</a><a href="#horaires">Horaires</a></nav>
+  <button class="cart-btn" id="open-cart" type="button">Commande <span class="n" id="cart-n">0</span></button>
+</div></header>
+<section class="hero">
+  <img src="images/hero.jpg" alt="Kebab grillé à la broche">
+  <div class="over"><div class="wrap">
+    <span class="open">Ouvert · 11 h 30 → 23 h</span>
+    <h1>Le vrai kebab,<br><span>grillé à la broche.</span></h1>
+    <a class="btn" href="#menu">Commander maintenant</a>
+  </div></div>
+</section>
+<section class="section" id="menu"><div class="wrap">
+  <div class="head"><h2>Le menu</h2><p>Choisis ta sauce, ajoute la formule frites + boisson, et envoie ta commande. Prête en 10 minutes.</p></div>
+  <div class="grid" data-grid="menu"></div>
+</div></section>
+<section class="section hours" id="horaires"><div class="wrap">
+  <div class="head"><h2>Sur place ou à emporter</h2><p>Commande en ligne, récupère au comptoir sans attendre.</p></div>
+  <div class="slots">
+    <div class="slot"><b>10 min</b><span>Entre ta commande et le premier croc.</span></div>
+    <div class="slot"><b>4 sauces</b><span>Blanche, samouraï, harissa, algérienne. Faites maison.</span></div>
+    <div class="slot"><b>7 j / 7</b><span>De 11 h 30 à 23 h, même le dimanche.</span></div>
+  </div>
+</div></section>
+<section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
+
+<footer class="foot"><div class="wrap"><span>Le Grill d'Or · site de démonstration</span><span>Site réalisé par The Noblesse</span></div></footer>
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="panel-head"><h2 id="cart-title">Ta commande</h2><button class="x" id="close-cart" type="button" aria-label="Fermer">✕</button></div>
+    <div class="lines" id="cart-lines"></div>
+    <div class="tot"><span>Total</span><span id="cart-total">0,00 €</span></div>
+    <label for="order">Ta commande, prête à envoyer</label>
+    <textarea id="order" readonly></textarea>
+    <button class="add" id="copy" type="button">Copier ma commande</button>
+    <p class="note">Envoie la commande en message : on te confirme l'heure de retrait. Paiement au comptoir.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const SHOP = "Le Grill d'Or";
+const STORE = "grill-dor-panier";
+const ADD_LABEL = "Ajouter";
+const DONE_LABEL = "Ajout\u00e9 \u2713";
+const EMPTY = "Ta commande est vide.";
+const LAST_LINE = "Sur place ou \u00e0 emporter :";
+const PRODUCTS = [{"id": "gd-kebab", "group": "menu", "name": "Kebab classique", "desc": "Pain maison, viande grillée, salade, tomate, oignon.", "price": 7.5, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 0, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}, "badge": "LE PLUS COMMANDÉ"}, {"id": "gd-durum", "group": "menu", "name": "Dürüm", "desc": "Galette roulée, viande, crudités, sauce au choix.", "price": 8, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 1, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}}, {"id": "gd-assiette", "group": "menu", "name": "Assiette kebab", "desc": "Viande, frites, salade composée, pain à part.", "price": 11.5, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 0, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}}, {"id": "gd-mixte", "group": "menu", "name": "Assiette mixte grill", "desc": "Kebab, brochette de poulet, riz, crudités.", "price": 13.9, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 2, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}}, {"id": "gd-frites", "group": "menu", "name": "Frites maison", "desc": "Pommes de terre fraîches, double cuisson.", "price": 3.5, "options": ["Portion", "Grande"], "def": 0, "optLabel": "Taille"}, {"id": "gd-dessert", "group": "menu", "name": "Baklava", "desc": "Pistache et miel, par trois.", "price": 3.9}];
+const CREDITS = {};
+
+const euro = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const pick = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.options ? p.def ?? 0 : 0]));
+const extra = Object.fromEntries(PRODUCTS.map((p) => [p.id, false]));
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) {} };
+const unitPrice = (p, withExtra) => p.price + (withExtra && p.extra ? p.extra.price : 0);
+
+function cardHTML(p) {
+  const opts = p.options ? `<div class="opts" role="group" aria-label="${p.optLabel}">${p.options.map((o, i) =>
+    `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${pick[p.id] === i}">${o}</button>`).join("")}</div>` : "";
+  const ex = p.extra ? `<label class="extra"><input type="checkbox" data-x="${p.id}" ${extra[p.id] ? "checked" : ""}> ${p.extra.label} <b>+${euro(p.extra.price)}</b></label>` : "";
+  return `<article class="card">
+    <div class="ph"><img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy">${p.badge ? `<span class="badge">${p.badge}</span>` : ""}</div>
+    <div class="info">
+      <div class="row"><h3>${p.name}</h3><span class="price">${p.was ? `<s>${euro(p.was)}</s> ` : ""}${euro(p.price)}</span></div>
+      <p class="desc">${p.desc}</p>
+      ${opts}${ex}
+      <button class="add" type="button" id="add-${p.id}" data-add="${p.id}">${ADD_LABEL}</button>
+    </div>
+  </article>`;
+}
+function renderGrids() {
+  document.querySelectorAll("[data-grid]").forEach((g) => {
+    g.innerHTML = PRODUCTS.filter((p) => p.group === g.dataset.grid).map(cardHTML).join("");
+  });
+}
+function lines() {
+  return Object.keys(cart).filter((k) => cart[k] > 0).map((k) => {
+    const [id, o, x] = k.split("|"); const p = byId(id);
+    const label = [p.options ? p.options[+o] : "", x === "1" ? p.extra.label : ""].filter(Boolean).join(" · ");
+    return { k, p, label, n: cart[k], total: unitPrice(p, x === "1") * cart[k] };
+  });
+}
+function renderCart() {
+  const L = lines();
+  const count = L.reduce((s, l) => s + l.n, 0);
+  const total = L.reduce((s, l) => s + l.total, 0);
+  document.getElementById("cart-n").textContent = count;
+  document.getElementById("cart-total").textContent = euro(total);
+  document.getElementById("cart-lines").innerHTML = L.length ? L.map((l) => `
+    <div class="line"><img src="images/${l.p.id}.jpg" alt="">
+      <div><div class="nm">${l.p.name}</div><div class="lb">${l.label}${l.n > 1 ? " · ×" + l.n : ""}</div><button type="button" class="rm" data-rm="${l.k}">Retirer</button></div>
+      <span class="lp">${euro(l.total)}</span></div>`).join("") : `<p class="empty">${EMPTY}</p>`;
+  document.getElementById("order").value = L.length
+    ? `Bonjour ${SHOP} ! Je voudrais :\n` + L.map((l) => `- ${l.p.name}${l.label ? " (" + l.label + ")" : ""}${l.n > 1 ? " ×" + l.n : ""} : ${euro(l.total)}`).join("\n") + `\nTotal : ${euro(total)}\nMon prénom :\n${LAST_LINE}`
+    : "";
+}
+const toast = document.getElementById("toast");
+let tt;
+function say(m) { toast.textContent = m; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => (toast.hidden = true), 1700); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.o !== undefined && b.dataset.p) { pick[b.dataset.p] = +b.dataset.o; renderGrids(); }
+  else if (b.dataset.add) {
+    const p = byId(b.dataset.add); const k = `${p.id}|${pick[p.id]}|${extra[p.id] ? 1 : 0}`;
+    cart[k] = (cart[k] || 0) + 1; save(); renderCart();
+    const c = document.getElementById("open-cart"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+    b.classList.add("done"); b.textContent = DONE_LABEL; setTimeout(() => { b.classList.remove("done"); b.textContent = ADD_LABEL; }, 1400);
+    say(`${p.name}${p.options ? " · " + p.options[pick[p.id]] : ""} ajouté`);
+  } else if (b.dataset.rm) { delete cart[b.dataset.rm]; save(); renderCart(); }
+});
+document.addEventListener("change", (e) => { if (e.target.dataset.x) extra[e.target.dataset.x] = e.target.checked; });
+const drawer = document.getElementById("drawer");
+document.getElementById("open-cart").onclick = () => { drawer.hidden = false; document.getElementById("close-cart").focus(); };
+document.getElementById("close-cart").onclick = () => (drawer.hidden = true);
+drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") drawer.hidden = true; });
+document.getElementById("copy").onclick = () => {
+  const ta = document.getElementById("order");
+  if (!ta.value) { say(EMPTY); return; }
+  const fb = () => { ta.focus(); ta.select(); say("Texte sélectionné : copie-le"); };
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => say("Commande copiée"), fb); else fb();
+};
+document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
+  `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
+renderGrids(); renderCart();
+
+</script>

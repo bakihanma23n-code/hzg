@@ -1,0 +1,238 @@
+<title>Atelier Nord</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Concept : un lookbook imprimé — grandes photos, titres à empattements, beaucoup d'air, un seul accent rouille. */
+:root { --bg: #f4f1ea; --fg: #161412; --bar: #f4f1ea; --panel: #fbf9f4; --accent: #b5542d; --muted: #6d665c; --line: #d9d2c4; --display: "Cormorant Garamond", Georgia, serif; --body: "Inter", "Helvetica Neue", Arial, sans-serif; color-scheme: light; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.55; overflow-x: hidden; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bar); }
+.top .wrap { height: 68px; display: flex; align-items: center; gap: 18px; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: inherit; text-decoration: none; }
+.cart-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; }
+.cart-btn .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font-size: 12px; padding: 0 6px; font-variant-numeric: tabular-nums; }
+.cart-btn.bump { animation: bump .45s; }
+@keyframes bump { 30% { transform: scale(1.15) rotate(-3deg); } 60% { transform: scale(.97); } }
+.hero { position: relative; overflow: hidden; }
+.hero img { display: block; width: 100%; max-width: 100%; object-fit: cover; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.card { display: flex; flex-direction: column; min-width: 0; }
+.card .ph { position: relative; overflow: hidden; max-width: 100%; }
+.card .ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.card:hover .ph img { transform: scale(1.06); }
+.badge { position: absolute; top: 14px; left: 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 5px 10px; }
+.info { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price s { opacity: .55; font-size: .85em; }
+.desc { margin: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts button { min-width: 44px; padding: 7px 10px; font-size: 14px; }
+.extra { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.add { margin-top: auto; padding: 13px 16px; font-weight: 700; }
+.section { padding-block: 80px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; }
+.head p { margin: 0; max-width: 44ch; }
+.credits { padding-block: 40px; font-size: 13px; }
+.credits h2 { font-size: 18px; margin-bottom: 10px; }
+.credits ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 22px; }
+.credits li { min-width: 0; overflow-wrap: anywhere; }
+.credits a { color: inherit; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-block: 28px; font-size: 14px; }
+.drawer { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.5); display: flex; justify-content: flex-end; }
+.panel { width: min(440px, 100%); height: 100%; overflow-y: auto; background: var(--panel); color: var(--fg); display: flex; flex-direction: column; gap: 16px;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) 22px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.x { width: 42px; height: 42px; border-radius: 50%; background: transparent; color: inherit; border: 1px solid currentColor; font-size: 18px; }
+.lines { display: grid; gap: 10px; }
+.line { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.line img { width: 58px; height: 58px; object-fit: cover; }
+.line .nm { font-weight: 700; line-height: 1.2; }
+.line .lb { font-size: 13px; opacity: .7; }
+.line .rm { border: 0; background: none; color: inherit; opacity: .7; text-decoration: underline; padding: 0; font-size: 13px; }
+.line .lp { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tot { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); resize: vertical; }
+.empty, .note { opacity: .75; margin: 0; font-size: 14px; }
+.toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 30; padding: 12px 22px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .nav { display: none; } .section { padding-block: 56px; } }
+@media (prefers-reduced-motion: reduce) { .card .ph img { transition: none; } .cart-btn.bump { animation: none; } }
+
+
+.top { border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--fg); text-decoration: none; }
+.nav a { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.cart-btn { background: var(--fg); color: var(--bg); padding: 9px 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.cart-btn .n { background: var(--accent); color: #fff; }
+.hero img { height: clamp(460px, 70vw, 760px); }
+.hero .over { position: absolute; inset: auto 0 0 0; padding-block: 0 56px; background: linear-gradient(transparent, rgba(22,20,18,.55)); color: #fff; }
+.hero .over .wrap { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: 140px; }
+.eyebrow { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+.hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(48px, 8vw, 104px); line-height: .95; max-width: 11ch; }
+.hero h1 em { font-style: italic; }
+.btn { display: inline-block; background: #fff; color: var(--fg); padding: 14px 28px; text-decoration: none; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 5vw, 62px); line-height: 1; }
+.head p { color: var(--muted); }
+.card .ph { aspect-ratio: 4 / 5; background: #e8e2d6; }
+.badge { background: var(--fg); color: var(--bg); }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 25px; line-height: 1.1; }
+.price { font-size: 16px; font-weight: 600; }
+.desc { color: var(--muted); font-size: 14px; }
+.opts button { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+.opts button[aria-pressed="true"] { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.add { background: transparent; border: 1px solid var(--fg); color: var(--fg); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.add:hover, .add.done, #copy { background: var(--fg); color: var(--bg); }
+.craft { background: #161412; color: #f4f1ea; }
+.craft .head h2 { color: #f4f1ea; }
+.craft .head p { color: #b9b1a3; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.fact { border-top: 1px solid #4a443c; padding-top: 18px; min-width: 0; }
+.fact b { display: block; font-family: var(--display); font-size: 54px; font-weight: 500; color: #e0a07e; line-height: 1; margin-bottom: 8px; }
+.fact span { color: #b9b1a3; font-size: 15px; }
+.panel h2 { font-family: var(--display); font-weight: 500; font-size: 34px; }
+.toast { background: var(--fg); color: var(--bg); }
+.credits { color: var(--muted); }
+@media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#collection">Atelier Nord</a>
+  <nav class="nav" aria-label="Rubriques"><a href="#collection">Collection</a><a href="#atelier">L'atelier</a></nav>
+  <button class="cart-btn" id="open-cart" type="button">Panier <span class="n" id="cart-n">0</span></button>
+</div></header>
+<section class="hero">
+  <img src="images/hero.jpg" alt="Portants de vêtements dans la boutique">
+  <div class="over"><div class="wrap">
+    <span class="eyebrow">Collection automne · hiver</span>
+    <h1>Des pièces qui <em>durent</em>.</h1>
+    <a class="btn" href="#collection">Découvrir la collection</a>
+  </div></div>
+</section>
+<section class="section" id="collection"><div class="wrap">
+  <div class="head"><h2>La collection</h2><p>Six pièces essentielles, coupées pour être portées dix ans. Choisis ta taille, ajoute au panier.</p></div>
+  <div class="grid" data-grid="main"></div>
+</div></section>
+<section class="section craft" id="atelier"><div class="wrap">
+  <div class="head"><h2>L'atelier</h2><p>Des matières choisies une par une, des finitions faites à la main.</p></div>
+  <div class="facts">
+    <div class="fact"><b>14 oz</b><span>Le poids de notre denim brut, pour une toile qui se patine sans s'user.</span></div>
+    <div class="fact"><b>6</b><span>Pièces par saison. Pas de surproduction, pas de soldes permanentes.</span></div>
+    <div class="fact"><b>30 j</b><span>Pour changer de taille si la coupe ne te va pas.</span></div>
+  </div>
+</div></section>
+<section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
+
+<footer class="foot"><div class="wrap"><span>Atelier Nord · site de démonstration</span><span>Site réalisé par The Noblesse</span></div></footer>
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="panel-head"><h2 id="cart-title">Ton panier</h2><button class="x" id="close-cart" type="button" aria-label="Fermer">✕</button></div>
+    <div class="lines" id="cart-lines"></div>
+    <div class="tot"><span>Total</span><span id="cart-total">0,00 €</span></div>
+    <label for="order">Ta commande, prête à envoyer</label>
+    <textarea id="order" readonly></textarea>
+    <button class="add" id="copy" type="button">Copier ma commande</button>
+    <p class="note">Envoie la commande en message privé : on te répond avec le lien de paiement et le suivi.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const SHOP = "Atelier Nord";
+const STORE = "atelier-nord-panier";
+const ADD_LABEL = "Ajouter au panier";
+const DONE_LABEL = "Ajout\u00e9 \u2713";
+const EMPTY = "Ton panier est vide.";
+const LAST_LINE = "Mon adresse de livraison :";
+const PRODUCTS = [{"id": "an-veste", "group": "main", "name": "Veste en jean", "desc": "Denim brut 14 oz, coupe droite, boutons cuivre.", "price": 129, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille", "badge": "NOUVEAU"}, {"id": "an-manteau", "group": "main", "name": "Manteau laine", "desc": "Laine bouillie, doublure satin, col tailleur.", "price": 219, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille"}, {"id": "an-chemise", "group": "main", "name": "Chemise oxford", "desc": "Coton oxford, col boutonné, pli dos.", "price": 69, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille"}, {"id": "an-pull", "group": "main", "name": "Pull col rond", "desc": "Laine mérinos, maille fine, se porte seul ou sous une veste.", "price": 89, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille"}, {"id": "an-jean", "group": "main", "name": "Jean selvedge", "desc": "Toile selvedge, coupe fuselée, ourlet à la demande.", "price": 119, "was": 139, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille", "badge": "-15 %"}, {"id": "an-tshirt", "group": "main", "name": "T-shirt épais", "desc": "Jersey 240 g, col côtelé, ne se déforme pas.", "price": 39, "options": ["XS", "S", "M", "L", "XL"], "def": 2, "optLabel": "Taille"}];
+const CREDITS = {};
+
+const euro = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
+const pick = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.options ? p.def ?? 0 : 0]));
+const extra = Object.fromEntries(PRODUCTS.map((p) => [p.id, false]));
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) {} };
+const unitPrice = (p, withExtra) => p.price + (withExtra && p.extra ? p.extra.price : 0);
+
+function cardHTML(p) {
+  const opts = p.options ? `<div class="opts" role="group" aria-label="${p.optLabel}">${p.options.map((o, i) =>
+    `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${pick[p.id] === i}">${o}</button>`).join("")}</div>` : "";
+  const ex = p.extra ? `<label class="extra"><input type="checkbox" data-x="${p.id}" ${extra[p.id] ? "checked" : ""}> ${p.extra.label} <b>+${euro(p.extra.price)}</b></label>` : "";
+  return `<article class="card">
+    <div class="ph"><img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy">${p.badge ? `<span class="badge">${p.badge}</span>` : ""}</div>
+    <div class="info">
+      <div class="row"><h3>${p.name}</h3><span class="price">${p.was ? `<s>${euro(p.was)}</s> ` : ""}${euro(p.price)}</span></div>
+      <p class="desc">${p.desc}</p>
+      ${opts}${ex}
+      <button class="add" type="button" id="add-${p.id}" data-add="${p.id}">${ADD_LABEL}</button>
+    </div>
+  </article>`;
+}
+function renderGrids() {
+  document.querySelectorAll("[data-grid]").forEach((g) => {
+    g.innerHTML = PRODUCTS.filter((p) => p.group === g.dataset.grid).map(cardHTML).join("");
+  });
+}
+function lines() {
+  return Object.keys(cart).filter((k) => cart[k] > 0).map((k) => {
+    const [id, o, x] = k.split("|"); const p = byId(id);
+    const label = [p.options ? p.options[+o] : "", x === "1" ? p.extra.label : ""].filter(Boolean).join(" · ");
+    return { k, p, label, n: cart[k], total: unitPrice(p, x === "1") * cart[k] };
+  });
+}
+function renderCart() {
+  const L = lines();
+  const count = L.reduce((s, l) => s + l.n, 0);
+  const total = L.reduce((s, l) => s + l.total, 0);
+  document.getElementById("cart-n").textContent = count;
+  document.getElementById("cart-total").textContent = euro(total);
+  document.getElementById("cart-lines").innerHTML = L.length ? L.map((l) => `
+    <div class="line"><img src="images/${l.p.id}.jpg" alt="">
+      <div><div class="nm">${l.p.name}</div><div class="lb">${l.label}${l.n > 1 ? " · ×" + l.n : ""}</div><button type="button" class="rm" data-rm="${l.k}">Retirer</button></div>
+      <span class="lp">${euro(l.total)}</span></div>`).join("") : `<p class="empty">${EMPTY}</p>`;
+  document.getElementById("order").value = L.length
+    ? `Bonjour ${SHOP} ! Je voudrais :\n` + L.map((l) => `- ${l.p.name}${l.label ? " (" + l.label + ")" : ""}${l.n > 1 ? " ×" + l.n : ""} : ${euro(l.total)}`).join("\n") + `\nTotal : ${euro(total)}\nMon prénom :\n${LAST_LINE}`
+    : "";
+}
+const toast = document.getElementById("toast");
+let tt;
+function say(m) { toast.textContent = m; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => (toast.hidden = true), 1700); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.o !== undefined && b.dataset.p) { pick[b.dataset.p] = +b.dataset.o; renderGrids(); }
+  else if (b.dataset.add) {
+    const p = byId(b.dataset.add); const k = `${p.id}|${pick[p.id]}|${extra[p.id] ? 1 : 0}`;
+    cart[k] = (cart[k] || 0) + 1; save(); renderCart();
+    const c = document.getElementById("open-cart"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+    b.classList.add("done"); b.textContent = DONE_LABEL; setTimeout(() => { b.classList.remove("done"); b.textContent = ADD_LABEL; }, 1400);
+    say(`${p.name}${p.options ? " · " + p.options[pick[p.id]] : ""} ajouté`);
+  } else if (b.dataset.rm) { delete cart[b.dataset.rm]; save(); renderCart(); }
+});
+document.addEventListener("change", (e) => { if (e.target.dataset.x) extra[e.target.dataset.x] = e.target.checked; });
+const drawer = document.getElementById("drawer");
+document.getElementById("open-cart").onclick = () => { drawer.hidden = false; document.getElementById("close-cart").focus(); };
+document.getElementById("close-cart").onclick = () => (drawer.hidden = true);
+drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") drawer.hidden = true; });
+document.getElementById("copy").onclick = () => {
+  const ta = document.getElementById("order");
+  if (!ta.value) { say(EMPTY); return; }
+  const fb = () => { ta.focus(); ta.select(); say("Texte sélectionné : copie-le"); };
+  if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => say("Commande copiée"), fb); else fb();
+};
+document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
+  `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
+renderGrids(); renderCart();
+
+</script>

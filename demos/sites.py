@@ -1,0 +1,269 @@
+"""Contenu et identité visuelle des sites de démonstration (marques fictives)."""
+
+SIZES = ["XS", "S", "M", "L", "XL"]
+EU = ["39", "40", "41", "42", "43", "44", "45"]
+SAUCES = ["Blanche", "Samouraï", "Harissa", "Algérienne"]
+
+SITES = {
+    # ------------------------------------------------------------------ vêtements
+    "atelier-nord": {
+        "title": "Atelier Nord",
+        "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap",
+        "concept": "Concept : un lookbook imprimé — grandes photos, titres à empattements, beaucoup d'air, un seul accent rouille.",
+        "tokens": '--bg: #f4f1ea; --fg: #161412; --bar: #f4f1ea; --panel: #fbf9f4; --accent: #b5542d; --muted: #6d665c; --line: #d9d2c4; '
+                  '--display: "Cormorant Garamond", Georgia, serif; --body: "Inter", "Helvetica Neue", Arial, sans-serif; color-scheme: light;',
+        "css": """
+.top { border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--display); font-size: 30px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--fg); text-decoration: none; }
+.nav a { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.cart-btn { background: var(--fg); color: var(--bg); padding: 9px 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.cart-btn .n { background: var(--accent); color: #fff; }
+.hero img { height: clamp(460px, 70vw, 760px); }
+.hero .over { position: absolute; inset: auto 0 0 0; padding-block: 0 56px; background: linear-gradient(transparent, rgba(22,20,18,.55)); color: #fff; }
+.hero .over .wrap { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: 140px; }
+.eyebrow { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+.hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(48px, 8vw, 104px); line-height: .95; max-width: 11ch; }
+.hero h1 em { font-style: italic; }
+.btn { display: inline-block; background: #fff; color: var(--fg); padding: 14px 28px; text-decoration: none; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 5vw, 62px); line-height: 1; }
+.head p { color: var(--muted); }
+.card .ph { aspect-ratio: 4 / 5; background: #e8e2d6; }
+.badge { background: var(--fg); color: var(--bg); }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 25px; line-height: 1.1; }
+.price { font-size: 16px; font-weight: 600; }
+.desc { color: var(--muted); font-size: 14px; }
+.opts button { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+.opts button[aria-pressed="true"] { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.add { background: transparent; border: 1px solid var(--fg); color: var(--fg); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.add:hover, .add.done, #copy { background: var(--fg); color: var(--bg); }
+.craft { background: #161412; color: #f4f1ea; }
+.craft .head h2 { color: #f4f1ea; }
+.craft .head p { color: #b9b1a3; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.fact { border-top: 1px solid #4a443c; padding-top: 18px; min-width: 0; }
+.fact b { display: block; font-family: var(--display); font-size: 54px; font-weight: 500; color: #e0a07e; line-height: 1; margin-bottom: 8px; }
+.fact span { color: #b9b1a3; font-size: 15px; }
+.panel h2 { font-family: var(--display); font-weight: 500; font-size: 34px; }
+.toast { background: var(--fg); color: var(--bg); }
+.credits { color: var(--muted); }
+@media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+""",
+        "body": """
+<header class="top"><div class="wrap">
+  <a class="logo" href="#collection">Atelier Nord</a>
+  <nav class="nav" aria-label="Rubriques"><a href="#collection">Collection</a><a href="#atelier">L'atelier</a></nav>
+  <button class="cart-btn" id="open-cart" type="button">Panier <span class="n" id="cart-n">0</span></button>
+</div></header>
+<section class="hero">
+  <img src="images/hero.jpg" alt="Portants de vêtements dans la boutique">
+  <div class="over"><div class="wrap">
+    <span class="eyebrow">Collection automne · hiver</span>
+    <h1>Des pièces qui <em>durent</em>.</h1>
+    <a class="btn" href="#collection">Découvrir la collection</a>
+  </div></div>
+</section>
+<section class="section" id="collection"><div class="wrap">
+  <div class="head"><h2>La collection</h2><p>Six pièces essentielles, coupées pour être portées dix ans. Choisis ta taille, ajoute au panier.</p></div>
+  <div class="grid" data-grid="main"></div>
+</div></section>
+<section class="section craft" id="atelier"><div class="wrap">
+  <div class="head"><h2>L'atelier</h2><p>Des matières choisies une par une, des finitions faites à la main.</p></div>
+  <div class="facts">
+    <div class="fact"><b>14 oz</b><span>Le poids de notre denim brut, pour une toile qui se patine sans s'user.</span></div>
+    <div class="fact"><b>6</b><span>Pièces par saison. Pas de surproduction, pas de soldes permanentes.</span></div>
+    <div class="fact"><b>30 j</b><span>Pour changer de taille si la coupe ne te va pas.</span></div>
+  </div>
+</div></section>
+<section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
+""",
+        "cart_title": "Ton panier", "add_label": "Ajouter au panier", "done_label": "Ajouté ✓",
+        "empty": "Ton panier est vide.", "last_line": "Mon adresse de livraison :",
+        "note": "Envoie la commande en message privé : on te répond avec le lien de paiement et le suivi.",
+        "products": [
+            {"id": "an-veste", "group": "main", "name": "Veste en jean", "desc": "Denim brut 14 oz, coupe droite, boutons cuivre.", "price": 129, "options": SIZES, "def": 2, "optLabel": "Taille", "badge": "NOUVEAU"},
+            {"id": "an-manteau", "group": "main", "name": "Manteau laine", "desc": "Laine bouillie, doublure satin, col tailleur.", "price": 219, "options": SIZES, "def": 2, "optLabel": "Taille"},
+            {"id": "an-chemise", "group": "main", "name": "Chemise oxford", "desc": "Coton oxford, col boutonné, pli dos.", "price": 69, "options": SIZES, "def": 2, "optLabel": "Taille"},
+            {"id": "an-pull", "group": "main", "name": "Pull col rond", "desc": "Laine mérinos, maille fine, se porte seul ou sous une veste.", "price": 89, "options": SIZES, "def": 2, "optLabel": "Taille"},
+            {"id": "an-jean", "group": "main", "name": "Jean selvedge", "desc": "Toile selvedge, coupe fuselée, ourlet à la demande.", "price": 119, "was": 139, "options": SIZES, "def": 2, "optLabel": "Taille", "badge": "-15 %"},
+            {"id": "an-tshirt", "group": "main", "name": "T-shirt épais", "desc": "Jersey 240 g, col côtelé, ne se déforme pas.", "price": 39, "options": SIZES, "def": 2, "optLabel": "Taille"},
+        ],
+    },
+    # ------------------------------------------------------------------ chaussures
+    "pas-de-cote": {
+        "title": "Pas de Côté",
+        "fonts": "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap",
+        "concept": "Concept : un mur de drop sneakers — fond noir, typo massive, un seul néon citron, des étiquettes de pointure.",
+        "tokens": '--bg: #0c0c0e; --fg: #f2f2ee; --bar: #0c0c0e; --panel: #151518; --accent: #c8ff2e; --muted: #9a9a92; --line: #2c2c31; '
+                  '--display: "Archivo Black", "Arial Black", sans-serif; --body: "Archivo", "Helvetica Neue", Arial, sans-serif; color-scheme: dark;',
+        "css": """
+.top { border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--display); font-size: 26px; color: var(--fg); text-decoration: none; text-transform: uppercase; letter-spacing: -.01em; }
+.logo i { color: var(--accent); font-style: normal; }
+.nav a { font-weight: 700; text-transform: uppercase; font-size: 14px; }
+.cart-btn { background: var(--accent); color: #0c0c0e; padding: 10px 18px; font-weight: 700; text-transform: uppercase; font-size: 14px; border-radius: 999px; }
+.cart-btn .n { background: #0c0c0e; color: var(--accent); }
+.hero { border-bottom: 1px solid var(--line); }
+.hero img { height: clamp(440px, 62vw, 700px); filter: saturate(1.1) contrast(1.05); }
+.hero .over { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,14,.85), rgba(12,12,14,.15) 70%); display: flex; align-items: center; }
+.hero .over .wrap { width: 100%; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.drop { background: var(--accent); color: #0c0c0e; font-weight: 700; font-size: 13px; padding: 6px 12px; text-transform: uppercase; letter-spacing: .1em; }
+.hero h1 { font-family: var(--display); font-size: clamp(54px, 10vw, 132px); line-height: .86; text-transform: uppercase; letter-spacing: -.02em; }
+.hero h1 span { color: transparent; -webkit-text-stroke: 2px var(--fg); }
+.btn { display: inline-block; background: var(--accent); color: #0c0c0e; padding: 15px 30px; border-radius: 999px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
+.ticker { overflow: hidden; background: var(--accent); color: #0c0c0e; }
+.ticker .t { display: flex; width: max-content; animation: tk 18s linear infinite; }
+.ticker span { font-family: var(--display); text-transform: uppercase; font-size: 22px; padding: 10px 0; white-space: nowrap; }
+.ticker span i { font-style: normal; padding: 0 20px; }
+@keyframes tk { to { transform: translateX(-50%); } }
+.head h2 { font-family: var(--display); text-transform: uppercase; font-size: clamp(40px, 6vw, 76px); line-height: .9; }
+.head p { color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.card .ph { aspect-ratio: 1; background: #1d1d21; }
+.badge { background: var(--accent); color: #0c0c0e; border-radius: 999px; }
+.info { padding: 18px; }
+.card h3 { font-size: 21px; font-weight: 700; text-transform: uppercase; }
+.price { font-family: var(--display); font-size: 20px; color: var(--accent); }
+.desc { color: var(--muted); font-size: 14px; }
+.opts button { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; font-weight: 700; }
+.opts button[aria-pressed="true"] { background: var(--fg); color: #0c0c0e; border-color: var(--fg); }
+.add { background: var(--fg); color: #0c0c0e; border: 0; border-radius: 12px; text-transform: uppercase; }
+.add:hover, .add.done, #copy { background: var(--accent); color: #0c0c0e; }
+.panel { border-left: 1px solid var(--line); }
+.panel h2 { font-family: var(--display); text-transform: uppercase; font-size: 30px; }
+.toast { background: var(--accent); color: #0c0c0e; border-radius: 999px; }
+.credits { color: var(--muted); border-top: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .ticker .t { animation: none; } }
+""",
+        "body": """
+<header class="top"><div class="wrap">
+  <a class="logo" href="#drop">Pas de <i>Côté</i></a>
+  <nav class="nav" aria-label="Rubriques"><a href="#drop">Le drop</a><a href="#ville">Ville</a></nav>
+  <button class="cart-btn" id="open-cart" type="button">Panier <span class="n" id="cart-n">0</span></button>
+</div></header>
+<section class="hero">
+  <img src="images/hero.jpg" alt="Paires de sneakers">
+  <div class="over"><div class="wrap">
+    <span class="drop">Drop n°12 · disponible</span>
+    <h1>Marche<br><span>à part.</span></h1>
+    <a class="btn" href="#drop">Voir le drop</a>
+  </div></div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="t">
+  <span>Livraison 48 h<i>●</i>Retour 30 jours<i>●</i>Pointures 39 → 45<i>●</i>Paiement en 3 fois<i>●</i></span>
+  <span>Livraison 48 h<i>●</i>Retour 30 jours<i>●</i>Pointures 39 → 45<i>●</i>Paiement en 3 fois<i>●</i></span>
+</div></div>
+<section class="section" id="drop"><div class="wrap">
+  <div class="head"><h2>Le drop</h2><p>Les sneakers de la saison. Choisis ta pointure EU, elle part vite.</p></div>
+  <div class="grid" data-grid="sneakers"></div>
+</div></section>
+<section class="section" id="ville" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>En ville</h2><p>Cuir, semelles cousues, pour les jours où les sneakers restent au placard.</p></div>
+  <div class="grid" data-grid="ville"></div>
+</div></section>
+<section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
+""",
+        "cart_title": "Ton panier", "add_label": "Ajouter au panier", "done_label": "Dans le panier ✓",
+        "empty": "Ton panier est vide.", "last_line": "Mon adresse de livraison :",
+        "note": "Envoie la commande en message privé : on confirme le stock et on t'envoie le lien de paiement.",
+        "products": [
+            {"id": "pdc-runner", "group": "sneakers", "name": "Runner 01", "desc": "Mesh respirant, semelle mousse, 290 g la chaussure.", "price": 129, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"},
+            {"id": "pdc-high", "group": "sneakers", "name": "High Court", "desc": "Montante en cuir, col rembourré, semelle cupsole.", "price": 149, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "pdc-classic", "group": "sneakers", "name": "Classic Low", "desc": "Toile épaisse, semelle vulcanisée, la paire de tous les jours.", "price": 79, "was": 99, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "-20 %"},
+            {"id": "pdc-derby", "group": "ville", "name": "Derby cuir", "desc": "Cuir pleine fleur, semelle cuir cousue Goodyear.", "price": 189, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "pdc-richelieu", "group": "ville", "name": "Richelieu", "desc": "Bout fleuri, cuir patiné à la main.", "price": 209, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "pdc-boot", "group": "ville", "name": "Boot Chelsea", "desc": "Daim, élastiques latéraux, semelle crantée.", "price": 169, "options": EU, "def": 3, "optLabel": "Pointure"},
+        ],
+    },
+    # ------------------------------------------------------------------ kebab
+    "grill-dor": {
+        "title": "Le Grill d'Or",
+        "fonts": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;700&display=swap",
+        "concept": "Concept : le panneau-menu lumineux au-dessus du comptoir — gros chiffres, rouge braise, jaune moutarde.",
+        "tokens": '--bg: #fff6e6; --fg: #2a1a10; --bar: #d6281f; --panel: #fffaf1; --accent: #d6281f; --mustard: #f7b32b; --muted: #7b6250; --line: #ead8bd; '
+                  '--display: "Bebas Neue", Impact, sans-serif; --body: "Rubik", "Helvetica Neue", Arial, sans-serif; color-scheme: light;',
+        "css": """
+.top { color: #fff; }
+.logo { font-family: var(--display); font-size: 34px; letter-spacing: .04em; color: #fff; text-decoration: none; }
+.logo i { color: var(--mustard); font-style: normal; }
+.nav a { font-weight: 700; }
+.cart-btn { background: var(--mustard); color: var(--fg); padding: 10px 18px; border-radius: 12px; font-weight: 700; }
+.cart-btn .n { background: var(--fg); color: #fff; }
+.hero img { height: clamp(420px, 58vw, 640px); }
+.hero .over { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,16,.1) 30%, rgba(42,26,16,.8)); display: flex; align-items: flex-end; color: #fff; }
+.hero .over .wrap { width: 100%; padding-block: 0 46px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.open { background: var(--mustard); color: var(--fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 11vw, 140px); line-height: .88; letter-spacing: .01em; }
+.hero h1 span { color: var(--mustard); }
+.btn { display: inline-block; background: var(--accent); color: #fff; padding: 15px 30px; border-radius: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 #8f1711; }
+.head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .9; color: var(--accent); }
+.head p { color: var(--muted); }
+.card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(120,60,20,.12); }
+.card .ph { aspect-ratio: 4 / 3; }
+.badge { background: var(--mustard); color: var(--fg); border-radius: 8px; }
+.info { padding: 18px 18px 20px; }
+.card h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .02em; }
+.price { font-family: var(--display); font-size: 34px; color: var(--accent); }
+.desc { color: var(--muted); font-size: 14px; }
+.opts button { background: var(--bg); color: var(--fg); border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; }
+.opts button[aria-pressed="true"] { background: var(--fg); color: #fff; border-color: var(--fg); }
+.extra { background: #fff3d6; padding: 8px 12px; border-radius: 12px; }
+.extra b { color: var(--accent); }
+.add { background: var(--accent); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 5px 0 #8f1711; }
+.add:active { translate: 0 3px; box-shadow: 0 2px 0 #8f1711; }
+.add.done { background: #1f8a4c; box-shadow: 0 5px 0 #145c32; }
+#copy { background: var(--accent); color: #fff; }
+.hours { background: var(--fg); color: #fff6e6; }
+.hours .head h2 { color: var(--mustard); }
+.hours .head p { color: #d8c3ad; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.slot { background: rgba(255,255,255,.06); border-radius: 18px; padding: 22px; min-width: 0; }
+.slot b { display: block; font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--mustard); line-height: 1; }
+.slot span { color: #d8c3ad; font-size: 15px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--accent); }
+.toast { background: var(--fg); color: #fff; border-radius: 999px; }
+.credits { color: var(--muted); }
+footer { background: var(--accent); color: #fff; }
+@media (max-width: 620px) { .slots { grid-template-columns: 1fr; } }
+""",
+        "body": """
+<header class="top"><div class="wrap">
+  <a class="logo" href="#menu">Le Grill <i>d'Or</i></a>
+  <nav class="nav" aria-label="Rubriques"><a href="#menu">Menu</a><a href="#horaires">Horaires</a></nav>
+  <button class="cart-btn" id="open-cart" type="button">Commande <span class="n" id="cart-n">0</span></button>
+</div></header>
+<section class="hero">
+  <img src="images/hero.jpg" alt="Kebab grillé à la broche">
+  <div class="over"><div class="wrap">
+    <span class="open">Ouvert · 11 h 30 → 23 h</span>
+    <h1>Le vrai kebab,<br><span>grillé à la broche.</span></h1>
+    <a class="btn" href="#menu">Commander maintenant</a>
+  </div></div>
+</section>
+<section class="section" id="menu"><div class="wrap">
+  <div class="head"><h2>Le menu</h2><p>Choisis ta sauce, ajoute la formule frites + boisson, et envoie ta commande. Prête en 10 minutes.</p></div>
+  <div class="grid" data-grid="menu"></div>
+</div></section>
+<section class="section hours" id="horaires"><div class="wrap">
+  <div class="head"><h2>Sur place ou à emporter</h2><p>Commande en ligne, récupère au comptoir sans attendre.</p></div>
+  <div class="slots">
+    <div class="slot"><b>10 min</b><span>Entre ta commande et le premier croc.</span></div>
+    <div class="slot"><b>4 sauces</b><span>Blanche, samouraï, harissa, algérienne. Faites maison.</span></div>
+    <div class="slot"><b>7 j / 7</b><span>De 11 h 30 à 23 h, même le dimanche.</span></div>
+  </div>
+</div></section>
+<section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
+""",
+        "cart_title": "Ta commande", "add_label": "Ajouter", "done_label": "Ajouté ✓",
+        "empty": "Ta commande est vide.", "last_line": "Sur place ou à emporter :",
+        "note": "Envoie la commande en message : on te confirme l'heure de retrait. Paiement au comptoir.",
+        "products": [
+            {"id": "gd-kebab", "group": "menu", "name": "Kebab classique", "desc": "Pain maison, viande grillée, salade, tomate, oignon.", "price": 7.5, "options": SAUCES, "def": 0, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}, "badge": "LE PLUS COMMANDÉ"},
+            {"id": "gd-durum", "group": "menu", "name": "Dürüm", "desc": "Galette roulée, viande, crudités, sauce au choix.", "price": 8, "options": SAUCES, "def": 1, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}},
+            {"id": "gd-assiette", "group": "menu", "name": "Assiette kebab", "desc": "Viande, frites, salade composée, pain à part.", "price": 11.5, "options": SAUCES, "def": 0, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}},
+            {"id": "gd-mixte", "group": "menu", "name": "Assiette mixte grill", "desc": "Kebab, brochette de poulet, riz, crudités.", "price": 13.9, "options": SAUCES, "def": 2, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}},
+            {"id": "gd-frites", "group": "menu", "name": "Frites maison", "desc": "Pommes de terre fraîches, double cuisson.", "price": 3.5, "options": ["Portion", "Grande"], "def": 0, "optLabel": "Taille"},
+            {"id": "gd-dessert", "group": "menu", "name": "Baklava", "desc": "Pistache et miel, par trois.", "price": 3.9},
+        ],
+    },
+}

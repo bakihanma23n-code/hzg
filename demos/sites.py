@@ -9,7 +9,7 @@ SITES = {
     "atelier-nord": {
         "title": "Atelier Nord",
         "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap",
-        "concept": "Concept : un lookbook imprimé — grandes photos, titres à empattements, beaucoup d'air, un seul accent rouille.",
+        "concept": "Concept : un lookbook imprimé pour une boutique de luxe — grandes photos, titres à empattements, beaucoup d'air, un seul accent rouille.",
         "tokens": '--bg: #f4f1ea; --fg: #161412; --bar: #f4f1ea; --panel: #fbf9f4; --accent: #b5542d; --muted: #6d665c; --line: #d9d2c4; '
                   '--display: "Cormorant Garamond", Georgia, serif; --body: "Inter", "Helvetica Neue", Arial, sans-serif; color-scheme: light;',
         "css": """
@@ -46,32 +46,36 @@ SITES = {
 .panel h2 { font-family: var(--display); font-weight: 500; font-size: 34px; }
 .toast { background: var(--fg); color: var(--bg); }
 .credits { color: var(--muted); }
-@media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .facts { grid-template-columns: 1fr; } .logo { font-size: 22px; letter-spacing: .2em; white-space: nowrap; } }
 """,
         "body": """
 <header class="top"><div class="wrap">
   <a class="logo" href="#collection">Atelier Nord</a>
-  <nav class="nav" aria-label="Rubriques"><a href="#collection">Collection</a><a href="#atelier">L'atelier</a></nav>
+  <nav class="nav" aria-label="Rubriques"><a href="#collection">Sneakers</a><a href="#sacs">Sacs</a><a href="#atelier">Authentification</a></nav>
   <button class="cart-btn" id="open-cart" type="button">Panier <span class="n" id="cart-n">0</span></button>
 </div></header>
 <section class="hero">
-  <img src="images/hero.jpg" alt="Portants de vêtements dans la boutique">
+  <img src="images/hero.jpg" alt="Trois paires : Louis Vuitton denim bleu, Gucci Ace GG, Louis Vuitton rose">
   <div class="over"><div class="wrap">
-    <span class="eyebrow">Collection automne · hiver</span>
-    <h1>Des pièces qui <em>durent</em>.</h1>
-    <a class="btn" href="#collection">Découvrir la collection</a>
+    <span class="eyebrow">Louis Vuitton · Gucci</span>
+    <h1>Le luxe, <em>authentifié</em>.</h1>
+    <a class="btn" href="#collection">Voir la sélection</a>
   </div></div>
 </section>
 <section class="section" id="collection"><div class="wrap">
-  <div class="head"><h2>La collection</h2><p>Six pièces essentielles, coupées pour être portées dix ans. Choisis ta taille, ajoute au panier.</p></div>
+  <div class="head"><h2>Les sneakers</h2><p>Les modèles les plus demandés, neufs, avec boîte et facture. Choisis ta pointure.</p></div>
   <div class="grid" data-grid="main"></div>
 </div></section>
+<section class="section" id="sacs" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Les sacs</h2><p>Neufs ou vintage, chaque sac est contrôlé avant d'être mis en vente.</p></div>
+  <div class="grid" data-grid="sacs"></div>
+</div></section>
 <section class="section craft" id="atelier"><div class="wrap">
-  <div class="head"><h2>L'atelier</h2><p>Des matières choisies une par une, des finitions faites à la main.</p></div>
+  <div class="head"><h2>Authentification</h2><p>Chaque pièce passe entre les mains d'un expert avant de t'être envoyée.</p></div>
   <div class="facts">
-    <div class="fact"><b>14 oz</b><span>Le poids de notre denim brut, pour une toile qui se patine sans s'user.</span></div>
-    <div class="fact"><b>6</b><span>Pièces par saison. Pas de surproduction, pas de soldes permanentes.</span></div>
-    <div class="fact"><b>30 j</b><span>Pour changer de taille si la coupe ne te va pas.</span></div>
+    <div class="fact"><b>12</b><span>Points de contrôle par pièce : coutures, numéros de série, matières, quincaillerie.</span></div>
+    <div class="fact"><b>48 h</b><span>Livraison assurée, emballage neutre, remise contre signature.</span></div>
+    <div class="fact"><b>14 j</b><span>Pour changer d'avis. La pièce revient, tu es remboursé.</span></div>
   </div>
 </div></section>
 <section class="credits"><div class="wrap"><h2>Crédits photos</h2><ul id="credit-list"></ul></div></section>
@@ -80,12 +84,12 @@ SITES = {
         "empty": "Ton panier est vide.", "last_line": "Mon adresse de livraison :",
         "note": "Envoie la commande en message privé : on te répond avec le lien de paiement et le suivi.",
         "products": [
-            {"id": "an-veste", "group": "main", "name": "Veste en jean", "desc": "Denim brut 14 oz, coupe droite, boutons cuivre.", "price": 129, "options": SIZES, "def": 2, "optLabel": "Taille", "badge": "NOUVEAU"},
-            {"id": "an-manteau", "group": "main", "name": "Manteau laine", "desc": "Laine bouillie, doublure satin, col tailleur.", "price": 219, "options": SIZES, "def": 2, "optLabel": "Taille"},
-            {"id": "an-chemise", "group": "main", "name": "Chemise oxford", "desc": "Coton oxford, col boutonné, pli dos.", "price": 69, "options": SIZES, "def": 2, "optLabel": "Taille"},
-            {"id": "an-pull", "group": "main", "name": "Pull col rond", "desc": "Laine mérinos, maille fine, se porte seul ou sous une veste.", "price": 89, "options": SIZES, "def": 2, "optLabel": "Taille"},
-            {"id": "an-jean", "group": "main", "name": "Jean selvedge", "desc": "Toile selvedge, coupe fuselée, ourlet à la demande.", "price": 119, "was": 139, "options": SIZES, "def": 2, "optLabel": "Taille", "badge": "-15 %"},
-            {"id": "an-tshirt", "group": "main", "name": "T-shirt épais", "desc": "Jersey 240 g, col côtelé, ne se déforme pas.", "price": 39, "options": SIZES, "def": 2, "optLabel": "Taille"},
+            {"id": "an-lv-denim", "group": "main", "name": "LV Trainer Denim", "desc": "Louis Vuitton. Denim Monogram bleu, cuir grainé blanc.", "price": 1250, "options": EU, "def": 3, "optLabel": "Pointure", "badge": "NOUVEAU"},
+            {"id": "an-gucci-ace", "group": "main", "name": "Gucci Ace GG Supreme", "desc": "Toile GG beige, bande Web verte et rouge.", "price": 690, "options": EU, "def": 3, "optLabel": "Pointure"},
+            {"id": "an-lv-rose", "group": "main", "name": "LV Trainer Rose", "desc": "Louis Vuitton. Denim Monogram rose, semelle blanche.", "price": 1250, "options": EU, "def": 1, "optLabel": "Pointure"},
+            {"id": "an-lv-keepall", "group": "sacs", "name": "Keepall Monogram", "desc": "Louis Vuitton. Le sac de voyage iconique, cuir naturel.", "price": 1990},
+            {"id": "an-lv-noe", "group": "sacs", "name": "Noé Monogram vintage", "desc": "Louis Vuitton. Sac seau des années 90, très bon état.", "price": 890, "was": 1050, "badge": "VINTAGE"},
+            {"id": "an-gucci-bamboo", "group": "sacs", "name": "Gucci Bamboo brodé", "desc": "Anse en bambou, broderie perlée. Pièce de collection.", "price": 3400, "badge": "RARE"},
         ],
     },
     # ------------------------------------------------------------------ chaussures
@@ -266,7 +270,7 @@ footer { background: var(--accent); color: #fff; }
             {"id": "gd-assiette", "group": "menu", "name": "Assiette kebab", "desc": "Viande, frites, salade composée, pain à part.", "price": 11.5, "options": SAUCES, "def": 0, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}},
             {"id": "gd-mixte", "group": "menu", "name": "Assiette mixte grill", "desc": "Kebab, brochette de poulet, riz, crudités.", "price": 13.9, "options": SAUCES, "def": 2, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}},
             {"id": "gd-frites", "group": "menu", "name": "Frites maison", "desc": "Pommes de terre fraîches, double cuisson.", "price": 3.5, "options": ["Portion", "Grande"], "def": 0, "optLabel": "Taille"},
-            {"id": "gd-dessert", "group": "menu", "name": "Baklava", "desc": "Pistache et miel, par trois.", "price": 3.9},
+            {"id": "gd-falafel", "group": "menu", "name": "Assiette falafel", "desc": "Falafels maison, houmous, taboulé, crudités, pain.", "price": 10.5, "options": SAUCES, "def": 0, "optLabel": "Sauce", "badge": "VÉGÉ"},
         ],
     },
 }

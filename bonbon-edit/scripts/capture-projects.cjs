@@ -43,7 +43,8 @@ async function ready(page) {
     const server = serve(dir);
     const url = `http://localhost:${server.address().port}/`;
     const out = `public/projects/${id}`;
-    fs.rmSync(out, { recursive: true, force: true });
+    // on garde cover.jpg (image de couverture préparée à part)
+    for (const f of fs.existsSync(out) ? fs.readdirSync(out) : []) if (f !== "cover.jpg") fs.rmSync(path.join(out, f));
     fs.mkdirSync(out, { recursive: true });
     // --- ordinateur
     const d = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });

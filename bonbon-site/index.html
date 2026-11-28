@@ -30,6 +30,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: rgba(255, 246, 236, 0.94); backdrop-filter: blur(10px); border-bottom: 3px solid var(--ink); }
 .top .wrap { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .logo { font-family: var(--display); font-size: 28px; color: var(--pink); text-decoration: none; text-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+.nav { display: flex; gap: 6px; margin-left: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid transparent; }
+.nav a:hover { border-color: var(--ink); }
 .bag-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--cream); border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; }
 .bag-btn .n { background: var(--sun); color: var(--ink); min-width: 24px; height: 24px; border-radius: 12px; display: inline-grid; place-items: center; font-size: 13px; padding: 0 6px; font-variant-numeric: tabular-nums; }
 .bag-btn.bump { animation: bump 0.45s; }
@@ -89,6 +92,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .reason h3 { font-size: 21px; font-weight: 800; }
 .reason p { margin: 0; color: #cdb7d6; font-size: 15px; }
 
+.rayon-gateaux { background: #ffe9f1; border-top: 3px solid var(--ink); }
+.rayon-gateaux .tag { background: var(--pink); color: #fff; }
+.credits { padding-block: 48px; border-top: 3px solid var(--ink); }
+.credits h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin-bottom: 14px; }
+.credits ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; font-size: 13px; color: var(--muted); }
+.credits li { min-width: 0; overflow-wrap: anywhere; }
+.credits a { color: var(--ink); }
 footer { padding-block: 36px; display: block; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 14px; }
 
@@ -118,6 +128,7 @@ textarea { width: 100%; min-height: 140px; border: 2px solid var(--ink); border-
 
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } .reasons { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
+  .nav { display: none; }
   .grid { grid-template-columns: 1fr; }
   .section { padding-block: 54px; }
   .logo { font-size: 24px; }
@@ -132,36 +143,47 @@ textarea { width: 100%; min-height: 140px; border: 2px solid var(--ink); border-
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#comptoir">Paradis Sucré</a>
-    <button class="bag-btn" id="open-bag" type="button">Mon sachet <span class="n" id="bag-n">0 g</span></button>
+    <a class="logo" href="#bonbons">Paradis Sucré</a>
+    <nav class="nav" aria-label="Rayons"><a href="#bonbons">Bonbons</a><a href="#gateaux">Gâteaux</a></nav>
+    <button class="bag-btn" id="open-bag" type="button">Mon sachet <span class="n" id="bag-n">0</span></button>
   </div>
 </header>
 
 <section class="hero">
-  <img src="images/hero.jpg" alt="Assortiment de bonbons : sucette spirale, oursons, boules de gomme, papillotes et guimauves">
+  <img src="images/hero.jpg" alt="Tonneaux de bonbons en vrac dans une confiserie">
   <div class="over">
     <div class="wrap">
-      <span class="sticker">Confiserie au poids</span>
-      <h1>Le paradis du bonbon, au gramme près.</h1>
-      <a class="cta" href="#comptoir">Remplir mon sachet ↓</a>
+      <span class="sticker">Bonbons &amp; gâteaux</span>
+      <h1>Bonbons au poids, gâteaux à la part.</h1>
+      <a class="cta" href="#bonbons">Remplir mon sachet ↓</a>
     </div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Oursons<i>✦</i>Sucettes<i>✦</i>Boules de gomme<i>✦</i>Guimauves<i>✦</i>Papillotes<i>✦</i>Acidulés<i>✦</i></span>
-    <span>Oursons<i>✦</i>Sucettes<i>✦</i>Boules de gomme<i>✦</i>Guimauves<i>✦</i>Papillotes<i>✦</i>Acidulés<i>✦</i></span>
+    <span>Oursons<i>✦</i>Macarons<i>✦</i>Sucettes<i>✦</i>Cupcakes<i>✦</i>Dragées<i>✦</i>Donuts<i>✦</i>Guimauves<i>✦</i>Fraisier<i>✦</i></span>
+    <span>Oursons<i>✦</i>Macarons<i>✦</i>Sucettes<i>✦</i>Cupcakes<i>✦</i>Dragées<i>✦</i>Donuts<i>✦</i>Guimauves<i>✦</i>Fraisier<i>✦</i></span>
   </div>
 </div>
 
-<section class="section" id="comptoir">
+<section class="section" id="bonbons">
   <div class="wrap">
     <div class="head">
-      <h2>Le comptoir</h2>
-      <p>Choisis ton poids, ajoute au sachet, mélange tout ce que tu veux. Le prix s'affiche au gramme près.</p>
+      <h2>Le rayon bonbons</h2>
+      <p>Au poids : choisis 100, 250 ou 500 g par bonbon et mélange tout dans le même sachet.</p>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid-bonbons"></div>
+  </div>
+</section>
+
+<section class="section rayon-gateaux" id="gateaux">
+  <div class="wrap">
+    <div class="head">
+      <h2>Le rayon gâteaux</h2>
+      <p>À la pièce, en boîte ou à la part. Les gâteaux entiers se commandent la veille.</p>
+    </div>
+    <div class="grid" id="grid-gateaux"></div>
   </div>
 </section>
 
@@ -169,25 +191,32 @@ textarea { width: 100%; min-height: 140px; border: 2px solid var(--ink); border-
   <div class="wrap">
     <div class="head">
       <h2>Pourquoi commander chez nous ?</h2>
-      <p>Parce qu'un bon sachet de bonbons, ça se compose soi-même.</p>
+      <p>Parce qu'un bon goûter, ça se compose soi-même.</p>
     </div>
     <div class="reasons">
       <div class="reason"><span class="big">100 g</span><h3>Le poids que tu veux</h3><p>De 100 g à 500 g par bonbon. Tu paies exactement ce que tu prends.</p></div>
-      <div class="reason"><span class="big">6</span><h3>Bocaux à mélanger</h3><p>Oursons, sucettes, boules, guimauves, papillotes, acidulés : un seul sachet pour tout.</p></div>
+      <div class="reason"><span class="big">10</span><h3>Douceurs dans un seul sachet</h3><p>Bonbons au poids et gâteaux à la part, commandés ensemble.</p></div>
       <div class="reason"><span class="big">1 clic</span><h3>Ta commande est prête</h3><p>Le sachet rédige ta commande. Tu la copies et tu nous l'envoies en message.</p></div>
     </div>
   </div>
 </section>
 
+<section class="credits" id="credits">
+  <div class="wrap">
+    <h2>Crédits photos</h2>
+    <ul id="credit-list"></ul>
+  </div>
+</section>
+
 <footer>
-  <div class="wrap"><span>Paradis Sucré · Confiserie au poids</span><span>Commande par message privé</span></div>
+  <div class="wrap"><span>Paradis Sucré · Bonbons &amp; gâteaux</span><span>Commande par message privé</span></div>
 </footer>
 
 <div class="drawer" id="drawer" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
     <div class="panel-head"><h2 id="bag-title">Mon sachet</h2><button class="x" id="close-bag" type="button" aria-label="Fermer le sachet">✕</button></div>
     <div class="lines" id="lines"></div>
-    <div class="sum"><div><span>Poids total</span><span id="w-total">0 g</span></div><div class="tot"><span>Total</span><span id="p-total">0,00 €</span></div></div>
+    <div class="sum"><div><span>Articles</span><span id="w-total">0</span></div><div class="tot"><span>Total</span><span id="p-total">0,00 €</span></div></div>
     <label for="order">Ta commande, prête à envoyer</label>
     <textarea id="order" readonly></textarea>
     <button class="cta" id="copy" type="button" style="justify-content:center">Copier ma commande</button>
@@ -198,55 +227,68 @@ textarea { width: 100%; min-height: 140px; border: 2px solid var(--ink); border-
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
+const g = (p100) => [100, 250, 500].map((q) => ({ label: q + " g", grams: q, price: Math.round(p100 * q) / 100 }));
 const PRODUCTS = [
-  { id: "oursons", name: "Oursons gélifiés", desc: "Fraise, orange, citron, pomme verte. Moelleux et brillants.", per100: 2.4 },
-  { id: "sucettes", name: "Sucettes spirale", desc: "Grandes spirales arc-en-ciel, sucre cuit croquant.", per100: 3.9 },
-  { id: "boules", name: "Boules de gomme", desc: "Douze couleurs, une coque lisse qui craque.", per100: 2.2 },
-  { id: "guimauves", name: "Guimauves torsadées", desc: "Fraise, vanille, myrtille. Ultra moelleuses.", per100: 2.9 },
-  { id: "papillotes", name: "Papillotes fondantes", desc: "Caramel, fraise, citron, dans leur papier brillant.", per100: 3.2 },
-  { id: "acidules", name: "Bandes acidulées", desc: "Arc-en-ciel enrobé de sucre qui pique.", per100: 2.6 },
+  { id: "oursons", rayon: "bonbons", name: "Oursons gélifiés", desc: "Fraise, orange, citron, pomme verte. Moelleux et brillants.", tag: ["2,40 €", "les 100 g"], options: g(2.4) },
+  { id: "sucettes", rayon: "bonbons", name: "Sucettes boules", desc: "Cerise, orange, myrtille, pomme. Sucre cuit qui craque.", tag: ["3,90 €", "les 100 g"], options: g(3.9) },
+  { id: "dragees", rayon: "bonbons", name: "Dragées arc-en-ciel", desc: "Petites fèves fruitées, une couleur, un parfum.", tag: ["2,80 €", "les 100 g"], options: g(2.8) },
+  { id: "guimauves", rayon: "bonbons", name: "Guimauves pastel", desc: "Fraise, menthe, vanille. Fondantes et sucrées.", tag: ["2,90 €", "les 100 g"], options: g(2.9) },
+  { id: "macarons", rayon: "gateaux", name: "Macarons", desc: "Framboise, pistache, chocolat, vanille, citron.", tag: ["9,90 €", "la boîte de 6"], options: [{ label: "× 6", price: 9.9 }, { label: "× 12", price: 18.9 }, { label: "× 24", price: 35 }] },
+  { id: "cupcakes", rayon: "gateaux", name: "Cupcakes à la fraise", desc: "Génoise vanille, crème au beurre fraise en rosace.", tag: ["3,50 €", "la pièce"], options: [{ label: "× 1", price: 3.5 }, { label: "× 4", price: 12.9 }, { label: "× 6", price: 18.5 }] },
+  { id: "donuts", rayon: "gateaux", name: "Donuts glacés", desc: "Framboise, chocolat, vanille, pavot. Frits du matin.", tag: ["2,20 €", "la pièce"], options: [{ label: "× 1", price: 2.2 }, { label: "× 6", price: 11.9 }, { label: "× 12", price: 21.9 }] },
+  { id: "fraisier", rayon: "gateaux", name: "Fraisier", desc: "Génoise, crème mousseline, fraises entières.", tag: ["4,50 €", "la part"], options: [{ label: "1 part", price: 4.5 }, { label: "6 parts", price: 24 }, { label: "8 parts", price: 31 }] },
+  { id: "opera", rayon: "gateaux", name: "Opéra", desc: "Biscuit amande, café, ganache et glaçage chocolat.", tag: ["4,80 €", "la part"], options: [{ label: "1 part", price: 4.8 }, { label: "6 parts", price: 26 }, { label: "8 parts", price: 34 }] },
+  { id: "chocolat", rayon: "gateaux", name: "Trois chocolats", desc: "Trois couches de mousse, noir, lait et blanc.", tag: ["4,20 €", "la part"], options: [{ label: "1 part", price: 4.2 }, { label: "6 parts", price: 23 }, { label: "8 parts", price: 30 }] },
 ];
-const GRAMS = [100, 250, 500];
+const CREDITS = __CREDITS__;
 const euro = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const priceOf = (p, g) => Math.round(p.per100 * g) / 100;
+const byId = (id) => PRODUCTS.find((p) => p.id === id);
 
-let chosen = Object.fromEntries(PRODUCTS.map((p) => [p.id, 250]));
-let bag = {};
-try { bag = JSON.parse(localStorage.getItem("paradis-sachet") || "{}"); } catch (e) { bag = {}; }
-const save = () => { try { localStorage.setItem("paradis-sachet", JSON.stringify(bag)); } catch (e) {} };
+let chosen = Object.fromEntries(PRODUCTS.map((p) => [p.id, 1]));
+let bag = {}; // clé "id|index option" -> nombre
+try { bag = JSON.parse(localStorage.getItem("paradis-sachet-v2") || "{}"); } catch (e) { bag = {}; }
+const save = () => { try { localStorage.setItem("paradis-sachet-v2", JSON.stringify(bag)); } catch (e) {} };
 
-const grid = document.getElementById("grid");
-function renderGrid() {
-  grid.innerHTML = PRODUCTS.map((p) => `
-    <article class="jar">
+function card(p) {
+  const opt = p.options[chosen[p.id]];
+  return `<article class="jar">
       <div class="ph"><img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy"></div>
-      <div class="tag">${euro(p.per100)}<small>les 100 g</small></div>
+      <div class="tag">${p.tag[0]}<small>${p.tag[1]}</small></div>
       <div class="body">
         <h3>${p.name}</h3>
         <p class="desc">${p.desc}</p>
-        <div class="grams" role="group" aria-label="Poids">
-          ${GRAMS.map((g) => `<button type="button" data-p="${p.id}" data-g="${g}" aria-pressed="${chosen[p.id] === g}">${g} g</button>`).join("")}
+        <div class="grams" role="group" aria-label="Quantité">
+          ${p.options.map((o, i) => `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${chosen[p.id] === i}">${o.label}</button>`).join("")}
         </div>
-        <button class="add" type="button" id="add-${p.id}" data-add="${p.id}"><span>Ajouter au sachet</span><span class="p">${euro(priceOf(p, chosen[p.id]))}</span></button>
+        <button class="add" type="button" id="add-${p.id}" data-add="${p.id}"><span>Ajouter au sachet</span><span class="p">${euro(opt.price)}</span></button>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+function renderGrid() {
+  for (const r of ["bonbons", "gateaux"]) document.getElementById("grid-" + r).innerHTML = PRODUCTS.filter((p) => p.rayon === r).map(card).join("");
 }
 
 function renderBag() {
-  const ids = Object.keys(bag).filter((id) => bag[id] > 0);
-  const weight = ids.reduce((s, id) => s + bag[id], 0);
-  const total = ids.reduce((s, id) => s + priceOf(PRODUCTS.find((p) => p.id === id), bag[id]), 0);
-  document.getElementById("bag-n").textContent = weight >= 1000 ? (weight / 1000).toLocaleString("fr-FR") + " kg" : weight + " g";
-  document.getElementById("w-total").textContent = weight + " g";
+  const keys = Object.keys(bag).filter((k) => bag[k] > 0);
+  const lineOf = (k) => { const [id, i] = k.split("|"); const p = byId(id); const o = p.options[+i]; return { p, o, n: bag[k], total: o.price * bag[k] }; };
+  const count = keys.reduce((s, k) => s + bag[k], 0);
+  const total = keys.reduce((s, k) => s + lineOf(k).total, 0);
+  document.getElementById("bag-n").textContent = count;
+  document.getElementById("w-total").textContent = count;
   document.getElementById("p-total").textContent = euro(total);
-  document.getElementById("lines").innerHTML = ids.length ? ids.map((id) => {
-    const p = PRODUCTS.find((x) => x.id === id);
-    return `<div class="line"><img src="images/${id}.jpg" alt=""><div><div class="nm">${p.name}</div><div class="g">${bag[id]} g</div><button class="rm" type="button" data-rm="${id}">Retirer</button></div><span class="pr">${euro(priceOf(p, bag[id]))}</span></div>`;
-  }).join("") : '<p class="empty">Ton sachet est vide. Choisis un bocal sur le comptoir.</p>';
-  document.getElementById("order").value = ids.length
-    ? "Bonjour Paradis Sucré ! Je voudrais :\n" + ids.map((id) => { const p = PRODUCTS.find((x) => x.id === id); return `- ${p.name} : ${bag[id]} g (${euro(priceOf(p, bag[id]))})`; }).join("\n") + `\nTotal : ${weight} g, ${euro(total)}\nMon prénom :\nMa ville :`
+  document.getElementById("lines").innerHTML = keys.length ? keys.map((k) => {
+    const { p, o, n, total } = lineOf(k);
+    return `<div class="line"><img src="images/${p.id}.jpg" alt=""><div><div class="nm">${p.name}</div><div class="g">${o.label}${n > 1 ? " · ×" + n : ""}</div><button class="rm" type="button" data-rm="${k}">Retirer</button></div><span class="pr">${euro(total)}</span></div>`;
+  }).join("") : '<p class="empty">Ton sachet est vide. Choisis une douceur dans les rayons.</p>';
+  document.getElementById("order").value = keys.length
+    ? "Bonjour Paradis Sucré ! Je voudrais :\n" + keys.map((k) => { const { p, o, n, total } = lineOf(k); return `- ${p.name} ${o.label}${n > 1 ? " (×" + n + ")" : ""} : ${euro(total)}`; }).join("\n") + `\nTotal : ${euro(total)}\nMon prénom :\nMa ville :`
     : "";
 }
+
+document.getElementById("credit-list").innerHTML = Object.entries(CREDITS)
+  .filter(([k]) => !k.startsWith("e-"))
+  .map(([, c]) => `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`)
+  .join("");
 
 const toast = document.getElementById("toast");
 let tt;
@@ -283,18 +325,19 @@ function tick() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.g) {
-    chosen[b.dataset.p] = +b.dataset.g;
+  if (b.dataset.o) {
+    chosen[b.dataset.p] = +b.dataset.o;
     renderGrid();
   } else if (b.dataset.add) {
     const id = b.dataset.add;
-    bag[id] = (bag[id] || 0) + chosen[id];
+    const key = id + "|" + chosen[id];
+    bag[key] = (bag[key] || 0) + 1;
     save(); renderBag();
     const r = b.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
     const bb = document.getElementById("open-bag");
     bb.classList.remove("bump"); void bb.offsetWidth; bb.classList.add("bump");
-    say(`+${chosen[id]} g de ${PRODUCTS.find((p) => p.id === id).name.toLowerCase()} 🍬`);
+    say(`+ ${byId(id).name} ${byId(id).options[chosen[id]].label} 🍬`);
   } else if (b.dataset.rm) {
     delete bag[b.dataset.rm]; save(); renderBag();
   }

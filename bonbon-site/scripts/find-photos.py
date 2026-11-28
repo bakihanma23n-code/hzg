@@ -21,7 +21,7 @@ def get(url, binary=False):
             print("  attente", wait, "s (HTTP", e.code, ")", flush=True)
             time.sleep(min(wait, 120))
         except Exception as e:
-            print("  erreur", e, flush=True)
+            print("  erreur", e, url[:90], flush=True)
             time.sleep(5)
     return None
 
@@ -41,8 +41,10 @@ for q in sys.argv[2:]:
             continue
         author = re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()[:80]
         cands.append({"title": p["title"], "w": ii["width"], "h": ii["height"], "license": lic, "author": author,
-                      "thumb": ii["thumburl"], "page": ii["descriptionurl"]})
-        if len(cands) >= 15: break
+                      # le serveur thumb.wikimedia.org n'est pas autorisé : même chemin sur upload.wikimedia.org
+                      "thumb": ii["thumburl"].split("?")[0].replace("https://thumb.wikimedia.org/", "https://upload.wikimedia.org/"),
+                      "page": ii["descriptionurl"]})
+        if len(cands) >= 12: break
     tiles = []
     for i, c in enumerate(cands):
         small = c["thumb"].replace("/1280px-", "/330px-")

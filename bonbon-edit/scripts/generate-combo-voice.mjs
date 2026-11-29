@@ -1,7 +1,7 @@
 // Régénère toute la voix off de la vidéo combinée avec une voix donnée.
 // Usage : VOICE_ID=... node scripts/generate-combo-voice.mjs   (voix par défaut : Adam)
 import { writeFileSync } from "node:fs";
-const VOICE = process.env.VOICE_ID ?? "pNInz6obpgDQGcFmaJgB"; // Adam — grave, ferme
+const VOICE = process.env.VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb"; // George — chaude, posée (choisie par le client)
 const LINES = [
   { id: "hook", file: "hook", text: "Un vrai gentleman ne fait jamais ces trois choses." },
   { id: "r1", file: "r1", text: "Un. Il ne hausse jamais la voix. Le calme, c'est le pouvoir." },

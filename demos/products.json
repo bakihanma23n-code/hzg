@@ -1,0 +1,336 @@
+{
+ "atelier-nord": [
+  {
+   "id": "an-lv-denim",
+   "group": "main",
+   "name": "LV Trainer Denim",
+   "desc": "Louis Vuitton. Denim Monogram bleu, cuir grainé blanc.",
+   "price": 1250,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure",
+   "badge": "NOUVEAU"
+  },
+  {
+   "id": "an-gucci-ace",
+   "group": "main",
+   "name": "Gucci Ace GG Supreme",
+   "desc": "Toile GG beige, bande Web verte et rouge.",
+   "price": 690,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure"
+  },
+  {
+   "id": "an-lv-rose",
+   "group": "main",
+   "name": "LV Trainer Rose",
+   "desc": "Louis Vuitton. Denim Monogram rose, semelle blanche.",
+   "price": 1250,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 1,
+   "optLabel": "Pointure"
+  },
+  {
+   "id": "an-gucci-tophandle",
+   "group": "sacs",
+   "name": "Gucci Top Handle GG",
+   "desc": "Toile GG Supreme, bande Web, fermoir GG doré, chaîne amovible.",
+   "price": 2450,
+   "badge": "NOUVEAU"
+  },
+  {
+   "id": "an-gucci-ophidia",
+   "group": "sacs",
+   "name": "Gucci Ophidia mini",
+   "desc": "Toile GG beige et ivoire, chaîne dorée, livré en boîte.",
+   "price": 890
+  },
+  {
+   "id": "an-gucci-chaine",
+   "group": "sacs",
+   "name": "Gucci GG à chaîne noir",
+   "desc": "Toile GG noire, cuir noir, chaîne dorée, nœud et perles.",
+   "price": 2190,
+   "was": 2390,
+   "badge": "-8 %"
+  },
+  {
+   "id": "an-lv-alma",
+   "group": "sacs",
+   "name": "Louis Vuitton Alma BB",
+   "desc": "Monogram, Damier ou Monogram blanc. Cuir naturel, cadenas.",
+   "price": 1990,
+   "options": [
+    "Monogram",
+    "Damier",
+    "Blanc"
+   ],
+   "def": 0,
+   "optLabel": "Coloris",
+   "badge": "3 COLORIS"
+  },
+  {
+   "id": "an-lv-capucines",
+   "group": "sacs",
+   "name": "Louis Vuitton Capucines mini",
+   "desc": "Cuir Taurillon noir, Monogram brodé, LV doré.",
+   "price": 5900,
+   "badge": "RARE"
+  },
+  {
+   "id": "an-lv-cabas",
+   "group": "sacs",
+   "name": "Cabas Monogram à cadenas",
+   "desc": "Toile Monogram, anses en cuir naturel, bandoulière.",
+   "price": 2350
+  }
+ ],
+ "pas-de-cote": [
+  {
+   "id": "pdc-jordan4",
+   "group": "sneakers",
+   "name": "Air Jordan 4 Military Black",
+   "desc": "Cuir blanc, daim gris, grille noire. La paire de l'année.",
+   "price": 289,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure",
+   "badge": "HYPE"
+  },
+  {
+   "id": "pdc-airmax",
+   "group": "sneakers",
+   "name": "Nike Air Max Plus Rose",
+   "desc": "Le TN dans un coloris blanc et rose bonbon.",
+   "price": 189,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 1,
+   "optLabel": "Pointure",
+   "badge": "NOUVEAU"
+  },
+  {
+   "id": "pdc-bleu",
+   "group": "sneakers",
+   "name": "Nike Runner Bleu glacier",
+   "desc": "Mesh, cuir métallisé, bulle d'air au talon.",
+   "price": 159,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure"
+  },
+  {
+   "id": "pdc-jordan1",
+   "group": "luxe",
+   "name": "Air Jordan 1 Mid Bred",
+   "desc": "Le noir et rouge historique, cuir lisse.",
+   "price": 169,
+   "was": 199,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure",
+   "badge": "-15 %"
+  },
+  {
+   "id": "pdc-lv",
+   "group": "luxe",
+   "name": "Louis Vuitton Skate",
+   "desc": "Cuir et mesh beige, fleurs Monogram, lacets cordes.",
+   "price": 1290,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure",
+   "badge": "LUXE"
+  },
+  {
+   "id": "pdc-black",
+   "group": "luxe",
+   "name": "Runner Triple Black",
+   "desc": "Tout noir, semelle à bulles, coque sculptée.",
+   "price": 139,
+   "options": [
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "def": 3,
+   "optLabel": "Pointure"
+  }
+ ],
+ "grill-dor": [
+  {
+   "id": "gd-kebab",
+   "group": "menu",
+   "name": "Kebab classique",
+   "desc": "Pain maison, viande grillée, salade, tomate, oignon.",
+   "price": 7.5,
+   "options": [
+    "Blanche",
+    "Samouraï",
+    "Harissa",
+    "Algérienne"
+   ],
+   "def": 0,
+   "optLabel": "Sauce",
+   "extra": {
+    "label": "Formule frites + boisson",
+    "price": 2.5
+   },
+   "badge": "LE PLUS COMMANDÉ"
+  },
+  {
+   "id": "gd-durum",
+   "group": "menu",
+   "name": "Dürüm",
+   "desc": "Galette roulée, viande, crudités, sauce au choix.",
+   "price": 8,
+   "options": [
+    "Blanche",
+    "Samouraï",
+    "Harissa",
+    "Algérienne"
+   ],
+   "def": 1,
+   "optLabel": "Sauce",
+   "extra": {
+    "label": "Formule frites + boisson",
+    "price": 2.5
+   }
+  },
+  {
+   "id": "gd-assiette",
+   "group": "menu",
+   "name": "Assiette kebab",
+   "desc": "Viande, frites, salade composée, pain à part.",
+   "price": 11.5,
+   "options": [
+    "Blanche",
+    "Samouraï",
+    "Harissa",
+    "Algérienne"
+   ],
+   "def": 0,
+   "optLabel": "Sauce",
+   "extra": {
+    "label": "Boisson 33 cl",
+    "price": 1.5
+   }
+  },
+  {
+   "id": "gd-mixte",
+   "group": "menu",
+   "name": "Assiette mixte grill",
+   "desc": "Kebab, brochette de poulet, riz, crudités.",
+   "price": 13.9,
+   "options": [
+    "Blanche",
+    "Samouraï",
+    "Harissa",
+    "Algérienne"
+   ],
+   "def": 2,
+   "optLabel": "Sauce",
+   "extra": {
+    "label": "Boisson 33 cl",
+    "price": 1.5
+   }
+  },
+  {
+   "id": "gd-frites",
+   "group": "menu",
+   "name": "Frites maison",
+   "desc": "Pommes de terre fraîches, double cuisson.",
+   "price": 3.5,
+   "options": [
+    "Portion",
+    "Grande"
+   ],
+   "def": 0,
+   "optLabel": "Taille"
+  },
+  {
+   "id": "gd-falafel",
+   "group": "menu",
+   "name": "Assiette falafel",
+   "desc": "Falafels maison, houmous, taboulé, crudités, pain.",
+   "price": 10.5,
+   "options": [
+    "Blanche",
+    "Samouraï",
+    "Harissa",
+    "Algérienne"
+   ],
+   "def": 0,
+   "optLabel": "Sauce",
+   "badge": "VÉGÉ"
+  }
+ ]
+}

@@ -8,6 +8,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PRODUCTS = json.load(open(os.path.join(HERE, "products.json")))
 
 # ------------------------------------------------------------------ moteur commun (panier)
 CART_JS = r"""
@@ -20,7 +21,7 @@ try { cart = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { cart
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) {} };
 const unitPrice = (p, withExtra) => p.price + (withExtra && p.extra ? p.extra.price : 0);
 
-function cardHTML(p) {
+function defaultCard(p) {
   const opts = p.options ? `<div class="opts" role="group" aria-label="${p.optLabel}">${p.options.map((o, i) =>
     `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${pick[p.id] === i}">${o}</button>`).join("")}</div>` : "";
   const ex = p.extra ? `<label class="extra"><input type="checkbox" data-x="${p.id}" ${extra[p.id] ? "checked" : ""}> ${p.extra.label} <b>+${euro(p.extra.price)}</b></label>` : "";
@@ -34,10 +35,12 @@ function cardHTML(p) {
     </div>
   </article>`;
 }
+const cardHTML = typeof CARD === "function" ? CARD : defaultCard;
 function renderGrids() {
   document.querySelectorAll("[data-grid]").forEach((g) => {
     g.innerHTML = PRODUCTS.filter((p) => p.group === g.dataset.grid).map(cardHTML).join("");
   });
+  if (typeof AFTER_GRIDS === "function") AFTER_GRIDS();
 }
 function lines() {
   return Object.keys(cart).filter((k) => cart[k] > 0).map((k) => {
@@ -59,6 +62,7 @@ function renderCart() {
   document.getElementById("order").value = L.length
     ? `Bonjour ${SHOP} ! Je voudrais :\n` + L.map((l) => `- ${l.p.name}${l.label ? " (" + l.label + ")" : ""}${l.n > 1 ? " ×" + l.n : ""} : ${euro(l.total)}`).join("\n") + `\nTotal : ${euro(total)}\nMon prénom :\n${LAST_LINE}`
     : "";
+  if (typeof ON_CART === "function") ON_CART(L, total, count);
 }
 const toast = document.getElementById("toast");
 let tt;
@@ -90,6 +94,35 @@ if (!Object.keys(CREDITS).length) document.getElementById("credit-list").closest
 document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
   `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
 renderGrids(); renderCart();
+"""
+
+TILT_JS = r"""
+// Inclinaison 3D qui suit le pointeur, avec reflet ([data-tilt]="angle max").
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const st = new Map();
+  let active = null;
+  const get = (el) => { let s = st.get(el); if (!s) { s = { x: 0, y: 0, tx: 0, ty: 0, g: 0, tg: 0, gx: 50, gy: 50 }; st.set(el, s); } return s; };
+  const release = (el) => { if (!el) return; const s = get(el); s.tx = 0; s.ty = 0; s.tg = 0; };
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest ? e.target.closest("[data-tilt]") : null;
+    if (active !== el) { release(active); active = el; }
+    if (!el) return;
+    const r = el.getBoundingClientRect(), s = get(el), m = +(el.dataset.tilt || 10);
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    s.tx = (0.5 - py) * m * 2; s.ty = (px - 0.5) * m * 2; s.gx = px * 100; s.gy = py * 100; s.tg = 1;
+  });
+  document.addEventListener("pointerleave", () => { release(active); active = null; });
+  (function tick() {
+    for (const [el, s] of st) {
+      if (!el.isConnected) { st.delete(el); continue; }
+      s.x += (s.tx - s.x) * 0.14; s.y += (s.ty - s.y) * 0.14; s.g += (s.tg - s.g) * 0.14;
+      el.style.transform = `perspective(1000px) rotateX(${s.x.toFixed(2)}deg) rotateY(${s.y.toFixed(2)}deg)`;
+      el.style.setProperty("--gx", s.gx.toFixed(1) + "%"); el.style.setProperty("--gy", s.gy.toFixed(1) + "%"); el.style.setProperty("--go", s.g.toFixed(3));
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
 """
 
 BASE_CSS = """
@@ -150,6 +183,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .tot { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); resize: vertical; }
 .empty, .note { opacity: .75; margin: 0; font-size: 14px; }
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+.glare { position: absolute; inset: 0; pointer-events: none; opacity: var(--go, 0); mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.75), transparent 55%); }
 .toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 30; padding: 12px 22px; font-weight: 700; white-space: nowrap; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .nav { display: none; } .section { padding-block: 56px; } }
@@ -189,7 +225,10 @@ const EMPTY = {empty};
 const LAST_LINE = {last_line};
 const PRODUCTS = {products};
 const CREDITS = {credits};
+{card_js}
 {js}
+{tilt_js}
+{fx_js}
 </script>
 """
 
@@ -203,7 +242,8 @@ def build(site, cfg):
         css=cfg["css"], body=cfg["body"], cart_title=cfg["cart_title"], note=cfg["note"],
         shop=json.dumps(cfg["title"]), store=json.dumps(site + "-panier"), add_label=json.dumps(cfg["add_label"]),
         done_label=json.dumps(cfg["done_label"]), empty=json.dumps(cfg["empty"]), last_line=json.dumps(cfg["last_line"]),
-        products=json.dumps(cfg["products"], ensure_ascii=False), credits=json.dumps(credits, ensure_ascii=False), js=CART_JS,
+        products=json.dumps(PRODUCTS[site], ensure_ascii=False), credits=json.dumps(credits, ensure_ascii=False), js=CART_JS,
+        card_js=cfg.get("card_js", ""), fx_js=cfg.get("fx_js", ""), tilt_js=TILT_JS,
     )
     open(os.path.join(d, "index.html"), "w").write(html)
     print("ok", site)

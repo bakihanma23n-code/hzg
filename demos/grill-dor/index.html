@@ -1,10 +1,10 @@
 <title>Le Grill d'Or</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap">
 <style>
-/* Concept : le panneau-menu lumineux au-dessus du comptoir — gros chiffres, rouge braise, jaune moutarde. */
-:root { --bg: #fff6e6; --fg: #2a1a10; --bar: #d6281f; --panel: #fffaf1; --accent: #d6281f; --mustard: #f7b32b; --muted: #7b6250; --line: #ead8bd; --display: "Bebas Neue", Impact, sans-serif; --body: "Rubik", "Helvetica Neue", Arial, sans-serif; color-scheme: light; }
+/* Concept : le comptoir — l'assiette qui tourne sur son plateau, le menu en lignes et le ticket de caisse qui s'imprime à droite. */
+:root { --bg: #fff6e6; --fg: #2a1a10; --bar: #d6281f; --panel: #fffaf1; --accent: #d6281f; --mustard: #f7b32b; --muted: #7b6250; --line: #ead8bd; --display: "Bebas Neue", Impact, sans-serif; --body: "Rubik", "Helvetica Neue", Arial, sans-serif; --mono: "Courier Prime", "Courier New", monospace; color-scheme: light; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -63,6 +63,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .tot { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); resize: vertical; }
 .empty, .note { opacity: .75; margin: 0; font-size: 14px; }
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+.glare { position: absolute; inset: 0; pointer-events: none; opacity: var(--go, 0); mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.75), transparent 55%); }
 .toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 30; padding: 12px 22px; font-weight: 700; white-space: nowrap; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .nav { display: none; } .section { padding-block: 56px; } }
@@ -75,30 +78,62 @@ textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--b
 .nav a { font-weight: 700; }
 .cart-btn { background: var(--mustard); color: var(--fg); padding: 10px 18px; border-radius: 12px; font-weight: 700; }
 .cart-btn .n { background: var(--fg); color: #fff; }
-.hero img { height: clamp(420px, 58vw, 640px); }
-.hero .over { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,16,.1) 30%, rgba(42,26,16,.8)); display: flex; align-items: flex-end; color: #fff; }
-.hero .over .wrap { width: 100%; padding-block: 0 46px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+/* hero : l'assiette qui tourne */
+.hero { position: relative; overflow: hidden; color: #fff; background: #1c120b; }
+.hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,18,11,.95) 20%, rgba(28,18,11,.3)); }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; padding-block: 70px; }
+.copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0; }
 .open { background: var(--mustard); color: var(--fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 11vw, 140px); line-height: .88; letter-spacing: .01em; }
-.hero h1 span { color: var(--mustard); }
+.copy h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 9vw, 130px); line-height: .88; }
+.copy h1 span { color: var(--mustard); }
+.copy p { margin: 0; color: #e8d6c2; max-width: 36ch; font-size: 18px; }
 .btn { display: inline-block; background: var(--accent); color: #fff; padding: 15px 30px; border-radius: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 0 #8f1711; }
+.plate-wrap { position: relative; justify-self: center; width: min(460px, 78vw); aspect-ratio: 1; }
+.tray { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #f1e4cf 58%, #c9b292 59%, #e9dac2 63%, #b89c76 100%); box-shadow: 0 40px 80px rgba(0,0,0,.6); transform: translateZ(-20px); }
+.plate { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 10px rgba(255,255,255,.65), 0 10px 30px rgba(0,0,0,.35); transform: translateZ(30px); }
+.plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sticker { position: absolute; right: -4%; top: 6%; width: 130px; height: 130px; border-radius: 50%; background: var(--mustard); color: var(--fg); display: grid; place-content: center; text-align: center;
+  font-family: var(--display); font-size: 44px; line-height: .9; transform: translateZ(90px) rotate(12deg); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.sticker small { font-family: var(--body); font-size: 13px; font-weight: 700; }
+.steam { position: absolute; left: 50%; top: -6%; width: 40%; height: 30%; margin-left: -20%; transform: translateZ(60px); pointer-events: none; }
+.steam i { position: absolute; bottom: 0; width: 18px; height: 120px; border-radius: 50%; background: linear-gradient(transparent, rgba(255,255,255,.55), transparent); filter: blur(6px); animation: rise 3.2s ease-in infinite; }
+.steam i:nth-child(1) { left: 15%; } .steam i:nth-child(2) { left: 45%; animation-delay: 1.1s; } .steam i:nth-child(3) { left: 75%; animation-delay: 2.1s; }
+@keyframes rise { 0% { transform: translateY(40px) scaleX(.6); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-60px) scaleX(1.4); opacity: 0; } }
+/* menu + ticket */
+.menu-grid { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
 .head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .9; color: var(--accent); }
 .head p { color: var(--muted); }
-.card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(120,60,20,.12); }
-.card .ph { aspect-ratio: 4 / 3; }
-.badge { background: var(--mustard); color: var(--fg); border-radius: 8px; }
-.info { padding: 18px 18px 20px; }
-.card h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .02em; }
+.list { display: grid; gap: 18px; }
+.item { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: center; background: #fff; border-radius: 26px; padding: 16px; box-shadow: 0 10px 30px rgba(120,60,20,.1); }
+.thumb { position: relative; width: 170px; height: 170px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--line), 0 14px 30px rgba(120,60,20,.25); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item .row { align-items: center; }
+.item h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .02em; }
+.dots { flex: 1; border-bottom: 3px dotted var(--line); transform: translateY(-6px); min-width: 20px; }
 .price { font-family: var(--display); font-size: 34px; color: var(--accent); }
 .desc { color: var(--muted); font-size: 14px; }
+.badge { background: var(--mustard); color: var(--fg); border-radius: 8px; align-self: flex-start; position: static; }
 .opts button { background: var(--bg); color: var(--fg); border: 2px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 500; }
 .opts button[aria-pressed="true"] { background: var(--fg); color: #fff; border-color: var(--fg); }
 .extra { background: #fff3d6; padding: 8px 12px; border-radius: 12px; }
 .extra b { color: var(--accent); }
-.add { background: var(--accent); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 5px 0 #8f1711; }
+.add { background: var(--accent); color: #fff; border: 0; border-radius: 14px; box-shadow: 0 5px 0 #8f1711; align-self: flex-start; padding-inline: 30px; }
 .add:active { translate: 0 3px; box-shadow: 0 2px 0 #8f1711; }
 .add.done { background: #1f8a4c; box-shadow: 0 5px 0 #145c32; }
 #copy { background: var(--accent); color: #fff; }
+.ticket { position: sticky; top: calc(84px + env(safe-area-inset-top, 0px)); background: #fffdf7; font-family: var(--mono); color: #2a1a10; padding: 26px 24px 34px; box-shadow: 0 20px 50px rgba(120,60,20,.2);
+  --z: radial-gradient(circle at 10px 0, transparent 9px, #fffdf7 10px); -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, var(--z) bottom / 20px 12px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, var(--z) bottom / 20px 12px repeat-x; }
+.ticket h2 { font-family: var(--display); font-weight: 400; font-size: 40px; text-align: center; color: var(--accent); }
+.ticket .meta { text-align: center; font-size: 13px; color: var(--muted); border-bottom: 2px dashed #d8c7ad; padding-bottom: 12px; margin-bottom: 12px; }
+.tl { display: flex; gap: 8px; font-size: 15px; padding: 4px 0; }
+.tl b { margin-left: auto; white-space: nowrap; }
+.tl.new { animation: print .5s ease-out; }
+@keyframes print { from { background: #fff1c2; transform: translateY(-6px); } to { background: transparent; transform: none; } }
+.ttot { display: flex; justify-content: space-between; border-top: 2px dashed #d8c7ad; margin-top: 12px; padding-top: 12px; font-weight: 700; font-size: 20px; }
+.tempty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 0; }
+.ticket .add { width: 100%; margin-top: 16px; font-family: var(--body); }
 .hours { background: var(--fg); color: #fff6e6; }
 .hours .head h2 { color: var(--mustard); }
 .hours .head p { color: #d8c3ad; }
@@ -106,30 +141,57 @@ textarea { width: 100%; min-height: 140px; padding: 12px; font: 14px/1.5 var(--b
 .slot { background: rgba(255,255,255,.06); border-radius: 18px; padding: 22px; min-width: 0; }
 .slot b { display: block; font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--mustard); line-height: 1; }
 .slot span { color: #d8c3ad; font-size: 15px; }
-.panel h2 { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--accent); }
+.panel-head h2 { font-family: var(--display); font-weight: 400; font-size: 40px; color: var(--accent); }
 .toast { background: var(--fg); color: #fff; border-radius: 999px; }
 .credits { color: var(--muted); }
 footer { background: var(--accent); color: #fff; }
-@media (max-width: 620px) { .slots { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .menu-grid { grid-template-columns: 1fr; } .ticket { position: static; } }
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; padding-block: 40px 50px; }
+  .plate-wrap { order: -1; width: min(320px, 74vw); }
+  .item { grid-template-columns: 1fr; }
+  .thumb { width: 140px; height: 140px; }
+  .slots { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .steam i, .tl.new { animation: none; } }
 
 </style>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="#menu">Le Grill <i>d'Or</i></a>
+  <a class="logo" href="#top">Le Grill <i>d'Or</i></a>
   <nav class="nav" aria-label="Rubriques"><a href="#menu">Menu</a><a href="#horaires">Horaires</a></nav>
   <button class="cart-btn" id="open-cart" type="button">Commande <span class="n" id="cart-n">0</span></button>
 </div></header>
-<section class="hero">
-  <img src="images/hero.jpg" alt="Kebab grillé à la broche">
-  <div class="over"><div class="wrap">
-    <span class="open">Ouvert · 11 h 30 → 23 h</span>
-    <h1>Le vrai kebab,<br><span>grillé à la broche.</span></h1>
-    <a class="btn" href="#menu">Commander maintenant</a>
-  </div></div>
+<section class="hero" id="top">
+  <img class="bg" src="images/hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <span class="open">Ouvert · 11 h 30 → 23 h</span>
+      <h1>Le vrai kebab,<br><span>grillé à la broche.</span></h1>
+      <p>Pain maison, viande grillée minute, sauces faites ici. Commande en ligne, récupère sans attendre.</p>
+      <a class="btn" href="#menu">Commander maintenant</a>
+    </div>
+    <div class="plate-wrap" data-tilt="14">
+      <div class="tray"></div>
+      <div class="plate"><img id="plate" src="images/gd-assiette.jpg" alt="Assiette kebab avec riz et crudités"></div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sticker">7,50 €<small>le classique</small></div>
+    </div>
+  </div>
 </section>
-<section class="section" id="menu"><div class="wrap">
-  <div class="head"><h2>Le menu</h2><p>Choisis ta sauce, ajoute la formule frites + boisson, et envoie ta commande. Prête en 10 minutes.</p></div>
-  <div class="grid" data-grid="menu"></div>
+<section class="section" id="menu"><div class="wrap menu-grid">
+  <div>
+    <div class="head"><h2>Le menu</h2><p>Choisis ta sauce, ajoute la formule. Ton ticket s'imprime à droite.</p></div>
+    <div class="list" data-grid="menu"></div>
+  </div>
+  <aside class="ticket" aria-label="Ticket de commande">
+    <h2>Le Grill d'Or</h2>
+    <div class="meta">TICKET N° <span id="tno">0427</span> · À EMPORTER</div>
+    <div id="tlines"></div>
+    <div class="ttot"><span>TOTAL</span><span id="ttotal">0,00 €</span></div>
+    <button class="add" type="button" id="send">Envoyer ma commande</button>
+  </aside>
 </div></section>
 <section class="section hours" id="horaires"><div class="wrap">
   <div class="head"><h2>Sur place ou à emporter</h2><p>Commande en ligne, récupère au comptoir sans attendre.</p></div>
@@ -164,6 +226,28 @@ const LAST_LINE = "Sur place ou \u00e0 emporter :";
 const PRODUCTS = [{"id": "gd-kebab", "group": "menu", "name": "Kebab classique", "desc": "Pain maison, viande grillée, salade, tomate, oignon.", "price": 7.5, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 0, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}, "badge": "LE PLUS COMMANDÉ"}, {"id": "gd-durum", "group": "menu", "name": "Dürüm", "desc": "Galette roulée, viande, crudités, sauce au choix.", "price": 8, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 1, "optLabel": "Sauce", "extra": {"label": "Formule frites + boisson", "price": 2.5}}, {"id": "gd-assiette", "group": "menu", "name": "Assiette kebab", "desc": "Viande, frites, salade composée, pain à part.", "price": 11.5, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 0, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}}, {"id": "gd-mixte", "group": "menu", "name": "Assiette mixte grill", "desc": "Kebab, brochette de poulet, riz, crudités.", "price": 13.9, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 2, "optLabel": "Sauce", "extra": {"label": "Boisson 33 cl", "price": 1.5}}, {"id": "gd-frites", "group": "menu", "name": "Frites maison", "desc": "Pommes de terre fraîches, double cuisson.", "price": 3.5, "options": ["Portion", "Grande"], "def": 0, "optLabel": "Taille"}, {"id": "gd-falafel", "group": "menu", "name": "Assiette falafel", "desc": "Falafels maison, houmous, taboulé, crudités, pain.", "price": 10.5, "options": ["Blanche", "Samouraï", "Harissa", "Algérienne"], "def": 0, "optLabel": "Sauce", "badge": "VÉGÉ"}];
 const CREDITS = {"hero": {"title": "Doner Kebab at 2026 BIFC 20260905152847.jpg", "author": "TurnOnTheNight", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Doner_Kebab_at_2026_BIFC_20260905152847.jpg"}, "gd-kebab": {"title": "Döner Kebab, Berlin, 2010 (01).jpg", "author": "AleGranholm", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_Kebab,_Berlin,_2010_(01).jpg"}, "gd-durum": {"title": "Döner Kebab Wrap - What The Pitta.jpg", "author": "Andy Li", "license": "CC0", "page": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_Kebab_Wrap_-_What_The_Pitta.jpg"}, "gd-assiette": {"title": "Döner kebab at the office.jpg", "author": "JIP", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_kebab_at_the_office.jpg"}, "gd-mixte": {"title": "Kebab Gerashi.jpg", "author": "Amin Noubahar", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kebab_Gerashi.jpg"}, "gd-frites": {"title": "Döner kebab and Pepsi-Cola at Elias Döner Kebab.jpg", "author": "JIP", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_kebab_and_Pepsi-Cola_at_Elias_D%C3%B6ner_Kebab.jpg"}, "gd-falafel": {"title": "St Claude Avenue New Orleans 29th April 2019 Kebab Restaurant food.jpg", "author": "Infrogmation of New Orleans", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:St_Claude_Avenue_New_Orleans_29th_April_2019_Kebab_Restaurant_food.jpg"}};
 
+function CARD(p) {
+  const opts = p.options ? `<div class="opts" role="group" aria-label="${p.optLabel}">${p.options.map((o, i) =>
+    `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${pick[p.id] === i}">${o}</button>`).join("")}</div>` : "";
+  const ex = p.extra ? `<label class="extra"><input type="checkbox" data-x="${p.id}" ${extra[p.id] ? "checked" : ""}> ${p.extra.label} <b>+${euro(p.extra.price)}</b></label>` : "";
+  return `<article class="item">
+    <div class="thumb" data-tilt="18"><img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy"><span class="glare"></span></div>
+    <div class="body">${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      <div class="row"><h3>${p.name}</h3><span class="dots"></span><span class="price">${euro(p.price)}</span></div>
+      <p class="desc">${p.desc}</p>${opts}${ex}
+      <button class="add" type="button" id="add-${p.id}" data-add="${p.id}">${ADD_LABEL}</button></div>
+  </article>`;
+}
+let LAST_KEYS = [];
+function ON_CART(L, total) {
+  const el = document.getElementById("tlines"); if (!el) return;
+  el.innerHTML = L.length ? L.map((l) => `<div class="tl${LAST_KEYS.includes(l.k) ? "" : " new"}"><span>${l.n}×</span><span>${l.p.name}${l.label ? "<br><small>" + l.label + "</small>" : ""}</span><b>${euro(l.total)}</b></div>`).join("")
+    : '<p class="tempty">Ton ticket est vide.<br>Ajoute un plat du menu.</p>';
+  LAST_KEYS = L.map((l) => l.k);
+  document.getElementById("ttotal").textContent = euro(total);
+}
+
+
 const euro = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const byId = (id) => PRODUCTS.find((p) => p.id === id);
 const pick = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.options ? p.def ?? 0 : 0]));
@@ -173,7 +257,7 @@ try { cart = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { cart
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) {} };
 const unitPrice = (p, withExtra) => p.price + (withExtra && p.extra ? p.extra.price : 0);
 
-function cardHTML(p) {
+function defaultCard(p) {
   const opts = p.options ? `<div class="opts" role="group" aria-label="${p.optLabel}">${p.options.map((o, i) =>
     `<button type="button" data-p="${p.id}" data-o="${i}" aria-pressed="${pick[p.id] === i}">${o}</button>`).join("")}</div>` : "";
   const ex = p.extra ? `<label class="extra"><input type="checkbox" data-x="${p.id}" ${extra[p.id] ? "checked" : ""}> ${p.extra.label} <b>+${euro(p.extra.price)}</b></label>` : "";
@@ -187,10 +271,12 @@ function cardHTML(p) {
     </div>
   </article>`;
 }
+const cardHTML = typeof CARD === "function" ? CARD : defaultCard;
 function renderGrids() {
   document.querySelectorAll("[data-grid]").forEach((g) => {
     g.innerHTML = PRODUCTS.filter((p) => p.group === g.dataset.grid).map(cardHTML).join("");
   });
+  if (typeof AFTER_GRIDS === "function") AFTER_GRIDS();
 }
 function lines() {
   return Object.keys(cart).filter((k) => cart[k] > 0).map((k) => {
@@ -212,6 +298,7 @@ function renderCart() {
   document.getElementById("order").value = L.length
     ? `Bonjour ${SHOP} ! Je voudrais :\n` + L.map((l) => `- ${l.p.name}${l.label ? " (" + l.label + ")" : ""}${l.n > 1 ? " ×" + l.n : ""} : ${euro(l.total)}`).join("\n") + `\nTotal : ${euro(total)}\nMon prénom :\n${LAST_LINE}`
     : "";
+  if (typeof ON_CART === "function") ON_CART(L, total, count);
 }
 const toast = document.getElementById("toast");
 let tt;
@@ -243,5 +330,41 @@ if (!Object.keys(CREDITS).length) document.getElementById("credit-list").closest
 document.getElementById("credit-list").innerHTML = Object.values(CREDITS).map((c) =>
   `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/\.jpe?g$/i, "")}</a>, ${c.author || "auteur inconnu"} (${c.license})</li>`).join("");
 renderGrids(); renderCart();
+
+
+// Inclinaison 3D qui suit le pointeur, avec reflet ([data-tilt]="angle max").
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const st = new Map();
+  let active = null;
+  const get = (el) => { let s = st.get(el); if (!s) { s = { x: 0, y: 0, tx: 0, ty: 0, g: 0, tg: 0, gx: 50, gy: 50 }; st.set(el, s); } return s; };
+  const release = (el) => { if (!el) return; const s = get(el); s.tx = 0; s.ty = 0; s.tg = 0; };
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest ? e.target.closest("[data-tilt]") : null;
+    if (active !== el) { release(active); active = el; }
+    if (!el) return;
+    const r = el.getBoundingClientRect(), s = get(el), m = +(el.dataset.tilt || 10);
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    s.tx = (0.5 - py) * m * 2; s.ty = (px - 0.5) * m * 2; s.gx = px * 100; s.gy = py * 100; s.tg = 1;
+  });
+  document.addEventListener("pointerleave", () => { release(active); active = null; });
+  (function tick() {
+    for (const [el, s] of st) {
+      if (!el.isConnected) { st.delete(el); continue; }
+      s.x += (s.tx - s.x) * 0.14; s.y += (s.ty - s.y) * 0.14; s.g += (s.tg - s.g) * 0.14;
+      el.style.transform = `perspective(1000px) rotateX(${s.x.toFixed(2)}deg) rotateY(${s.y.toFixed(2)}deg)`;
+      el.style.setProperty("--gx", s.gx.toFixed(1) + "%"); el.style.setProperty("--gy", s.gy.toFixed(1) + "%"); el.style.setProperty("--go", s.g.toFixed(3));
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+
+(() => {
+  document.getElementById("send").onclick = () => document.getElementById("open-cart").click();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const plate = document.getElementById("plate");
+  (function tick(t) { plate.style.transform = `rotate(${((t || 0) / 90) % 360}deg) scale(1.12)`; requestAnimationFrame(tick); })();
+})();
 
 </script>

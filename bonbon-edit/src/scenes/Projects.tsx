@@ -7,6 +7,7 @@ import capture from "../projects-capture.json";
 import timeline from "../combo-timeline.json";
 import { Slam } from "../fx";
 import { display } from "../gentleman/gtheme";
+import { Background } from "../gentleman/Background";
 import { brand, impact } from "../theme";
 
 const cormorant = loadCormorant("italic", { weights: ["500"], subsets: ["latin"] }).fontFamily;
@@ -166,15 +167,12 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
   const pf = f - 5 * B;
   const tap = timeline.ptap - 5 * B;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${t.accent}, ${t.bg} 70%)` }}>
-      {[260, 1640].map((y, k) => (
-        <div key={y} style={{ position: "absolute", top: y, left: 0, whiteSpace: "nowrap", fontFamily: t.font, fontSize: 130, color: "rgba(255,255,255,0.14)", translate: `${(k ? 1 : -1) * pf * 12 - 500}px 0px`, rotate: "-6deg" }}>
-          {`${t.name} · ${t.name} · ${t.name} · ${t.name}`}
-        </div>
-      ))}
+    <AbsoluteFill>
+      <Background />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 55%, ${t.accent}33, transparent 45%)` }} />
       <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center" }}>
         <Slam at={0} from={1.8}>
-          <div style={{ fontFamily: impact, fontSize: 130, lineHeight: 1, color: "#fff", ...stroke(t.ink, 10) }}>100 % MOBILE</div>
+          <div style={{ fontFamily: impact, fontSize: 130, lineHeight: 1, color: "#f6e3a1", ...stroke("#0b0a08", 10) }}>100 % MOBILE</div>
         </Slam>
       </div>
       <Phone id={id} f={pf} tap={tap} theme={t} top={340} />

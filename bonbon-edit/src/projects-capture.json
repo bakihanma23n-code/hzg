@@ -9,42 +9,66 @@
   "viewport": {
    "width": 430,
    "height": 932
-  }
+  },
+  "desk": [
+   12,
+   12,
+   12,
+   1
+  ]
  },
  "atelier-nord": {
   "scrollSteps": 20,
   "afterSteps": 16,
   "button": {
-   "x": 215,
-   "y": 657.3359375
+   "x": 132.90625,
+   "y": 659.34375
   },
   "viewport": {
    "width": 430,
    "height": 932
-  }
+  },
+  "desk": [
+   12,
+   12,
+   12,
+   1
+  ]
  },
  "pas-de-cote": {
   "scrollSteps": 20,
   "afterSteps": 16,
   "button": {
    "x": 215,
-   "y": 659.1484375
+   "y": 659.1015625
   },
   "viewport": {
    "width": 430,
    "height": 932
-  }
+  },
+  "desk": [
+   12,
+   12,
+   12,
+   1
+  ]
  },
  "grill-dor": {
   "scrollSteps": 20,
   "afterSteps": 16,
   "button": {
-   "x": 215,
-   "y": 658.8828125
+   "x": 96.7578125,
+   "y": 659.2578125
   },
   "viewport": {
    "width": 430,
    "height": 932
-  }
+  },
+  "desk": [
+   12,
+   12,
+   12,
+   1
+  ]
  }
 }

@@ -63,6 +63,9 @@ export const Background: React.FC<{ photo?: string }> = ({ photo }) => {
           />
         );
       })}
+      {photo && (
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 95% 38% at 50% 52%, rgba(7,6,5,0.78), rgba(7,6,5,0.35) 60%, rgba(7,6,5,0) 100%)" }} />
+      )}
       {/* vignette */}
       <AbsoluteFill
         style={{ background: "radial-gradient(ellipse 85% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.85) 100%)" }}

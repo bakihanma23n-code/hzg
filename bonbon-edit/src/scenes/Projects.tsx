@@ -20,9 +20,9 @@ const stroke = (c: string, w: number): React.CSSProperties => ({ WebkitTextStrok
 
 type Theme = { name: string; tag: string; font: string; size: number; bg: string; accent: string; text: string; ink: string; labels: string[] };
 export const THEMES: Record<string, Theme> = {
-  "atelier-nord": { name: "Atelier Nord", tag: "BOUTIQUE DE LUXE", font: cormorant, size: 170, bg: "#161412", accent: "#e0a07e", text: "#f4f1ea", ink: "#161412", labels: ["DESIGN LUXE", "SNEAKERS", "SACS", "PANIER INTÉGRÉ"] },
-  "pas-de-cote": { name: "PAS DE CÔTÉ", tag: "SNEAKER SHOP", font: archivo, size: 128, bg: "#0c0c0e", accent: "#c8ff2e", text: "#f2f2ee", ink: "#0c0c0e", labels: ["STYLE STREET", "LE DROP", "PIÈCES RARES", "PANIER INTÉGRÉ"] },
-  "grill-dor": { name: "LE GRILL D'OR", tag: "RESTAURANT", font: bebas, size: 210, bg: "#d6281f", accent: "#f7b32b", text: "#ffffff", ink: "#2a1a10", labels: ["MENU EN LIGNE", "SAUCES & FORMULES", "HORAIRES", "COMMANDE DIRECTE"] },
+  "atelier-nord": { name: "Atelier Nord", tag: "BOUTIQUE DE LUXE", font: cormorant, size: 170, bg: "#161412", accent: "#e0a07e", text: "#f4f1ea", ink: "#161412", labels: ["PARAVENT 3D", "DESIGN LUXE", "VITRINE 3D", "PANIER INTÉGRÉ"] },
+  "pas-de-cote": { name: "PAS DE CÔTÉ", tag: "SNEAKER SHOP", font: archivo, size: 128, bg: "#0c0c0e", accent: "#c8ff2e", text: "#f2f2ee", ink: "#0c0c0e", labels: ["SNEAKER 3D", "CARROUSEL 3D", "CARTES NÉON", "PANIER INTÉGRÉ"] },
+  "grill-dor": { name: "LE GRILL D'OR", tag: "RESTAURANT", font: bebas, size: 210, bg: "#d6281f", accent: "#f7b32b", text: "#ffffff", ink: "#2a1a10", labels: ["ASSIETTE 3D", "MENU EN LIGNE", "TICKET EN DIRECT", "COMMANDE DIRECTE"] },
   "paradis-sucre": { name: "Paradis Sucré", tag: "CONFISERIE", font: brand, size: 170, bg: "#ff3d7f", accent: "#ffc61a", text: "#ffffff", ink: "#2b1236", labels: ["VRAIES PHOTOS", "AU POIDS", "À LA PART", "PANIER INTÉGRÉ"] },
 };
 
@@ -33,7 +33,7 @@ export const Count: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#0b0a08", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
       {timeline.projects.map((p, k) => (
-        <Img key={p} src={staticFile(`projects/${p}/cover.jpg`)} style={{ position: "absolute", left: (k % 2) * 540, top: Math.floor(k / 2) * 960, width: 540, height: 960, objectFit: "cover", opacity: k < n ? 0.35 : 0, filter: "grayscale(0.3)" }} />
+        <Img key={p} src={staticFile(`projects/${p}/cover.jpg`)} style={{ position: "absolute", left: (k % 2) * 540, top: Math.floor(k / 2) * 960, width: 540, height: 960, objectFit: "cover", opacity: k < n ? 0.45 : 0.12, filter: k < n ? "none" : "grayscale(1)" }} />
       ))}
       <div style={{ fontFamily: impact, fontSize: 520, lineHeight: 0.9, color: "#f6e3a1", ...stroke("#0b0a08", 16), filter: "url(#rgb)" }}>{n}</div>
       <Slam at={B / 2} from={1.8}>
@@ -87,8 +87,7 @@ const Phone: React.FC<{ id: string; f: number; tap: number; theme: Theme; top: n
 };
 
 // ---------- Un projet : carton titre, 4 vues ordinateur, téléphone ----------
-const DESK = ["desk-hero", "desk-grid1", "desk-grid2", "desk-cart"];
-const BW = 1000;
+const BW = 1040;
 const BH = Math.round((BW * 900) / 1440);
 export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index }) => {
   const f = useCurrentFrame();
@@ -117,6 +116,9 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
     const i = beat - 1;
     const dir = i % 2 ? 1 : -1;
     const whip = interpolate(local, [0, 3], [1, 0], { ...clamp, easing: ease });
+    const cap = (capture as Record<string, { desk: number[] }>)[id];
+    const frames = cap.desk?.[i] ?? 1;
+    const src = `projects/${id}/d${i}-${String(Math.min(frames - 1, local)).padStart(2, "0")}.jpg`;
     const cart = i === 3;
     return (
       <AbsoluteFill style={{ background: t.bg, alignItems: "center" }}>
@@ -131,11 +133,11 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, perspective: 1800 }}>
           <div
             style={{
-              position: "absolute", left: 40, top: 560, width: BW, borderRadius: 22, overflow: "hidden", background: "#fff",
-              boxShadow: `0 0 0 3px ${t.accent}, 0 40px 120px rgba(0,0,0,0.6)`,
-              transform: `rotateY(${dir * interpolate(local, [0, B], [10, 4], clamp)}deg) rotateX(4deg)`,
-              translate: `${dir * whip * 300}px 0px`,
-              filter: `blur(${whip * 12}px)`,
+              position: "absolute", left: 20, top: 470, width: BW, borderRadius: 24, overflow: "hidden", background: "#fff",
+              boxShadow: `0 0 0 4px ${t.accent}, 0 50px 140px rgba(0,0,0,0.65)`,
+              transform: `rotateY(${dir * interpolate(local, [0, B], [14, 5], { ...clamp, easing: ease })}deg) rotateX(5deg) scale(${interpolate(local, [0, B], [0.94, 1], { ...clamp, easing: ease })})`,
+              translate: `${dir * whip * 260}px 0px`,
+              opacity: interpolate(local, [0, 2], [0.4, 1], clamp),
             }}
           >
             <div style={{ height: 48, background: "#ece9e2", display: "flex", alignItems: "center", gap: 10, padding: "0 20px" }}>
@@ -146,13 +148,13 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
             </div>
             <div style={{ width: BW, height: BH, overflow: "hidden" }}>
               <Img
-                src={staticFile(`projects/${id}/${DESK[i]}.jpg`)}
-                style={{ width: BW, height: BH, display: "block", scale: cart ? interpolate(local, [0, B], [1.7, 1.85], clamp) : interpolate(local, [0, B], [1.0, 1.08], clamp), transformOrigin: cart ? "92% 40%" : "50% 30%" }}
+                src={staticFile(src)}
+                style={{ width: BW, height: BH, display: "block", scale: cart ? interpolate(local, [0, B], [1.6, 1.75], clamp) : interpolate(local, [0, B], [1.0, 1.05], clamp), transformOrigin: cart ? "92% 40%" : "50% 40%" }}
               />
             </div>
           </div>
         </div>
-        <div style={{ position: "absolute", top: 1260, width: "100%", display: "flex", justifyContent: "center", rotate: `${dir * 3}deg` }}>
+        <div style={{ position: "absolute", top: 1250, width: "100%", display: "flex", justifyContent: "center", rotate: `${dir * 3}deg` }}>
           <div style={{ fontFamily: impact, fontSize: Math.min(140, Math.floor(1500 / t.labels[i].length)), maxWidth: 1000, lineHeight: 1, color: "#fff", textAlign: "center", ...stroke(t.ink, 11), scale: interpolate(local, [0, 4], [1.9, 1], { ...clamp, easing: Easing.bezier(0.2, 1.3, 0.4, 1) }) }}>
             {t.labels[i]}
           </div>
@@ -190,25 +192,25 @@ export const ProjectPart: React.FC<{ id: string; index: number }> = ({ id, index
 // ---------- Final : les 4 sites en grille ----------
 export const Finale: React.FC = () => {
   const f = useCurrentFrame();
-  const n = Math.min(4, 1 + Math.floor(f / B));
   return (
     <AbsoluteFill style={{ background: "#0b0a08" }}>
       {timeline.projects.map((p, k) => {
         const t = THEMES[p];
-        const at = k * B;
-        const on = f >= at;
+        const at = k * 6;
+        const lit = interpolate(f - at, [0, 6], [0, 1], clamp);
         return (
-          <div key={p} style={{ position: "absolute", left: (k % 2) * 540, top: Math.floor(k / 2) * 960, width: 540, height: 960, overflow: "hidden", opacity: on ? 1 : 0, background: t.bg }}>
-            <Img src={staticFile(`projects/${p}/mob-after-15.jpg`)} style={{ width: 540, height: 960, objectFit: "cover", objectPosition: "50% 30%", scale: interpolate(f - at, [0, 8], [1.3, 1], { ...clamp, easing: ease }) }} />
-            <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 6px ${t.accent}` }} />
+          <div key={p} style={{ position: "absolute", left: (k % 2) * 540, top: Math.floor(k / 2) * 960, width: 540, height: 960, overflow: "hidden", background: t.bg }}>
+            <Img src={staticFile(`projects/${p}/cover.jpg`)} style={{ width: 540, height: 960, objectFit: "cover", scale: interpolate(f - at, [0, 30], [1.25, 1.05], { ...clamp, easing: ease }), filter: `brightness(${0.25 + lit * 0.5}) saturate(${0.3 + lit * 0.9})` }} />
+            <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 6px ${t.accent}`, opacity: lit }} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 70, textAlign: "center", fontFamily: t.font, fontSize: Math.round(t.size * 0.42), lineHeight: 1, color: t.text, opacity: lit, textShadow: "0 6px 24px rgba(0,0,0,0.8)" }}>{t.name}</div>
           </div>
         );
       })}
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", background: n === 4 ? "rgba(0,0,0,0.45)" : "transparent" }}>
-        <Slam at={3 * B} from={2.2}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", background: `rgba(0,0,0,${interpolate(f, [20, 30], [0, 0.5], clamp)})` }}>
+        <Slam at={2 * B} from={2.2}>
           <div style={{ fontFamily: impact, fontSize: 210, lineHeight: 0.95, color: "#fff", textAlign: "center", ...stroke("#0b0a08", 14) }}>4 SITES</div>
         </Slam>
-        <Slam at={3 * B + 5} from={2}>
+        <Slam at={2 * B + 6} from={2}>
           <div style={{ fontFamily: impact, fontSize: 170, lineHeight: 0.95, color: "#f6e3a1", ...stroke("#0b0a08", 12) }}>4 STYLES</div>
         </Slam>
       </AbsoluteFill>

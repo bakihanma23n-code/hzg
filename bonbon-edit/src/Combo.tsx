@@ -1,4 +1,4 @@
-import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { Audio } from "@remotion/media";
 import timeline from "./combo-timeline.json";
 import voiceover from "./combo-voiceover.json";
@@ -10,7 +10,6 @@ import { Frame } from "./gentleman/Frame";
 import { Hook } from "./gentleman/Hook";
 import { Rule } from "./gentleman/Rule";
 import { WordsContext } from "./gentleman/Words";
-import { Img } from "remotion";
 import { C, impact } from "./theme";
 
 const S = timeline.sections;
@@ -46,10 +45,9 @@ const ComboOutro: React.FC = () => {
     { from: at(7), text: "COMMANDER", size: 190, color: "#fff" },
     { from: at(8), text: "CHEZ NOUS !", size: 200, color: "#d4a94f" },
   ];
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: C.ink, alignItems: "center", justifyContent: "center" }}>
-      <Img src={staticFile("desktop/hero.jpg")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", filter: "url(#rgb) blur(12px) brightness(0.45) saturate(1.2)", scale: 1.1 + f * 0.003 }} />
+      <Background photo="photos/g-r2.jpg" />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", rotate: "-4deg" }}>
         {lines.map((l) => (
           <Slam key={l.text} at={l.from} from={2}>
